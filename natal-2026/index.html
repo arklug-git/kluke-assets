@@ -131,7 +131,7 @@ if (!aparelho) {
   aparelho = (crypto.randomUUID ? crypto.randomUUID() : Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, '0')).join(''));
   guarda.set('natal26-aparelho', aparelho);
 }
-let enviado = guarda.get('natal26-voto');      // o que este aparelho já confirmou
+let enviado = guarda.get('natal26-voto-rodada2');      // o que este aparelho já confirmou
 let escolhido = enviado, enviando = false, encerrada = false;
 
 function aviso(txt, tipo){ const a = $('#aviso'); a.hidden = !txt; a.textContent = txt || ''; a.className = 'aviso' + (tipo ? ' ' + tipo : ''); }
@@ -181,7 +181,7 @@ $('#confirmar').addEventListener('click', async () => {
     const r = await fetch(ENDERECO, {method:'POST', body: JSON.stringify({opcao: escolhido, aparelho})});
     const d = await r.json();
     if (d.ok) {
-      const trocou = !!enviado; enviado = escolhido; guarda.set('natal26-voto', enviado);
+      const trocou = !!enviado; enviado = escolhido; guarda.set('natal26-voto-rodada2', enviado);
       aviso(trocou ? 'Voto trocado. Valeu! 🎄' : 'Voto registrado. Valeu! 🎄 Se mudar de ideia, é só escolher outro e confirmar.', 'ok');
     } else if (d.erro === 'encerrada') { encerrada = true; aviso('A votação já foi encerrada.', 'erro'); }
     else aviso('O voto não foi aceito. Recarregue a página e tente de novo.', 'erro');
