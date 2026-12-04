@@ -174,19 +174,34 @@ function render(){
   btn.disabled = !escolhido || escolhido === enviado || enviando || !ENDERECO;
 }
 
+/* Em algumas redes o pedido ao Google fica pendurado sem resposta. Cada tentativa tem 15 s;
+   depois cancela e tenta de novo (até 3). Repetir é seguro: o mesmo aparelho só regrava a sua linha. */
+async function enviarVoto(op){
+  let ultimoErro;
+  for (let t = 1; t <= 3; t++) {
+    if (t > 1) $('#confirmar').textContent = 'Enviando… (tentativa ' + t + ')';
+    const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 15000);
+    try {
+      const r = await fetch(ENDERECO, {method:'POST', body: JSON.stringify({opcao: op, aparelho}), signal: ctl.signal, cache: 'no-store'});
+      return await r.json();
+    } catch (e) { ultimoErro = e; }
+    finally { clearTimeout(timer); }
+  }
+  throw ultimoErro;
+}
+
 $('#confirmar').addEventListener('click', async () => {
   if (!escolhido || escolhido === enviado || enviando || !ENDERECO) return;
   enviando = true; render();
   try {
-    const r = await fetch(ENDERECO, {method:'POST', body: JSON.stringify({opcao: escolhido, aparelho})});
-    const d = await r.json();
+    const d = await enviarVoto(escolhido);
     if (d.ok) {
       const trocou = !!enviado; enviado = escolhido; guarda.set('natal26-voto-rodada2', enviado);
       aviso(trocou ? 'Voto trocado. Valeu! 🎄' : 'Voto registrado. Valeu! 🎄 Se mudar de ideia, é só escolher outro e confirmar.', 'ok');
     } else if (d.erro === 'encerrada') { encerrada = true; aviso('A votação já foi encerrada.', 'erro'); }
     else aviso('O voto não foi aceito. Recarregue a página e tente de novo.', 'erro');
   } catch (e) {
-    aviso('Não deu para enviar o voto agora. Confira a internet e tente de novo.', 'erro');
+    aviso('O Google não respondeu a tempo. Tente de novo em instantes; se continuar, vote pelo celular fora do Wi-Fi (no 4G).', 'erro');
   } finally { enviando = false; render(); }
 });
 
