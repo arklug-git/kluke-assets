@@ -1233,6 +1233,8 @@ body{background:#e8e4de;font-family:'Source Sans 3',sans-serif;min-height:100vh}
 .com-wrapper{box-shadow:0 4px 32px rgba(0,0,0,.15)}
 .btn-print{position:fixed;bottom:28px;right:28px;background:var(--navy);color:var(--gold);border:1px solid var(--gold);border-radius:50px;padding:12px 22px;font-family:'Source Sans 3',sans-serif;font-size:14px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:8px;box-shadow:0 4px 16px rgba(13,31,60,.25);z-index:99}
 .btn-print:hover{background:var(--gold);color:var(--navy)}
+/* O botão flutuante não pode cobrir o rodapé (CNPJ) ao rolar até o fim: reserva um respiro sob a página e afasta o botão da borda. Só em tela; na impressão o botão some. */
+@media screen and (max-width:1140px){body{padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))}.btn-print{bottom:calc(16px + env(safe-area-inset-bottom,0px));right:16px}}
 @media print{ .btn-print{display:none!important} }
 ${COM_CSS}
 </style>

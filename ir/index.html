@@ -97,6 +97,8 @@ td.col-when{width:150px;text-align:right;white-space:nowrap}
 .com-footer-fine{border-top:1px solid rgba(255,255,255,.15);margin-top:18px;padding-top:12px;font-size:11px;color:rgba(255,255,255,.55);text-align:center;line-height:1.7}
 .btn-print{position:fixed;bottom:28px;right:28px;background:var(--navy);color:var(--gold);border:1px solid var(--gold);border-radius:50px;padding:12px 22px;font-family:'Source Sans 3',sans-serif;font-size:14px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:8px;box-shadow:0 4px 16px rgba(13,31,60,.25);transition:background .2s,color .2s;z-index:999}
 .btn-print:hover{background:var(--gold);color:var(--navy)}
+/* O botão flutuante não pode cobrir o rodapé (CNPJ) ao rolar até o fim: reserva um respiro sob a página e afasta o botão da borda. Só em tela; na impressão o botão some. */
+@media screen and (max-width:1140px){body{padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))}.btn-print{bottom:calc(16px + env(safe-area-inset-bottom,0px));right:16px}}
 
 
 @media (max-width:600px){
