@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Comunicados — Kluke Serviços Contábeis</title>
+<meta name="description" content="Comunicados, guias, checklists e ferramentas de consulta da Kluke Serviços Contábeis: Reforma Tributária, Simples Nacional, notas fiscais, Imposto de Renda e abertura de empresa.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://link.kluke.com.br/">
+<meta property="og:site_name" content="Kluke Serviços Contábeis">
+<meta property="og:title" content="Comunicados da Kluke Serviços Contábeis">
+<meta property="og:description" content="Reforma Tributária, Simples Nacional, notas fiscais, Imposto de Renda e abertura de empresa: tudo o que publicamos para os nossos clientes, em um só lugar.">
+<meta property="og:image" content="https://link.kluke.com.br/original-5b2bf023264c2-K.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/svg+xml" href="https://link.kluke.com.br/images/kluke_favicon.svg" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/svg+xml" href="https://link.kluke.com.br/images/kluke_favicon_dark.svg" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="96x96" href="https://link.kluke.com.br/images/kluke_favicon_96px.png">
+<link rel="icon" type="image/png" sizes="192x192" href="https://link.kluke.com.br/images/kluke_favicon_192px.png">
+<link rel="icon" type="image/png" sizes="512x512" href="https://link.kluke.com.br/images/kluke_favicon_512px.png">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0d1f3c;--gold:#c8a84b;--gold-light:#e8c97a;--gold-text:#7a6019;--cream:#f8f4ee;--text:#2a2a2a;--muted:#6b6b6b;--line:#ddd5c4}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#e8e4de;font-family:'Source Sans 3',sans-serif;min-height:100vh}
+.com-wrapper{max-width:820px;margin:0 auto;background:var(--cream);box-shadow:0 4px 32px rgba(0,0,0,0.15)}
+
+/* ─── Cabeçalho: idêntico ao restante da série ─── */
+.com-header{background:var(--cream);padding:22px 28px 20px;text-align:center;border-bottom:1px solid var(--line)}
+.com-header-logo{display:block;height:42px;width:auto;max-width:100%;margin:0 auto}
+.com-header-rules{border-top:2px solid var(--gold);border-bottom:1px solid var(--gold);padding:9px 0;margin:15px 0}
+.com-firm-name{font-family:'Playfair Display',serif;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--navy);line-height:1.4}
+.com-title{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--navy);line-height:1.3}
+.com-subtitle{font-size:12px;font-weight:300;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin-top:5px}
+.com-gold-bar{height:3px;background:linear-gradient(90deg,var(--gold),var(--gold-light),var(--gold))}
+
+.doc-main{padding:26px 30px 44px}
+.com-intro{background:#fff;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;padding:14px 20px;margin-bottom:22px;font-size:14px;color:var(--muted);line-height:1.65}
+.com-intro strong{color:var(--navy)}
+
+/* ─── Busca e filtros ───
+   A busca vem primeiro: quem chega com uma dúvida ("aluguel", "Simples", "NF-e")
+   encontra o comunicado sem percorrer a lista. Os filtros por tema servem a quem
+   chega sem saber o nome do assunto. */
+.busca{position:relative;margin-bottom:12px}
+.busca svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--muted);pointer-events:none}
+.busca input{width:100%;font-family:'Source Sans 3',sans-serif;font-size:16px;color:var(--text);background:#fff;border:1px solid var(--line);border-radius:50px;padding:12px 44px 12px 42px;-webkit-appearance:none;appearance:none}
+.busca input::placeholder{color:#8a8a8a}
+.busca input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(200,168,75,.22)}
+.busca input::-webkit-search-cancel-button{display:none}
+.busca-limpar{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:32px;height:32px;border:none;background:none;color:var(--muted);font-size:22px;line-height:1;cursor:pointer;border-radius:50%}
+.busca-limpar:hover{color:var(--navy);background:#f4f2ec}
+.busca-limpar[hidden]{display:none}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.chip{font-family:'Source Sans 3',sans-serif;font-size:13px;font-weight:600;color:var(--navy);background:#fff;border:1px solid var(--line);border-radius:50px;padding:7px 14px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:background .15s,border-color .15s,color .15s}
+.chip:hover{border-color:var(--gold)}
+.chip:focus-visible,.card:focus-visible,.busca-limpar:focus-visible,.btn-reset:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.chip-n{font-size:11px;font-weight:600;color:var(--gold-text)}
+.chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:var(--gold-light)}
+.chip[aria-pressed="true"] .chip-n{color:var(--gold-light)}
+
+.contagem{font-size:12.5px;color:var(--muted);margin:14px 0 12px;min-height:1.4em}
+
+/* ─── Cartões ─── */
+.lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
+.card{display:flex;flex-direction:column;gap:8px;background:#fff;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:0 10px 10px 0;padding:16px 18px 14px;text-decoration:none;color:inherit;transition:border-color .15s,box-shadow .15s,transform .15s}
+.card:hover{border-color:var(--gold);box-shadow:0 4px 16px rgba(13,31,60,.1);transform:translateY(-1px)}
+.card.is-tool{border-left-color:var(--navy)}
+.card.is-tool:hover{border-color:var(--navy)}
+.card-top{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px}
+.card-tipo{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-text)}
+.card.is-tool .card-tipo{color:var(--navy)}
+.badge{font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:50px;padding:2px 9px;line-height:1.5}
+.badge-novo{background:var(--navy);color:var(--gold-light);border:1px solid var(--navy)}
+.badge-prazo{background:#fff;color:#a8621f;border:1.5px solid #a8621f}
+.card-h{font-family:'Playfair Display',serif;font-size:16.5px;font-weight:700;color:var(--navy);line-height:1.3}
+.card-t{font-size:13.5px;color:var(--muted);line-height:1.55;flex:1}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:10px;margin-top:2px}
+.card-data{font-size:12px;color:var(--muted)}
+.card-abrir{font-size:13px;font-weight:600;color:var(--gold-text);white-space:nowrap}
+.card:hover .card-abrir{color:var(--navy)}
+
+.vazio{display:none;text-align:center;background:#fff;border:1px solid var(--line);border-radius:10px;padding:26px 20px;margin-top:6px}
+.vazio.is-shown{display:block}
+.vazio-h{font-family:'Playfair Display',serif;font-size:16px;color:var(--navy);margin-bottom:6px}
+.vazio-t{font-size:13.5px;color:var(--muted);line-height:1.55;margin-bottom:14px}
+.btn-reset{background:var(--navy);color:var(--gold-light);border:1px solid var(--navy);border-radius:50px;padding:9px 20px;font-family:'Source Sans 3',sans-serif;font-size:13.5px;font-weight:600;cursor:pointer}
+.btn-reset:hover{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+
+.ajuda{font-size:13px;color:var(--muted);line-height:1.6;text-align:center;margin-top:28px;padding-top:18px;border-top:1px solid var(--line)}
+.ajuda strong{color:var(--navy)}
+.sem-js{background:#fbf3e3;border:1.5px solid var(--gold);border-radius:8px;padding:14px 18px;font-size:13.5px;line-height:1.6;color:#4a4a4a}
+
+/* ─── Rodapé: três colunas. Único lugar com CNPJ, CRC e redes. ─── */
+.com-footer{background:var(--navy);border-top:2px solid var(--gold);padding:22px 28px;color:rgba(255,255,255,.6);font-size:12px;line-height:1.75}
+.com-footer-cols{display:flex;flex-wrap:wrap;gap:22px}
+.com-footer-col{flex:1 1 160px}
+.com-footer-h{font-size:9.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:7px}
+.com-footer a{color:rgba(255,255,255,.8);text-decoration:none;display:block}
+.com-footer a:hover{color:var(--gold-light)}
+.com-footer .addr-p{display:block}
+.com-footer-social{display:flex;gap:9px;margin-top:8px}
+.com-footer-social a{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border:1px solid rgba(255,255,255,.3);border-radius:50%;color:var(--gold-light)}
+.com-footer-social a:hover{border-color:var(--gold);color:var(--gold)}
+.com-footer-social svg{width:15px;height:15px}
+.com-footer-fine{border-top:1px solid rgba(255,255,255,.15);margin-top:18px;padding-top:12px;font-size:11px;color:rgba(255,255,255,.55);text-align:center;line-height:1.7}
+
+@media (max-width:600px){
+  .com-header{padding:18px 20px 16px}
+  .com-firm-name{font-size:10.5px;letter-spacing:.14em}
+  .com-footer{padding:20px}
+  .doc-main{padding:22px 16px 34px}
+  .card{padding:15px 16px 13px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .card,.chip{transition:none}
+  .card:hover{transform:none}
+}
+
+@media print{
+  @page{size:A4;margin:9mm 11mm}
+  body{background:#fff}
+  .com-wrapper{box-shadow:none;max-width:100%;background:#fff}
+  /* Busca e filtros são interação: no papel viram retângulos mortos. */
+  .busca,.chips,.contagem,.vazio,.card-abrir{display:none!important}
+  .com-header{padding:2px 0 5px;border-bottom:none}
+  .com-header-logo{height:28px!important}
+  .com-header-rules{padding:5px 0;margin:8px 0 9px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .com-firm-name{font-size:9px;letter-spacing:.16em}
+  .com-title{font-size:16px}
+  .com-subtitle{font-size:8.5px;margin-top:2px}
+  .com-gold-bar{height:2px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .doc-main{padding:7px 0 0}
+  .com-intro{background:none;border:none;font-size:9.5px;line-height:1.4;color:#333!important;padding:0 0 0 7px;border-left:2px solid var(--gold);margin-bottom:8px}
+  .lista{display:block}
+  .card{display:block;background:none;border:none;border-left:1.5px solid var(--gold);border-radius:0;padding:0 0 0 7px;margin-bottom:7px;break-inside:avoid}
+  .card-top{display:block}
+  .card-tipo{font-size:7.5px;color:#777!important}
+  .badge{display:none}
+  .card-h{font-size:10.5px;color:#000!important}
+  .card-t{font-size:9px;line-height:1.35;color:#454545!important}
+  .card-foot{border-top:none;padding:0;margin:0}
+  .card-data{font-size:8px;color:#777!important}
+  .ajuda{font-size:9px;margin-top:8px;padding-top:6px;border-color:#ccc}
+
+  /* O rodapé imprime: texto escuro sobre branco, em linha. Sem estas regras
+     ele herdaria o branco da tela e sairia invisível. */
+  .com-footer{background:none!important;border-top:1px solid #ccc;padding:7px 0 0;color:#444!important;font-size:8.5px;line-height:1.5}
+  .com-footer-cols{gap:0 16px;justify-content:center}
+  .com-footer-col{flex:0 0 auto;text-align:center}
+  .com-footer-h{color:#888!important;font-size:7px;margin-bottom:2px;letter-spacing:.1em}
+  .com-footer a{color:#444!important;display:inline;margin:0 4px}
+  .com-footer-col:nth-child(3){display:none!important}
+  .com-footer .addr-p{display:inline}
+  .com-footer .addr-p+.addr-p::before{content:" · "}
+  .com-footer-fine{border-top:none;margin-top:4px;padding-top:0;color:#777!important;font-size:7.5px;line-height:1.45}
+}
+</style>
+</head>
+<body>
+<div class="com-wrapper">
+
+<div class="com-header">
+  <a href="https://www.kluke.com.br" target="_blank" rel="noopener">
+    <img class="com-header-logo" src="https://link.kluke.com.br/images/KlukeLogo.svg" alt="Kluke Serviços Contábeis">
+  </a>
+  <div class="com-header-rules">
+    <div class="com-firm-name">Kluke Serviços Contábeis e Econômicos</div>
+  </div>
+  <h1 class="com-title">Comunicados</h1>
+  <div class="com-subtitle">Novidades e orientações para clientes</div>
+</div>
+<div class="com-gold-bar"></div>
+
+<div class="doc-main">
+
+  <div class="com-intro">Aqui estão os <strong>comunicados, guias e ferramentas</strong> que publicamos para os nossos clientes, do mais recente ao mais antigo. Procure pelo assunto ou escolha um tema.</div>
+
+  <div id="app" hidden>
+    <div class="busca">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="search" id="q" placeholder="Buscar: aluguel, Simples, NF-e…" aria-label="Buscar comunicados" autocomplete="off" enterkeyhint="search">
+      <button type="button" class="busca-limpar" id="q-limpar" aria-label="Limpar busca" hidden>&times;</button>
+    </div>
+
+    <div class="chips" id="chips" role="group" aria-label="Filtrar por tema"></div>
+
+    <div class="contagem" id="contagem" role="status" aria-live="polite"></div>
+
+    <div class="lista" id="lista"></div>
+
+    <div class="vazio" id="vazio">
+      <div class="vazio-h">Nada encontrado</div>
+      <div class="vazio-t">Nenhum comunicado combina com essa busca. Tente uma palavra mais simples ou veja todos.</div>
+      <button type="button" class="btn-reset" id="ver-todos">Ver todos os comunicados</button>
+    </div>
+  </div>
+
+  <noscript><div class="sem-js">Esta página precisa de JavaScript para mostrar a lista de comunicados. Se preferir, fale conosco pelos telefones abaixo.</div></noscript>
+
+  <div class="ajuda">Não achou o que procurava? <strong>Fale conosco</strong> — os telefones e o WhatsApp estão no rodapé.</div>
+
+</div>
+
+<div class="com-footer">
+  <div class="com-footer-cols">
+    <div class="com-footer-col">
+      <div class="com-footer-h">Dúvidas? Fale conosco</div>
+      <a href="tel:4733820601">(47) 3382-0601</a>
+      <a href="tel:4733820767">(47) 3382-0767</a>
+      <a href="https://wa.me/5547984321322" target="_blank" rel="noopener">WhatsApp (47) 98432-1322</a>
+    </div>
+    <div class="com-footer-col">
+      <div class="com-footer-h">Endereço</div>
+      <a href="https://maps.app.goo.gl/BLgMuJf6wUEH9B5c6" target="_blank" rel="noopener"><span class="addr-p">Av. Nereu Ramos, 64</span><span class="addr-p">Timbó — Santa Catarina</span></a>
+    </div>
+    <div class="com-footer-col">
+      <div class="com-footer-h">Acompanhe</div>
+      <div class="com-footer-social">
+        <a href="https://www.instagram.com/klukecontabil/" target="_blank" rel="noopener" aria-label="Instagram da Kluke"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.5" y2="6.5"/></svg></a>
+        <a href="https://www.facebook.com/klukecontabilidade" target="_blank" rel="noopener" aria-label="Facebook da Kluke"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+        <a href="https://www.kluke.com.br" target="_blank" rel="noopener" aria-label="Site da Kluke"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></a>
+      </div>
+    </div>
+  </div>
+  <div class="com-footer-fine">
+    © 2026 Kluke Serviços Contábeis e Econômicos Ltda &nbsp;·&nbsp; CNPJ 76.860.386/0001-73 &nbsp;·&nbsp; CRC-SC 1081
+  </div>
+</div>
+
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  // ─── Catálogo ───────────────────────────────────────────────────────────────
+  // Para publicar um comunicado novo, acrescente um item aqui; a ordem do array
+  // não importa, a lista sai por data (a mais recente primeiro; sem data, no fim).
+  //
+  //   file    nome do arquivo, usado ao abrir esta página do disco (file://)
+  //   slug    caminho publicado em link.kluke.com.br (o og:url do próprio
+  //           comunicado); é o que vale quando esta página está no ar. Sem slug
+  //           (null), o item ainda não foi publicado: aparece aberto do disco e
+  //           some no site, onde o link daria 404. Ao publicar, preencha.
+  //   data    data mais recente do comunicado (AAAA-MM-DD); evento diz o que ela é
+  //   prazo   selo de urgência, mostrado só até a data limite (inclusive)
+  var CATALOGO = [
+    { titulo: 'Preço de venda: IBS e CBS dentro ou por fora', tipo: 'Guia',
+      resumo: 'O que muda na conta do preço quando a empresa do Simples passa a pagar o IBS e a CBS por fora: como é hoje e como fica, com exemplos em reais e os erros mais comuns.',
+      temas: ['Reforma Tributária', 'Simples Nacional'],
+      chaves: 'preco precificacao formacao markup margem lucro custo credito venda simples nacional guia das por fora por dentro',
+      file: 'comunicado-preco-venda-ibs-cbs.html', slug: null,
+      data: '2026-12-10', evento: 'atualizado' },
+
+    { titulo: 'Aluguéis e os novos impostos', tipo: 'Comunicado',
+      resumo: 'IBS e CBS na locação de imóveis: quem é alcançado, quanto custa e os prazos da nota fiscal e do CNPJ. Traz um teste rápido para você conferir o seu caso.',
+      temas: ['Reforma Tributária', 'Imóveis'],
+      chaves: 'aluguel alugueis alugar locacao locador locadora inquilino imovel imoveis proprietario cnpj nota fiscal nfs-e',
+      file: 'comunicado-aluguel-ibs-cbs.html', slug: 'aluguel/',
+      data: '2026-12-10', evento: 'atualizado' },
+
+    { titulo: 'IBS e CBS na nota fiscal do Simples Nacional', tipo: 'Guia',
+      resumo: 'O que preencher na NF-e e na NFC-e em cada caso — dentro do Simples, por fora, acima do sublimite e MEI —, as alíquotas de 2027 (CBS 10,4%) e as datas, pela NT 2026.005.',
+      temas: ['Reforma Tributária', 'Simples Nacional', 'Notas fiscais'],
+      chaves: 'simples nacional mei nota fiscal nfe nf-e nfce nfc-e preenchimento crt csosn cativsn gtribsn tpregimeibscbs cst cclasstrib aliquota efetiva reparticao sistema erp configuracao sublimite',
+      file: 'comunicado-simples-ibs-cbs-nota.html', slug: 'simples-ibs-cbs-nota/',
+      data: '2026-12-10', evento: 'emitido' },
+
+    { titulo: 'IBS e CBS: dentro ou fora do Simples?', tipo: 'Resumo',
+      resumo: 'A partir de 2027, a empresa do Simples Nacional escolhe se paga o IBS e a CBS dentro ou fora da guia. Quem não fizer nada continua dentro.',
+      temas: ['Reforma Tributária', 'Simples Nacional'],
+      chaves: 'simples nacional mei microempresa empresa pequeno porte guia escolha regime',
+      file: 'comunicado-simples-nacional-reforma-resumo.html', slug: 'ibs-cbs-simples/',
+      data: '2026-12-10', evento: 'atualizado',
+      prazo: { ate: '2026-12-20', texto: 'Desistência até 20/12' } },
+
+    { titulo: 'Simples Nacional e a Reforma Tributária', tipo: 'Comunicado completo',
+      resumo: 'Versão completa: prazos da escolha, quando compensa, sublimite e demais mudanças da Resolução CGSN nº 190/2026, com a alíquota da CBS de 2027 (10,4%) fixada pelo Senado.',
+      temas: ['Reforma Tributária', 'Simples Nacional'],
+      chaves: 'simples nacional mei microempresa empresa pequeno porte guia escolha regime sublimite cgsn resolucao',
+      file: 'comunicado-simples-nacional-reforma.html', slug: 'ibs-cbs-simples-completo/',
+      data: '2026-12-10', evento: 'atualizado',
+      prazo: { ate: '2026-12-20', texto: 'Desistência até 20/12' } },
+
+    { titulo: 'Vínculo NCM/NBS × cClassTrib', tipo: 'Ferramenta de consulta',
+      resumo: 'Digite o CFOP ou o NCM/NBS e veja o CST e o cClassTrib do IBS e da CBS: por operação (transferência, remessa, devolução, bonificação) ou por produto, com as exceções dos anexos da LC 214/2025.',
+      temas: ['Reforma Tributária', 'Notas fiscais'],
+      chaves: 'ncm nbs cfop cclasstrib cst codigo classificacao tributaria produto servico consulta busca transferencia remessa devolucao bonificacao doacao brinde conserto comodato exportacao',
+      file: 'vinculo-ncm-nbs-cclasstrib.html', slug: 'vinculo-ncm-cclass/',
+      data: '2026-11-24', evento: 'vigente', ferramenta: true },
+
+    { titulo: 'Reforma Tributária: cronograma dos documentos fiscais eletrônicos', tipo: 'Comunicado',
+      resumo: 'Quando cada documento fiscal eletrônico passa a trazer IBS e CBS, conforme o Ato Conjunto nº 4/2026 com os adiamentos do Ato nº 7/2026, e o que muda para o Simples Nacional.',
+      temas: ['Reforma Tributária', 'Notas fiscais'],
+      chaves: 'nfe nf-e nfce nfc-e cte nfs-e nota fiscal documento fiscal eletronico dfe ato conjunto prazo adiamento adiado prorrogado locacao condominio',
+      file: 'comunicado-cronograma-dfe-ibs-cbs-v2.html', slug: 'ibs-cbs/',
+      data: '2026-11-24', evento: 'atualizado' },
+
+    { titulo: 'Registro de empresas', tipo: 'Checklist',
+      resumo: 'O que reunir e o que decidir para abrir a sua empresa: documentos pessoais, dados do imóvel e as definições do contrato social.',
+      temas: ['Abrir empresa'],
+      chaves: 'abertura abrir empresa cnpj contrato social junta comercial constituicao registro',
+      file: 'registro-v3.html', slug: 'registro/',
+      data: '2026-08-04', evento: 'emitido' },
+
+    { titulo: 'Nova regra para notas de crédito e débito na NF-e', tipo: 'Comunicado',
+      resumo: 'Grupos tributários permitidos no XML das notas de crédito (finalidade 5) e de débito (finalidade 6).',
+      temas: ['Notas fiscais'],
+      chaves: 'nfe nf-e nota fiscal credito debito xml finalidade regra',
+      file: 'comunicado-nfe-credito-debito.html', slug: 'guia-nfe/',
+      data: null },
+
+    { titulo: 'Guia prático NF-e: grupos tributários em notas de crédito e débito', tipo: 'Guia',
+      resumo: 'Tabelas de consulta com os grupos tributários permitidos no XML das notas de crédito e de débito.',
+      temas: ['Notas fiscais'],
+      chaves: 'nfe nf-e nota fiscal credito debito xml finalidade tabela guia',
+      file: 'guia-nfe-credito-debito.html', slug: null,
+      data: null },
+
+    { titulo: 'Certificado digital A1 por videoconferência', tipo: 'Passo a passo',
+      resumo: 'Como emitir o certificado digital A1 (e-CPF ou e-CNPJ) que a Kluke solicitou, sem sair de casa: o que preparar, os quatro passos e o que fazer se algo der errado.',
+      temas: ['Certificado digital'],
+      chaves: 'certificado digital a1 ecpf e-cpf ecnpj e-cnpj videoconferencia video soluti dominio emissao senha biometria renovacao',
+      file: 'certificado-digital-a1.html', slug: 'certificado/',
+      data: '2026-12-10', evento: 'emitido' },
+
+    { titulo: 'Documentos para o Imposto de Renda', tipo: 'Checklist',
+      resumo: 'Os documentos necessários para a declaração de Imposto de Renda Pessoa Física, ano-base 2026 (exercício 2027).',
+      temas: ['Imposto de Renda'],
+      chaves: 'ir irpf declaracao imposto de renda pessoa fisica documentos restituicao',
+      file: 'ir2026.html', slug: 'ir/',
+      data: null }
+  ];
+
+  // ─── Utilidades ─────────────────────────────────────────────────────────────
+  var NOVO_DIAS = 21;   // "Novo" e "Atualizado" valem por três semanas
+  var noDisco = location.protocol === 'file:';
+
+  function semAcento(s){
+    return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  }
+  function paraData(iso){ return new Date(iso + 'T12:00:00'); }
+  function dmy(iso){ var p = iso.split('-'); return p[2] + '/' + p[1] + '/' + p[0]; }
+  function diasDesde(iso){ return Math.floor((Date.now() - paraData(iso).getTime()) / 864e5); }
+  function href(c){ return (noDisco || !c.slug) ? c.file : c.slug; }
+  function rotulo(c){
+    if(!c.data) return '';
+    var pre = c.evento === 'emitido' ? 'Emitido em ' : c.evento === 'vigente' ? 'Vigente em ' : 'Atualizado em ';
+    return pre + dmy(c.data);
+  }
+  function el(tag, cls, txt){
+    var e = document.createElement(tag);
+    if(cls) e.className = cls;
+    if(txt != null) e.textContent = txt;
+    return e;
+  }
+
+  // Ordem: data decrescente; itens sem data ficam no fim, na ordem do catálogo.
+  var itens = CATALOGO.filter(function(c){ return noDisco || c.slug; }).map(function(c, i){
+    c._i = i;
+    c._busca = semAcento([c.titulo, c.resumo, c.tipo, c.temas.join(' '), c.chaves || ''].join(' '));
+    return c;
+  }).sort(function(a, b){
+    if(a.data && b.data) return a.data < b.data ? 1 : a.data > b.data ? -1 : a._i - b._i;
+    if(a.data) return -1;
+    if(b.data) return 1;
+    return a._i - b._i;
+  });
+
+  var temas = [];
+  itens.forEach(function(c){ c.temas.forEach(function(t){ if(temas.indexOf(t) < 0) temas.push(t); }); });
+  temas.sort(function(a, b){
+    return itens.filter(function(c){ return c.temas.indexOf(b) > -1; }).length -
+           itens.filter(function(c){ return c.temas.indexOf(a) > -1; }).length ||
+           a.localeCompare(b, 'pt-BR');
+  });
+
+  var estado = { q: '', tema: '' };
+  var $q = document.getElementById('q');
+  var $limpar = document.getElementById('q-limpar');
+  var $chips = document.getElementById('chips');
+  var $lista = document.getElementById('lista');
+  var $conta = document.getElementById('contagem');
+  var $vazio = document.getElementById('vazio');
+
+  function passa(c){
+    if(estado.tema && c.temas.indexOf(estado.tema) < 0) return false;
+    var termos = semAcento(estado.q).split(/\s+/).filter(Boolean);
+    return termos.every(function(t){ return c._busca.indexOf(t) > -1; });
+  }
+
+  function cartao(c){
+    var a = el('a', 'card' + (c.ferramenta ? ' is-tool' : ''));
+    a.href = href(c);
+
+    var topo = el('div', 'card-top');
+    topo.appendChild(el('span', 'card-tipo', c.tipo));
+    if(c.data && c.evento !== 'vigente' && diasDesde(c.data) <= NOVO_DIAS){
+      topo.appendChild(el('span', 'badge badge-novo', c.evento === 'emitido' ? 'Novo' : 'Atualizado'));
+    }
+    if(c.prazo && Date.now() <= new Date(c.prazo.ate + 'T23:59:59').getTime()){
+      topo.appendChild(el('span', 'badge badge-prazo', c.prazo.texto));
+    }
+    a.appendChild(topo);
+
+    a.appendChild(el('div', 'card-h', c.titulo));
+    a.appendChild(el('div', 'card-t', c.resumo));
+
+    var pe = el('div', 'card-foot');
+    pe.appendChild(el('span', 'card-data', rotulo(c)));
+    pe.appendChild(el('span', 'card-abrir', c.ferramenta ? 'Usar →' : 'Ler →'));
+    a.appendChild(pe);
+    return a;
+  }
+
+  function desenhaChips(){
+    $chips.textContent = '';
+    function chip(rot, valor, n){
+      var b = el('button', 'chip');
+      b.type = 'button';
+      b.setAttribute('aria-pressed', String(estado.tema === valor));
+      b.appendChild(document.createTextNode(rot));
+      b.appendChild(el('span', 'chip-n', String(n)));
+      b.addEventListener('click', function(){
+        estado.tema = (estado.tema === valor) ? '' : valor;
+        desenha();
+      });
+      $chips.appendChild(b);
+    }
+    // Os números respeitam a busca em andamento, para o filtro nunca prometer
+    // um resultado que a lista não mostra.
+    var base = itens.filter(function(c){
+      var ant = estado.tema; estado.tema = '';
+      var ok = passa(c); estado.tema = ant; return ok;
+    });
+    chip('Todos', '', base.length);
+    temas.forEach(function(t){
+      chip(t, t, base.filter(function(c){ return c.temas.indexOf(t) > -1; }).length);
+    });
+  }
+
+  function desenha(){
+    var vis = itens.filter(passa);
+    $lista.textContent = '';
+    vis.forEach(function(c){ $lista.appendChild(cartao(c)); });
+    desenhaChips();
+    $limpar.hidden = !estado.q;
+    $vazio.classList.toggle('is-shown', vis.length === 0);
+    var filtrado = estado.q || estado.tema;
+    $conta.textContent = vis.length === 0 ? '' :
+      filtrado ? vis.length + (vis.length === 1 ? ' resultado' : ' resultados') + ' de ' + itens.length :
+                 itens.length + ' publicações, das mais recentes às mais antigas';
+  }
+
+  $q.addEventListener('input', function(){ estado.q = $q.value; desenha(); });
+  $limpar.addEventListener('click', function(){ $q.value = ''; estado.q = ''; desenha(); $q.focus(); });
+  document.getElementById('ver-todos').addEventListener('click', function(){
+    $q.value = ''; estado.q = ''; estado.tema = ''; desenha(); $q.focus();
+  });
+
+  document.getElementById('app').hidden = false;
+  desenha();
+})();
+</script>
+</body>
+</html>
