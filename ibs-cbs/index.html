@@ -141,6 +141,10 @@ body{background:#e8e4de;font-family:'Source Sans 3',sans-serif;min-height:100vh;
 .com-footer-social a:hover{border-color:var(--gold);color:var(--gold)}
 .com-footer-social svg{width:15px;height:15px}
 .com-footer-fine{border-top:1px solid rgba(255,255,255,.15);margin-top:18px;padding-top:12px;font-size:11px;color:rgba(255,255,255,.55);text-align:center;line-height:1.7}
+/* Volta ao catálogo (a raiz do site). Só em tela: no papel não é clicável. */
+.com-footer .com-todos{display:table;margin:0 auto 20px;padding:8px 20px;border:1px solid var(--gold);border-radius:20px;color:var(--gold-light);font-size:13px;font-weight:600;text-align:center}
+.com-footer .com-todos:hover{background:var(--gold);color:var(--navy)}
+@media print{.com-footer .com-todos{display:none}}
 .btn-print{position:fixed;bottom:28px;right:28px;background:var(--navy);color:var(--gold);border:1px solid var(--gold);border-radius:50px;padding:12px 22px;font-family:'Source Sans 3',sans-serif;font-size:14px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:8px;box-shadow:0 4px 16px rgba(13,31,60,.25);transition:background .2s,color .2s;z-index:999}
 .btn-print:hover{background:var(--gold);color:var(--navy)}
 /* O botão flutuante não pode cobrir o rodapé (CNPJ) ao rolar até o fim: reserva um respiro sob a página e afasta o botão da borda. Só em tela; na impressão o botão some. */
@@ -226,7 +230,7 @@ body{background:#e8e4de;font-family:'Source Sans 3',sans-serif;min-height:100vh;
 
   <!-- Cabeçalho -->
   <div class="com-header">
-  <a href="https://www.kluke.com.br" target="_blank" rel="noopener">
+  <a href="https://link.kluke.com.br/" title="Ver todos os comunicados">
     <img class="com-header-logo" src="https://link.kluke.com.br/images/KlukeLogo.svg" alt="Kluke Serviços Contábeis">
   </a>
   <div class="com-header-rules">
@@ -234,7 +238,7 @@ body{background:#e8e4de;font-family:'Source Sans 3',sans-serif;min-height:100vh;
   </div>
   <h1 class="com-title">Reforma Tributária: documentos fiscais eletrônicos para IBS e CBS</h1>
   <div class="com-subtitle">Ato Conjunto nº 4, de 30/07/2026, alterado pelo nº 7, de 11/11/2026 — Receita Federal e Comitê Gestor do IBS</div>
-    <span class="updated-badge">Atualizado em 24/11/2026</span>
+    <span class="updated-badge">Atualizado em 11/12/2026</span>
   </div>
   <div class="com-gold-bar"></div>
 
@@ -436,7 +440,7 @@ body{background:#e8e4de;font-family:'Source Sans 3',sans-serif;min-height:100vh;
 
     <div class="com-obs">
       <span class="com-obs-label">Em resumo</span>
-      <p>Empresas do <strong>Simples Nacional</strong>: nada muda agora. A nota de serviço da maioria dos serviços começa em <strong>01/01/2027</strong>; a NF-e, a NFC-e e os demais documentos, em <strong>01/03/2027</strong>.</p>
+      <p>Empresas do <strong>Simples Nacional</strong>: nada muda agora. A nota de serviço da maioria dos serviços começa em <strong>01/01/2027</strong>; a NF-e, a NFC-e e os demais documentos, em <strong>01/03/2027</strong>. Os campos do Simples na NF-e e na NFC-e já são aceitos a partir de 14/12/2026: <a href="https://link.kluke.com.br/simples-ibs-cbs-nota/" target="_blank" rel="noopener" style="color:var(--gold-text)">veja como preencher</a>.</p>
       <p>Demais regimes que já emitem <strong>NF-e, CT-e</strong> e similares: esses documentos precisam contemplar IBS e CBS <strong>a partir de 03/08/2026</strong>.</p>
       <p>Demais regimes que prestam <strong>serviços</strong>: a maioria já emite desde 01/10/2026; locações, condomínios e demais serviços em <strong>01/01/2027</strong>; plataformas digitais, software e transporte de passageiros em <strong>01/03/2027</strong>.</p>
     </div>
@@ -451,6 +455,7 @@ body{background:#e8e4de;font-family:'Source Sans 3',sans-serif;min-height:100vh;
 
   <!-- Rodapé -->
   <div class="com-footer">
+  <a class="com-todos" href="https://link.kluke.com.br/">Ver todos os comunicados</a>
   <div class="com-footer-cols">
     <div class="com-footer-col">
       <div class="com-footer-h">Dúvidas? Fale conosco</div>

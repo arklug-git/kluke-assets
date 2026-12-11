@@ -248,6 +248,14 @@ body{background:#e8e4de;font-family:'Source Sans 3',sans-serif;min-height:100vh}
   //   data    data mais recente do comunicado (AAAA-MM-DD); evento diz o que ela é
   //   prazo   selo de urgência, mostrado só até a data limite (inclusive)
   var CATALOGO = [
+    { titulo: 'Crédito de CBS sobre o estoque', tipo: 'Guia',
+      resumo: 'Quem tem mercadoria em estoque na virada do ano pode ganhar crédito de 9,25% para abater a CBS em 2027. Veja se a sua empresa tem direito e como fazer o inventário de 31/12.',
+      temas: ['Reforma Tributária'],
+      chaves: 'estoque estoques inventario mercadoria credito presumido cbs pis cofins lucro presumido lucro real contagem balanco',
+      file: 'comunicado-estoque-cbs.html', slug: 'estoque-cbs/',
+      data: '2026-12-11', evento: 'emitido',
+      prazo: { ate: '2026-12-31', texto: 'Inventário em 31/12' } },
+
     { titulo: 'Preço de venda: IBS e CBS dentro ou por fora', tipo: 'Guia',
       resumo: 'O que muda na conta do preço quando a empresa do Simples passa a pagar o IBS e a CBS por fora: como é hoje e como fica, com exemplos em reais e os erros mais comuns.',
       temas: ['Reforma Tributária', 'Simples Nacional'],
@@ -267,14 +275,14 @@ body{background:#e8e4de;font-family:'Source Sans 3',sans-serif;min-height:100vh}
       temas: ['Reforma Tributária', 'Simples Nacional', 'Notas fiscais'],
       chaves: 'simples nacional mei nota fiscal nfe nf-e nfce nfc-e preenchimento crt csosn cativsn gtribsn tpregimeibscbs cst cclasstrib aliquota efetiva reparticao sistema erp configuracao sublimite',
       file: 'comunicado-simples-ibs-cbs-nota.html', slug: 'simples-ibs-cbs-nota/',
-      data: '2026-12-10', evento: 'emitido' },
+      data: '2026-12-11', evento: 'atualizado' },
 
     { titulo: 'IBS e CBS: dentro ou fora do Simples?', tipo: 'Resumo',
       resumo: 'A partir de 2027, a empresa do Simples Nacional escolhe se paga o IBS e a CBS dentro ou fora da guia. Quem não fizer nada continua dentro.',
       temas: ['Reforma Tributária', 'Simples Nacional'],
       chaves: 'simples nacional mei microempresa empresa pequeno porte guia escolha regime',
       file: 'comunicado-simples-nacional-reforma-resumo.html', slug: 'ibs-cbs-simples/',
-      data: '2026-12-10', evento: 'atualizado',
+      data: '2026-12-11', evento: 'atualizado',
       prazo: { ate: '2026-12-20', texto: 'Desistência até 20/12' } },
 
     { titulo: 'Simples Nacional e a Reforma Tributária', tipo: 'Comunicado completo',
@@ -282,7 +290,7 @@ body{background:#e8e4de;font-family:'Source Sans 3',sans-serif;min-height:100vh}
       temas: ['Reforma Tributária', 'Simples Nacional'],
       chaves: 'simples nacional mei microempresa empresa pequeno porte guia escolha regime sublimite cgsn resolucao',
       file: 'comunicado-simples-nacional-reforma.html', slug: 'ibs-cbs-simples-completo/',
-      data: '2026-12-10', evento: 'atualizado',
+      data: '2026-12-11', evento: 'atualizado',
       prazo: { ate: '2026-12-20', texto: 'Desistência até 20/12' } },
 
     { titulo: 'Vínculo NCM/NBS × cClassTrib', tipo: 'Ferramenta de consulta',
@@ -297,7 +305,7 @@ body{background:#e8e4de;font-family:'Source Sans 3',sans-serif;min-height:100vh}
       temas: ['Reforma Tributária', 'Notas fiscais'],
       chaves: 'nfe nf-e nfce nfc-e cte nfs-e nota fiscal documento fiscal eletronico dfe ato conjunto prazo adiamento adiado prorrogado locacao condominio',
       file: 'comunicado-cronograma-dfe-ibs-cbs-v2.html', slug: 'ibs-cbs/',
-      data: '2026-11-24', evento: 'atualizado' },
+      data: '2026-12-11', evento: 'atualizado' },
 
     { titulo: 'Registro de empresas', tipo: 'Checklist',
       resumo: 'O que reunir e o que decidir para abrir a sua empresa: documentos pessoais, dados do imóvel e as definições do contrato social.',
@@ -320,12 +328,12 @@ body{background:#e8e4de;font-family:'Source Sans 3',sans-serif;min-height:100vh}
       file: 'guia-nfe-credito-debito.html', slug: null,
       data: null },
 
-    { titulo: 'Certificado digital A1 por videoconferência', tipo: 'Passo a passo',
-      resumo: 'Como emitir o certificado digital A1 (e-CPF ou e-CNPJ) que a Kluke solicitou, sem sair de casa: o que preparar, os quatro passos e o que fazer se algo der errado.',
+    { titulo: 'Certificado digital A1', tipo: 'Passo a passo',
+      resumo: 'Emita o seu certificado digital A1 (e-CPF ou e-CNPJ) com a Kluke, sem sair de casa: o que preparar, os quatro passos e o que fazer se algo der errado.',
       temas: ['Certificado digital'],
       chaves: 'certificado digital a1 ecpf e-cpf ecnpj e-cnpj videoconferencia video soluti dominio emissao senha biometria renovacao',
       file: 'certificado-digital-a1.html', slug: 'certificado/',
-      data: '2026-12-10', evento: 'emitido' },
+      data: '2026-12-11', evento: 'atualizado' },
 
     { titulo: 'Documentos para o Imposto de Renda', tipo: 'Checklist',
       resumo: 'Os documentos necessários para a declaração de Imposto de Renda Pessoa Física, ano-base 2026 (exercício 2027).',

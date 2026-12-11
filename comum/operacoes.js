@@ -292,25 +292,29 @@ window.KLUKE_OPERACOES = (function () {
        sn   Simples Nacional ou MEI — CSOSN; IBS/CBS dentro da guia, fora da nota
             em 2026. A obrigação começa em 2027 — NF-e e NFC-e em 01/03/2027, NFS-e
             da maioria dos serviços em 01/01/2027 (Ato Conjunto RFB/CGIBS nº 4, art.
-            1º, § 1º, na redação do nº 7/2026) —, mas o leiaute do CRT 1 ainda não
-            foi publicado (NT 2025.002). Não afirmar "nunca preenche".
+            1º, § 1º, na redação do nº 7/2026) —, pelo leiaute da NT
+            2026.005 (guia em /simples-ibs-cbs-nota/). O MEI (CRT 4) não preenche.
        hib  Simples com IBS/CBS por fora (opção até 30/10/2026, efeito em
-            01/01/2027) — CSOSN e IBS/CBS destacados, pela tabela.
+            01/01/2027) — CSOSN e IBS/CBS destacados, pela tabela. O imposto é
+            devido desde janeiro, mas o § 1º acima não separa quem paga por fora:
+            a NF-e/NFC-e só é obrigatória em 01/03/2027. Destacar desde janeiro é
+            orientação da Kluke, não da norma.
        rn   Lucro Presumido ou Real — CST de ICMS, PIS/COFINS e IPI caso a caso,
             e IBS/CBS pela tabela. */
   var REGIMES = {
     sn:  { n: 'Simples Nacional ou MEI',
            nota: 'No ICMS vai o <b>CSOSN</b>. O IBS e a CBS são pagos dentro da guia do Simples (DAS) e <b>não são preenchidos na nota em 2026</b>. ' +
-                 'A NF-e e a NFC-e do Simples passam a ter os campos de IBS e CBS a partir de <b>01/03/2027</b> (Ato Conjunto RFB/CGIBS nº 7/2026); as regras desse preenchimento ainda não foram publicadas, e avisaremos quando saírem.' },
+                 'Na NF-e e na NFC-e do Simples eles passam a ser obrigatórios em <b>01/03/2027</b> (Ato Conjunto RFB/CGIBS nº 7/2026); o MEI continua sem preencher. <a href="https://link.kluke.com.br/simples-ibs-cbs-nota/" target="_blank" rel="noopener">Veja como preencher em 2027</a>.' },
     hib: { n: 'Simples com IBS e CBS por fora',
-           nota: 'Vale para quem optou por pagar o IBS e a CBS fora do Simples: <b>começa em 01/01/2027</b> (opção até 30/10/2026). ' +
-                 'Na nota vão o <b>CSOSN</b> no ICMS e o <b>IBS e a CBS destacados</b>, com CST e cClassTrib desta consulta. Até 31/12/2026 a nota segue como a do Simples.' },
+           nota: 'Vale para quem optou por pagar o IBS e a CBS fora do Simples: <b>o imposto por fora começa em 01/01/2027</b> (opção até 30/10/2026). ' +
+                 'Na NF-e e na NFC-e o destaque só é obrigatório em <b>01/03/2027</b>, mas recomendamos destacar desde janeiro: o imposto já é devido, e o cliente empresa precisa dele na nota para o crédito. ' +
+                 'Na nota vão o <b>CSOSN</b> no ICMS e o <b>IBS e a CBS destacados</b>, com CST e cClassTrib desta consulta. Até 31/12/2026 a nota segue como a do Simples. <a href="https://link.kluke.com.br/simples-ibs-cbs-nota/" target="_blank" rel="noopener">Veja como preencher em 2027</a>.' },
     rn:  { n: 'Lucro Presumido ou Lucro Real',
            nota: 'Na nota vão o <b>IBS e a CBS</b> com CST e cClassTrib desta consulta, obrigatórios desde 03/08/2026. ' +
                  'O <b>ICMS, o PIS/COFINS e o IPI</b> dependem do produto, do estado e da tributação da sua empresa: <b>configuramos caso a caso</b>.' }
   };
   var IBS_SIMPLES = '<b>Não preencha o IBS e a CBS em 2026.</b> No Simples eles são pagos dentro da guia (DAS). ' +
-                    'Para 2027 as regras da nota do Simples ainda não foram publicadas.';
+                    'Na NF-e e na NFC-e o preenchimento passa a ser obrigatório em 01/03/2027, menos para o MEI: <a href="https://link.kluke.com.br/simples-ibs-cbs-nota/" target="_blank" rel="noopener">veja como</a>.';
 
   /* ─── Nome de balcão de cada classificação que aparece em NCM ───
      O nome oficial ("Vendas de produtos destinados à alimentação humana
@@ -343,7 +347,7 @@ window.KLUKE_OPERACOES = (function () {
 
   /* ─── Validade ───
      As duas páginas foram escritas com as regras de 2026. Na virada, o Simples
-     passa a ter IBS/CBS na nota (leiaute do CRT 1 ainda não publicado) e o
+     passa a ter IBS/CBS na nota (NT 2026.005, obrigatório em 01/03/2027) e o
      Simples híbrido começa: a partir de REVISAO.desde as páginas mostram a
      faixa abaixo até alguém rever os textos e adiar a data. A tabela do SVRS
      também envelhece: passados DIAS_SVRS da coleta, a página diz a data. */

@@ -333,6 +333,10 @@ table.nota-ex tr.normal td{color:var(--muted)}
 .com-footer-social a:hover{border-color:var(--gold);color:var(--gold)}
 .com-footer-social svg{width:15px;height:15px}
 .com-footer-fine{border-top:1px solid rgba(255,255,255,.15);margin-top:18px;padding-top:12px;font-size:11px;color:rgba(255,255,255,.55);text-align:center;line-height:1.7}
+/* Volta ao catálogo (a raiz do site). Só em tela: no papel não é clicável. */
+.com-footer .com-todos{display:table;margin:0 auto 20px;padding:8px 20px;border:1px solid var(--gold);border-radius:20px;color:var(--gold-light);font-size:13px;font-weight:600;text-align:center}
+.com-footer .com-todos:hover{background:var(--gold);color:var(--navy)}
+@media print{.com-footer .com-todos{display:none}}
 
 .btn-print{position:fixed;bottom:28px;right:28px;background:var(--navy);color:var(--gold);border:1px solid var(--gold);border-radius:50px;padding:12px 22px;font-family:'Source Sans 3',sans-serif;font-size:14px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:8px;box-shadow:0 4px 16px rgba(13,31,60,.25);transition:background .2s,color .2s;z-index:800}
 .btn-print:hover{background:var(--gold);color:var(--navy)}
@@ -460,7 +464,7 @@ table.nota-ex tr.normal td{color:var(--muted)}
 <div class="com-wrapper">
 
 <div class="com-header">
-  <a href="https://www.kluke.com.br" target="_blank" rel="noopener">
+  <a href="https://link.kluke.com.br/" title="Ver todos os comunicados">
     <img class="com-header-logo" src="https://link.kluke.com.br/images/KlukeLogo.svg" alt="Kluke Serviços Contábeis">
   </a>
   <div class="com-header-rules">
@@ -601,6 +605,7 @@ table.nota-ex tr.normal td{color:var(--muted)}
 </div>
 
 <div class="com-footer">
+  <a class="com-todos" href="https://link.kluke.com.br/">Ver todos os comunicados</a>
   <div class="com-footer-cols">
     <div class="com-footer-col">
       <div class="com-footer-h">Dúvidas? Fale conosco</div>
@@ -655,7 +660,7 @@ table.nota-ex tr.normal td{color:var(--muted)}
   var base = location.protocol === 'file:' ? '' : '/';
   [
    "comum/vinculo-dados.js?v=2026-11-24",
-   "comum/operacoes.js?v=2026-11-24",
+   "comum/operacoes.js?v=2026-12-11",
    "comum/sinonimos.js?v=2026-10-29e",
    "comum/busca.js?v=2026-10-29"
   ].forEach(function (s) {

@@ -120,6 +120,10 @@ td.col-rule{color:var(--text)}
 .com-footer-social a:hover{border-color:var(--gold);color:var(--gold)}
 .com-footer-social svg{width:15px;height:15px}
 .com-footer-fine{border-top:1px solid rgba(255,255,255,.15);margin-top:18px;padding-top:12px;font-size:11px;color:rgba(255,255,255,.55);text-align:center;line-height:1.7}
+/* Volta ao catálogo (a raiz do site). Só em tela: no papel não é clicável. */
+.com-footer .com-todos{display:table;margin:0 auto 20px;padding:8px 20px;border:1px solid var(--gold);border-radius:20px;color:var(--gold-light);font-size:13px;font-weight:600;text-align:center}
+.com-footer .com-todos:hover{background:var(--gold);color:var(--navy)}
+@media print{.com-footer .com-todos{display:none}}
 /* Mesma ideia do .addr-p: bloco na tela, inline com separador no papel — lá
    a linha fina precisa caber em uma só. */
 .com-footer-fine .emitido{display:block}
@@ -136,7 +140,7 @@ td.col-rule{color:var(--text)}
 .example-btn:hover{background:var(--gold);color:#fff}
 .example-btn::after{content:'→';font-weight:700}
 
-dialog.modal{border:none;border-radius:10px;padding:0;max-width:480px;width:90%;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog.modal{margin:auto;border:none;border-radius:10px;padding:0;max-width:480px;width:90%;box-shadow:0 20px 60px rgba(0,0,0,.35)}
 dialog.modal::backdrop{background:rgba(13,31,60,.55)}
 .modal-head{background:var(--navy);color:#fff;padding:15px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
 .modal-head h3{font-family:'Playfair Display',serif;font-size:15px;font-weight:700;color:var(--gold-light);line-height:1.3}
@@ -267,7 +271,7 @@ dialog.modal::backdrop{background:rgba(13,31,60,.55)}
 <div class="com-wrapper">
 
 <div class="com-header">
-  <a href="https://www.kluke.com.br" target="_blank" rel="noopener">
+  <a href="https://link.kluke.com.br/" title="Ver todos os comunicados">
     <img class="com-header-logo" src="https://link.kluke.com.br/images/KlukeLogo.svg" alt="Kluke Serviços Contábeis">
   </a>
   <div class="com-header-rules">
@@ -336,7 +340,9 @@ dialog.modal::backdrop{background:rgba(13,31,60,.55)}
       <div class="when">Após ressarcimento</div>
       <div class="info-card-main">
         <div class="info-card-h">Quando não dá para voltar para dentro</div>
-        <div class="info-card-body">Quem paga por fora e recebeu de volta (ressarcimento) crédito de IBS ou CBS neste ano ou no ano passado <strong>não pode voltar</strong> a pagá-los dentro do Simples.</div>
+        <div class="info-card-body">Quem paga por fora e recebeu <strong>em dinheiro</strong> (ressarcimento) crédito de IBS ou de CBS neste ano ou no ano passado <strong>não pode voltar</strong> a pagá-los dentro do Simples. Receber de um só já trava os dois. Ter crédito sobrando, ou usá-lo para abater o imposto, não trava.<br>
+          <button class="example-btn" type="button" onclick="document.getElementById('modal-ressarcimento').showModal()">Ver exemplo</button>
+        </div>
       </div>
     </div>
 
@@ -447,11 +453,12 @@ dialog.modal::backdrop{background:rgba(13,31,60,.55)}
     Pediu para pagar por fora a partir de janeiro? Com a alíquota da CBS definida, vale refazer a conta antes de 20 de dezembro, último dia para desistir. Pagar o IBS e a CBS dentro ou fora do Simples depende de para quem a sua empresa vende e de quem ela compra. Se ela <strong>vende muito para outras empresas</strong> ou <strong>compra muito de fornecedores que cobram IBS e CBS cheios</strong>, vamos fazer a conta juntos. Se vende principalmente para o consumidor final, continuar pagando dentro — sem fazer nada — tende a ser o melhor caminho.
   </div>
 
-  <div class="src-note">Conteúdo conferido com as Resoluções CGSN nº 186/2026 (com as alterações da nº 194, de 25/09/2026), nº 190/2026 e nº 196/2026, com a decisão do Senado sobre a alíquota da CBS (PRS 76/2026, 09/12/2026), com a LC 214/2025 (art. 41), com a Lei Complementar nº 123/2006 (art. 3º, §§ 9º e 9º-A), com o <a href="https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/agosto/cgsn-atualiza-regras-do-simples-nacional-para-adequacao-a-reforma-tributaria-do-consumo" target="_blank" rel="noopener">comunicado oficial da Receita Federal</a> de agosto de 2026 e com o <a href="https://www8.receita.fazenda.gov.br/SimplesNacional/Arquivos/manual/Roteiro%20da%20op%C3%A7%C3%A3o%20pelo%20Simles%20Nacional%20para%20o%20ano%20de%202027.pdf" target="_blank" rel="noopener">Roteiro da Opção pelo Simples Nacional para 2027</a> (CGSN, 21/08/2026).</div>
+  <div class="src-note">Conteúdo conferido com as Resoluções CGSN nº 186/2026 (com as alterações da nº 194, de 25/09/2026), nº 190/2026 e nº 196/2026, com a decisão do Senado sobre a alíquota da CBS (PRS 76/2026, 09/12/2026), com a LC 214/2025 (art. 41), com o Decreto nº 12.955/2026 (arts. 39 e 41, com as alterações do Decreto nº 13.194/2026), com a Lei Complementar nº 123/2006 (art. 3º, §§ 9º e 9º-A), com o <a href="https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/agosto/cgsn-atualiza-regras-do-simples-nacional-para-adequacao-a-reforma-tributaria-do-consumo" target="_blank" rel="noopener">comunicado oficial da Receita Federal</a> de agosto de 2026 e com o <a href="https://www8.receita.fazenda.gov.br/SimplesNacional/Arquivos/manual/Roteiro%20da%20op%C3%A7%C3%A3o%20pelo%20Simles%20Nacional%20para%20o%20ano%20de%202027.pdf" target="_blank" rel="noopener">Roteiro da Opção pelo Simples Nacional para 2027</a> (CGSN, 21/08/2026).</div>
 
 </div>
 
 <div class="com-footer">
+  <a class="com-todos" href="https://link.kluke.com.br/">Ver todos os comunicados</a>
   <div class="com-footer-cols">
     <div class="com-footer-col">
       <div class="com-footer-h">Dúvidas? Fale conosco</div>
@@ -473,7 +480,7 @@ dialog.modal::backdrop{background:rgba(13,31,60,.55)}
     </div>
   </div>
   <div class="com-footer-fine">
-    © 2026 Kluke Serviços Contábeis e Econômicos Ltda &nbsp;·&nbsp; CNPJ 76.860.386/0001-73 &nbsp;·&nbsp; CRC-SC 1081<span class="emitido">Emitido em 17/08/2026 &nbsp;·&nbsp; Atualizado em 10/12/2026</span>
+    © 2026 Kluke Serviços Contábeis e Econômicos Ltda &nbsp;·&nbsp; CNPJ 76.860.386/0001-73 &nbsp;·&nbsp; CRC-SC 1081<span class="emitido">Emitido em 17/08/2026 &nbsp;·&nbsp; Atualizado em 11/12/2026</span>
   </div>
 </div>
 <button class="btn-print" onclick="window.print()"><svg style="width:16px;height:16px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>Imprimir</button>
@@ -481,6 +488,14 @@ dialog.modal::backdrop{background:rgba(13,31,60,.55)}
 <dialog class="modal" id="modal-prazo-ibs">
   <div class="modal-head"><h3>Escolher como pagar IBS e CBS</h3><button class="modal-close" type="button" onclick="document.getElementById('modal-prazo-ibs').close()" aria-label="Fechar">✕</button></div>
   <div class="modal-body">Essa decisão é <strong>separada</strong> da entrada no Simples e só existe para quem está no regime — empresa aberta durante o ano faz as duas escolhas juntas, na inscrição do CNPJ. Quem decidiu <strong>até 30 de outubro de 2026</strong> passa a pagar IBS/CBS por fora a partir de 1º de janeiro de 2027 (e pode desistir até 20/12/2026). Quem decidir em <strong>março de 2027</strong> muda a partir de 1º de julho de 2027 — meio ano depois. Enquanto não decidir nada, o IBS e a CBS continuam sendo pagos dentro do Simples, normalmente.</div>
+</dialog>
+
+<dialog class="modal" id="modal-ressarcimento">
+  <div class="modal-head"><h3>Quem recebeu crédito em dinheiro</h3><button class="modal-close" type="button" onclick="document.getElementById('modal-ressarcimento').close()" aria-label="Fechar">✕</button></div>
+  <div class="modal-body"><strong>Recebeu em 2027:</strong> a empresa segue no Simples, mas paga o IBS e a CBS por fora em 2027 e em 2028. Só pode voltar a partir de janeiro de 2029, se não receber de novo.
+    <div class="modal-example"><strong>Não recebeu:</strong> pode pedir a volta em março de 2027, valendo a partir de julho.</div>
+    <div class="modal-example"><strong>Antes de voltar, confira os créditos.</strong> Se houver ressarcimento pedido e ainda não pago, os prazos do fisco ficam suspensos por até 5 anos. E quem registrou o <a href="https://link.kluke.com.br/estoque-cbs/" target="_blank" rel="noopener" style="color:var(--gold-text)">crédito de CBS sobre o estoque</a> pode perder as parcelas que faltam.</div>
+  </div>
 </dialog>
 
 <dialog class="modal" id="modal-regime-regular">

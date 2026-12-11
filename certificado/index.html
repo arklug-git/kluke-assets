@@ -42,6 +42,8 @@ body{background:#e8e4de;font-family:'Source Sans 3',sans-serif;min-height:100vh}
 .doc-main{padding:30px 30px 44px}
 .com-intro{background:#fff;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;padding:16px 20px;margin-bottom:26px;font-size:14px;color:var(--muted);line-height:1.65}
 .com-intro strong{color:var(--navy)}
+.com-intro .intro-h{display:block;font-family:'Playfair Display',serif;font-size:17px;color:var(--navy);line-height:1.3;margin-bottom:5px}
+.com-intro a{color:var(--gold-text);font-weight:600}
 /* ─── Antes de começar: grade de requisitos ───
    Não são papéis para juntar, são condições para a chamada dar certo; por isso
    cartões curtos em vez de checklist. */
@@ -57,6 +59,8 @@ body{background:#e8e4de;font-family:'Source Sans 3',sans-serif;min-height:100vh}
 .alert-ico{flex-shrink:0;width:20px;height:20px;color:var(--gold-text);margin-top:1px}
 .alert-ico svg{width:100%;height:100%;display:block}
 .alert strong{color:var(--navy)}
+.alert-forte{border:2px solid var(--navy);font-size:15px;margin-bottom:12px}
+.alert-forte .alert-ico{color:var(--navy)}
 
 /* ─── Os quatro passos ───
    Número grande à esquerda, linha vertical ligando os passos. Assunto do e-mail
@@ -112,6 +116,10 @@ table.prob td:first-child{width:38%;font-weight:600;color:var(--navy)}
 .com-footer-social a:hover{border-color:var(--gold);color:var(--gold)}
 .com-footer-social svg{width:15px;height:15px}
 .com-footer-fine{border-top:1px solid rgba(255,255,255,.15);margin-top:18px;padding-top:12px;font-size:11px;color:rgba(255,255,255,.55);text-align:center;line-height:1.7}
+/* Volta ao catálogo (a raiz do site). Só em tela: no papel não é clicável. */
+.com-footer .com-todos{display:table;margin:0 auto 20px;padding:8px 20px;border:1px solid var(--gold);border-radius:20px;color:var(--gold-light);font-size:13px;font-weight:600;text-align:center}
+.com-footer .com-todos:hover{background:var(--gold);color:var(--navy)}
+@media print{.com-footer .com-todos{display:none}}
 .btn-print{position:fixed;bottom:28px;right:28px;background:var(--navy);color:var(--gold);border:1px solid var(--gold);border-radius:50px;padding:12px 22px;font-family:'Source Sans 3',sans-serif;font-size:14px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:8px;box-shadow:0 4px 16px rgba(13,31,60,.25);transition:background .2s,color .2s;z-index:999}
 .btn-print:hover{background:var(--gold);color:var(--navy)}
 /* O botão flutuante não pode cobrir o rodapé (CNPJ) ao rolar até o fim: reserva um respiro sob a página e afasta o botão da borda. Só em tela; na impressão o botão some. */
@@ -144,6 +152,9 @@ table.prob td:first-child{width:38%;font-weight:600;color:var(--navy)}
   .com-gold-bar{height:2px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .doc-main{padding:8px 0 0}
   .com-intro{background:none;border:none;font-size:10.5px;line-height:1.45;color:#333!important;padding:0 0 0 7px;border-left:2px solid var(--gold);margin-bottom:10px}
+  .com-intro .intro-h{font-size:12.5px;color:#000!important;margin-bottom:2px}
+  .com-intro a{color:#000!important;font-weight:400}
+  .com-intro a::after{content:" (47) 98432-1322"}
 
   /* Nada aqui depende de fundo: impresso sem "gráficos de plano de fundo",
      texto claro sobre navy some. Hierarquia por peso, corpo e filetes. */
@@ -155,6 +166,8 @@ table.prob td:first-child{width:38%;font-weight:600;color:var(--navy)}
   .prep-v{font-size:9.5px;line-height:1.35;margin-top:0;color:#454545!important}
   .alert{background:none;border:1px solid var(--gold);padding:5px 9px;font-size:9.5px;line-height:1.4;margin-bottom:10px;gap:7px;break-inside:avoid}
   .alert-ico{width:12px;height:12px}
+  .alert-forte{border:1.5px solid #000;font-size:10.5px;margin-bottom:5px}
+  .alert-forte .alert-ico,.alert-forte strong{color:#000!important}
 
   .passos{margin-bottom:10px}
   .passo{grid-template-columns:20px 1fr;gap:0 8px;padding-bottom:7px;break-inside:avoid}
@@ -216,7 +229,7 @@ table.prob td:first-child{width:38%;font-weight:600;color:var(--navy)}
 <div class="com-wrapper">
 
 <div class="com-header">
-  <a href="https://www.kluke.com.br" target="_blank" rel="noopener">
+  <a href="https://link.kluke.com.br/" title="Ver todos os comunicados">
     <img class="com-header-logo" src="https://link.kluke.com.br/images/KlukeLogo.svg" alt="Kluke Serviços Contábeis">
   </a>
   <div class="com-header-rules">
@@ -229,7 +242,7 @@ table.prob td:first-child{width:38%;font-weight:600;color:var(--navy)}
 
 <div class="doc-main">
 
-  <div class="com-intro">A Kluke solicitou o seu certificado digital A1 (<strong>e-CPF</strong> ou <strong>e-CNPJ</strong>). A identificação é feita <strong>por vídeo, sem sair de casa</strong>, pela Soluti, certificadora parceira da Domínio Sistemas. Seguindo os passos abaixo, leva poucos minutos.</div>
+  <div class="com-intro"><span class="intro-h">Seu certificado digital, emitido pela Kluke.</span>O certificado A1 (<strong>e-CPF</strong> ou <strong>e-CNPJ</strong>) é a identidade digital da sua empresa: com ele você emite nota fiscal, acessa os portais do governo e assina documentos. Com a Kluke você faz tudo <strong>por vídeo, sem sair de casa</strong>, em poucos minutos — ou, se preferir, <strong>aqui no escritório</strong>. Vence o seu ou precisa do primeiro? <a href="https://wa.me/5547984321322" target="_blank" rel="noopener">Chame a gente no WhatsApp</a>. Já pediu? Siga os passos abaixo: a identificação é feita pela Soluti, certificadora parceira da Domínio Sistemas.</div>
 
   <h2 class="sec-h">Antes de começar</h2>
   <div class="sec-sub">Confira estes pontos antes de abrir o e-mail — a maior parte dos problemas na chamada vem deles.</div>
@@ -248,8 +261,16 @@ table.prob td:first-child{width:38%;font-weight:600;color:var(--navy)}
       <div class="prep-v">Computador com câmera e microfone, ou celular.</div>
     </div>
     <div class="prep-item">
+      <div class="prep-k">E-mail e celular à mão</div>
+      <div class="prep-v">Durante a chamada vão pedir <strong>um código enviado por e-mail e outro pelo celular</strong>. Você precisa ter acesso aos dois na hora.</div>
+    </div>
+    <div class="prep-item">
+      <div class="prep-k">Papel e caneta</div>
+      <div class="prep-v">O atendente vai passar <strong>senha e códigos</strong> pelo vídeo. Tenha onde anotar.</div>
+    </div>
+    <div class="prep-item">
       <div class="prep-k">Local</div>
-      <div class="prep-v">Bem iluminado, silencioso e sem outras pessoas por perto.</div>
+      <div class="prep-v">Bem iluminado, silencioso e <strong>reservado</strong>, para você ficar sozinho.</div>
     </div>
     <div class="prep-item">
       <div class="prep-k">Aparência</div>
@@ -259,6 +280,11 @@ table.prob td:first-child{width:38%;font-weight:600;color:var(--navy)}
       <div class="prep-k">Horário</div>
       <div class="prep-v">Segunda a sexta, das 8h às 18h. <strong>Antes das 10h ou depois das 16h</strong> a fila é menor.</div>
     </div>
+  </div>
+
+  <div class="alert alert-forte">
+    <span class="alert-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></span>
+    <div><strong>Faça a videoconferência sozinho.</strong> Não pode ter <strong>auxílio externo</strong> nem <strong>outras pessoas presentes</strong>.</div>
   </div>
 
   <div class="alert">
@@ -309,7 +335,8 @@ table.prob td:first-child{width:38%;font-weight:600;color:var(--navy)}
               <li><strong>Celular:</strong> aponte a câmera do celular para o QR Code da tela, siga as instruções e, ao terminar, clique em <span class="ui">Já concluí esta etapa</span> no computador.</li>
             </ul>
           </li>
-          <li>O atendente confere os seus dados e informa a <strong>senha do certificado</strong>. Anote em local seguro.</li>
+          <li>Quando pedirem, informe o <strong>código que chega por e-mail</strong> e o <strong>que chega no celular</strong>.</li>
+          <li>O atendente confere os seus dados e passa <strong>a senha e os códigos</strong> do certificado. Anote na hora e guarde em local seguro.</li>
         </ol>
         <div class="passo-dica"><strong>A chamada caiu?</strong> Entre de novo pelo mesmo link do e-mail: ele continua valendo.</div>
       </div>
@@ -367,6 +394,7 @@ table.prob td:first-child{width:38%;font-weight:600;color:var(--navy)}
 </div>
 
 <div class="com-footer">
+  <a class="com-todos" href="https://link.kluke.com.br/">Ver todos os comunicados</a>
   <div class="com-footer-cols">
     <div class="com-footer-col">
       <div class="com-footer-h">Dúvidas? Fale conosco</div>
@@ -389,7 +417,7 @@ table.prob td:first-child{width:38%;font-weight:600;color:var(--navy)}
   </div>
   <div class="com-footer-fine">
     © 2026 Kluke Serviços Contábeis e Econômicos Ltda &nbsp;·&nbsp; CNPJ 76.860.386/0001-73 &nbsp;·&nbsp; CRC-SC 1081<br>
-    Atualizado em 10/12/2026
+    Atualizado em 11/12/2026
   </div>
 </div>
 </div>

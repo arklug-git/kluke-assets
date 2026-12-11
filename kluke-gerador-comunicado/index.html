@@ -429,6 +429,10 @@ td.ck-tag{width:106px;text-align:right;white-space:nowrap}
 .com-footer-social a:hover{border-color:var(--gold);color:var(--gold)}
 .com-footer-social svg{width:15px;height:15px}
 .com-footer-fine{border-top:1px solid rgba(255,255,255,.15);margin-top:18px;padding-top:12px;font-size:11px;color:rgba(255,255,255,.55);text-align:center;line-height:1.7}
+/* Volta ao catálogo (a raiz do site). Só em tela: no papel não é clicável. */
+.com-footer .com-todos{display:table;margin:0 auto 20px;padding:8px 20px;border:1px solid var(--gold);border-radius:20px;color:var(--gold-light);font-size:13px;font-weight:600;text-align:center}
+.com-footer .com-todos:hover{background:var(--gold);color:var(--navy)}
+@media print{.com-footer .com-todos{display:none}}
 
 @media (max-width:600px){
   .com-main{padding:22px 16px 30px}
@@ -885,7 +889,7 @@ function headerHTML(ed){
     ? `<div class="com-subtitle" contenteditable="true" data-ph="Subtítulo (opcional)" data-field="doc-subtitle"></div>`
     : (comState.subtitle.trim() ? `<div class="com-subtitle">${escHtml(comState.subtitle)}</div>` : '');
   return `<div class="com-header">
-  <a href="${FIRM.url}" target="_blank" rel="noopener"><img class="com-header-logo" src="${FIRM.logo}" alt="Kluke"></a>
+  <a href="https://link.kluke.com.br/" title="Ver todos os comunicados"${ed ? ' target="_blank" rel="noopener"' : ''}><img class="com-header-logo" src="${FIRM.logo}" alt="Kluke"></a>
   <div class="com-header-rules"><div class="com-firm-name">${escHtml(FIRM.nameShort)}</div></div>
   ${t}${s}
 </div>
@@ -909,8 +913,10 @@ function contactHTML(){
     <div class="com-cards">${cards}</div></div>`;
 }
 
-function footerHTML(){
+function footerHTML(ed){
+  // No editor abre em outra aba: na mesma, o clique descartaria o rascunho.
   return `<div class="com-footer">
+  <a class="com-todos" href="https://link.kluke.com.br/"${ed ? ' target="_blank" rel="noopener"' : ''}>Ver todos os comunicados</a>
   <div class="com-footer-cols">
     <div class="com-footer-col">
       <div class="com-footer-h">Dúvidas? Fale conosco</div>
@@ -970,7 +976,7 @@ function documentHTML(ed){
     </div>`;
   }
   h += contactHTML();
-  h += `</div>` + footerHTML() + `</div>`;
+  h += `</div>` + footerHTML(ed) + `</div>`;
   return h;
 }
 function addBtn(type, label, path){

@@ -112,6 +112,10 @@ body{background:#e8e4de;font-family:'Source Sans 3',sans-serif;min-height:100vh}
 .com-footer-social a:hover{border-color:var(--gold);color:var(--gold)}
 .com-footer-social svg{width:15px;height:15px}
 .com-footer-fine{border-top:1px solid rgba(255,255,255,.15);margin-top:18px;padding-top:12px;font-size:11px;color:rgba(255,255,255,.55);text-align:center;line-height:1.7}
+/* Volta ao catálogo (a raiz do site). Só em tela: no papel não é clicável. */
+.com-footer .com-todos{display:table;margin:0 auto 20px;padding:8px 20px;border:1px solid var(--gold);border-radius:20px;color:var(--gold-light);font-size:13px;font-weight:600;text-align:center}
+.com-footer .com-todos:hover{background:var(--gold);color:var(--navy)}
+@media print{.com-footer .com-todos{display:none}}
 .com-footer-fine .emitido{display:block}
 .btn-print{position:fixed;bottom:28px;right:28px;background:var(--navy);color:var(--gold);border:1px solid var(--gold);border-radius:50px;padding:12px 22px;font-family:'Source Sans 3',sans-serif;font-size:14px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:8px;box-shadow:0 4px 16px rgba(13,31,60,.25);transition:background .2s,color .2s;z-index:999}
 .btn-print:hover{background:var(--gold);color:var(--navy)}
@@ -226,7 +230,7 @@ body{background:#e8e4de;font-family:'Source Sans 3',sans-serif;min-height:100vh}
 <div class="com-wrapper">
 
 <div class="com-header">
-  <a href="https://www.kluke.com.br" target="_blank" rel="noopener">
+  <a href="https://link.kluke.com.br/" title="Ver todos os comunicados">
     <img class="com-header-logo" src="https://link.kluke.com.br/images/KlukeLogo.svg" alt="Kluke Serviços Contábeis">
   </a>
   <div class="com-header-rules">
@@ -280,7 +284,7 @@ body{background:#e8e4de;font-family:'Source Sans 3',sans-serif;min-height:100vh}
       </div>
       <div class="case">
         <div class="case-q">Março de 2027</div>
-        <div class="case-a"><span class="verdict">Nova chance de mudar.</span>Em março dá para passar a pagar por fora — ou voltar para dentro —, valendo a partir de julho de 2027. Sem novo pedido, a escolha feita continua valendo.</div>
+        <div class="case-a"><span class="verdict">Nova chance de mudar.</span>Em março dá para passar a pagar por fora — ou voltar para dentro —, valendo a partir de julho de 2027. Sem novo pedido, a escolha feita continua valendo. Quem recebeu crédito <strong>em dinheiro</strong> não pode voltar.</div>
       </div>
     </div>
 
@@ -350,6 +354,7 @@ body{background:#e8e4de;font-family:'Source Sans 3',sans-serif;min-height:100vh}
 </div>
 
 <div class="com-footer">
+  <a class="com-todos" href="https://link.kluke.com.br/">Ver todos os comunicados</a>
   <div class="com-footer-cols">
     <div class="com-footer-col">
       <div class="com-footer-h">Dúvidas? Fale conosco</div>
@@ -371,7 +376,7 @@ body{background:#e8e4de;font-family:'Source Sans 3',sans-serif;min-height:100vh}
     </div>
   </div>
   <div class="com-footer-fine">
-    © 2026 Kluke Serviços Contábeis e Econômicos Ltda &nbsp;·&nbsp; CNPJ 76.860.386/0001-73 &nbsp;·&nbsp; CRC-SC 1081<span class="emitido">Emitido em 15/09/2026 &nbsp;·&nbsp; Atualizado em 10/12/2026</span>
+    © 2026 Kluke Serviços Contábeis e Econômicos Ltda &nbsp;·&nbsp; CNPJ 76.860.386/0001-73 &nbsp;·&nbsp; CRC-SC 1081<span class="emitido">Emitido em 15/09/2026 &nbsp;·&nbsp; Atualizado em 11/12/2026</span>
   </div>
 </div>
 <button class="btn-print" onclick="window.print()"><svg style="width:16px;height:16px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>Imprimir</button>
