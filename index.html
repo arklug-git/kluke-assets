@@ -11,6 +11,7 @@
 <meta property="og:title" content="Kluke Contabilidade — Timbó-SC">
 <meta property="og:description" content="Contabilidade em Timbó e região desde 1983.">
 <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+<script>(function(){var d=new Date(),m=d.getMonth(),n=d.getDate();if((m===11&&n>=1)||(m===0&&n<=6))document.documentElement.classList.add('natal');})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
@@ -187,13 +188,37 @@ footer{background:var(--navy);color:#c5cede;padding:56px 0 26px;font-size:15.5px
   .wa-float{display:none}
   body{padding-bottom:calc(56px + env(safe-area-inset-bottom))}
 }
+
+/* ─── Natal: só de 1º/12 a 6/1 ───
+   O script do <head> põe a classe "natal" no <html> nessas datas; fora delas
+   nada disto aparece, e não é preciso lembrar de tirar. A logo continua a
+   oficial (KlukeLogo-original.svg: no link.kluke.com.br o KlukeLogo.svg é a
+   versão de Natal dos comunicados). */
+.natal-faixa{display:none}
+.natal .natal-faixa{display:block;background:#173d2f;color:#f3e7c4;text-align:center;font-size:14px;font-weight:600;letter-spacing:.02em;padding:8px 16px;line-height:1.35}
+.natal-faixa b{font-family:'Playfair Display',Georgia,serif;font-weight:700;color:var(--gold-light);font-size:15.5px;margin-right:6px}
+.natal-faixa .estrela{color:var(--gold-light);margin:0 8px}
+/* Varal de luzes pendurado na borda de baixo do cabeçalho */
+.natal .top::after{content:"";position:absolute;left:0;right:0;bottom:-15px;height:18px;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='18'%3E%3Cpath d='M0 2 Q20 10 40 2 T80 2 T120 2 T160 2' fill='none' stroke='%233a4a3f' stroke-width='1.2'/%3E%3Cg%3E%3Crect x='18.5' y='5.5' width='3' height='3' fill='%233a4a3f'/%3E%3Cellipse cx='20' cy='12' rx='3.4' ry='4.6' fill='%23c0392b'/%3E%3Crect x='58.5' y='5.5' width='3' height='3' fill='%233a4a3f'/%3E%3Cellipse cx='60' cy='12' rx='3.4' ry='4.6' fill='%23e8c97a'/%3E%3Crect x='98.5' y='5.5' width='3' height='3' fill='%233a4a3f'/%3E%3Cellipse cx='100' cy='12' rx='3.4' ry='4.6' fill='%232e8b57'/%3E%3Crect x='138.5' y='5.5' width='3' height='3' fill='%233a4a3f'/%3E%3Cellipse cx='140' cy='12' rx='3.4' ry='4.6' fill='%23e8c97a'/%3E%3C/g%3E%3C/svg%3E") repeat-x;
+  animation:pisca 2.4s ease-in-out infinite}
+@keyframes pisca{0%,100%{filter:brightness(1) saturate(1)}50%{filter:brightness(1.35) saturate(1.25) drop-shadow(0 0 3px rgba(232,201,122,.7))}}
+/* Neve leve na abertura, atrás do texto */
+.neve{display:none}
+.natal .neve{display:block;position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.55;
+  background-image:radial-gradient(2px 2px at 20px 30px,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 90px 120px,#fff 50%,transparent 51%),radial-gradient(2.5px 2.5px at 160px 60px,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 230px 170px,#fff 50%,transparent 51%),radial-gradient(2px 2px at 60px 200px,#fff 50%,transparent 51%);
+  background-size:260px 240px;animation:neve 18s linear infinite}
+@keyframes neve{from{background-position:0 0}to{background-position:40px 240px}}
+@media (prefers-reduced-motion:reduce){.natal .top::after,.natal .neve{animation:none}}
+@media (max-width:600px){.natal .natal-faixa{font-size:13px}.natal-faixa .extra{display:none}}
 </style>
 </head>
 <body>
 
+<div class="natal-faixa" role="note"><b>Boas festas!</b> A Kluke deseja a você um Feliz Natal<span class="extra"> e um 2027 de bons negócios</span>.<span class="estrela" aria-hidden="true">✦</span></div>
 <header class="top" id="top">
   <div class="wrap">
-    <a class="logo" href="#inicio" aria-label="Kluke Contabilidade — início"><img src="/images/KlukeLogo.svg" alt="Kluke Contabilidade"></a>
+    <a class="logo" href="#inicio" aria-label="Kluke Contabilidade — início"><img src="/images/KlukeLogo-original.svg" alt="Kluke Contabilidade"></a>
     <nav class="nav" aria-label="Principal">
       <a href="#sobre">Sobre</a>
       <a href="#servicos">Serviços</a>
@@ -210,6 +235,7 @@ footer{background:var(--navy);color:#c5cede;padding:56px 0 26px;font-size:15.5px
 
 <main id="inicio">
 <div class="hero">
+  <div class="neve" aria-hidden="true"></div>
   <div class="wrap">
     <div>
       <span class="eyebrow">Contabilidade com raiz em Timbó</span>
