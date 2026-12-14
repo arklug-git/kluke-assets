@@ -150,7 +150,7 @@ window.KLUKE_CATALOGO = [
    "Certificado digital"
   ],
   "slug": "certificado/",
-  "data": "2026-12-11",
+  "data": "2026-12-14",
   "evento": "atualizado"
  },
  {

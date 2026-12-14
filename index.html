@@ -95,8 +95,14 @@ section{padding:88px 0}
 .serv p{margin:0;color:var(--muted);font-size:16px;flex:1}
 .serv a.more{margin-top:14px;font-weight:700;font-size:15px;color:var(--gold-text);text-decoration:none}
 .serv a.more:hover{text-decoration:underline}
-.destaques{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}
-.dest{background:var(--navy);color:#d9dfe8;padding:34px;border-radius:4px;position:relative}
+.destaques{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:20px}
+.dest{background:var(--navy);color:#d9dfe8;padding:34px;border-radius:4px;position:relative;display:flex;flex-direction:column;align-items:flex-start}
+/* O botão desce para o pé do cartão: com textos de tamanhos diferentes, os botões lado a lado ficam na mesma altura. */
+.dest > .btn{margin-top:auto}
+.dest .zap-link{color:var(--gold-light);font-weight:700;font-size:15px;text-decoration:none;margin:-8px 0 22px}
+.dest .zap-link:hover{text-decoration:underline}
+.dest .preco{margin:-6px 0 20px;color:#fff;font-size:15px}
+.dest .preco b{font-family:'Playfair Display',Georgia,serif;font-size:24px;color:var(--gold-light);margin-left:4px}
 .dest h3{color:#fff;font-size:24px;margin:8px 0 10px}
 .dest .eyebrow{color:var(--gold-light)}
 .dest p{margin:0 0 20px}
@@ -199,8 +205,8 @@ footer{background:var(--navy);color:#c5cede;padding:56px 0 26px;font-size:15.5px
 .natal-faixa b{font-family:'Playfair Display',Georgia,serif;font-weight:700;color:var(--gold-light);font-size:15.5px;margin-right:6px}
 .natal-faixa .estrela{color:var(--gold-light);margin:0 8px}
 /* Varal de luzes pendurado na borda de baixo do cabeçalho */
-.natal .top::after{content:"";position:absolute;left:0;right:0;bottom:-15px;height:18px;pointer-events:none;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='18'%3E%3Cpath d='M0 2 Q20 10 40 2 T80 2 T120 2 T160 2' fill='none' stroke='%233a4a3f' stroke-width='1.2'/%3E%3Cg%3E%3Crect x='18.5' y='5.5' width='3' height='3' fill='%233a4a3f'/%3E%3Cellipse cx='20' cy='12' rx='3.4' ry='4.6' fill='%23c0392b'/%3E%3Crect x='58.5' y='5.5' width='3' height='3' fill='%233a4a3f'/%3E%3Cellipse cx='60' cy='12' rx='3.4' ry='4.6' fill='%23e8c97a'/%3E%3Crect x='98.5' y='5.5' width='3' height='3' fill='%233a4a3f'/%3E%3Cellipse cx='100' cy='12' rx='3.4' ry='4.6' fill='%232e8b57'/%3E%3Crect x='138.5' y='5.5' width='3' height='3' fill='%233a4a3f'/%3E%3Cellipse cx='140' cy='12' rx='3.4' ry='4.6' fill='%23e8c97a'/%3E%3C/g%3E%3C/svg%3E") repeat-x;
+.natal .top::after{content:"";position:absolute;left:0;right:0;bottom:-20px;height:20px;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='20'%3E%3Cpath d='M0 1 Q20 9 40 1 Q60 9 80 1 Q100 9 120 1 Q140 9 160 1' fill='none' stroke='%234a5a50' stroke-width='1.2'/%3E%3Cg fill='%236b7a70'%3E%3Crect x='18.5' y='4' width='3' height='3.5' rx='.5'/%3E%3Crect x='58.5' y='4' width='3' height='3.5' rx='.5'/%3E%3Crect x='98.5' y='4' width='3' height='3.5' rx='.5'/%3E%3Crect x='138.5' y='4' width='3' height='3.5' rx='.5'/%3E%3C/g%3E%3Cellipse cx='20' cy='12' rx='3.4' ry='4.6' fill='%23c0392b'/%3E%3Cellipse cx='60' cy='12' rx='3.4' ry='4.6' fill='%23e8c97a'/%3E%3Cellipse cx='100' cy='12' rx='3.4' ry='4.6' fill='%232e8b57'/%3E%3Cellipse cx='140' cy='12' rx='3.4' ry='4.6' fill='%23e8c97a'/%3E%3C/svg%3E") repeat-x;
   animation:pisca 2.4s ease-in-out infinite}
 @keyframes pisca{0%,100%{filter:brightness(1) saturate(1)}50%{filter:brightness(1.35) saturate(1.25) drop-shadow(0 0 3px rgba(232,201,122,.7))}}
 /* Neve leve na abertura, atrás do texto */
@@ -249,12 +255,14 @@ footer{background:var(--navy);color:#c5cede;padding:56px 0 26px;font-size:15.5px
       </div>
     </div>
     <aside class="hero-card" aria-label="A Kluke em números">
-      <div class="big">43<small>anos</small></div>
+      <div class="big"><span id="anos">43</span><small>anos</small></div>
+      <script>/* Conta sozinho a partir de setembro de 1983: não precisa atualizar todo ano. */
+      (function(){var d=new Date(),a=d.getFullYear()-1983-(d.getMonth()<8?1:0);document.getElementById('anos').textContent=a;})();</script>
       <div style="color:#d9dfe8;margin-top:6px">de escritório em Timbó, desde setembro de 1983</div>
       <hr>
       <ul>
         <li>Empresas do MEI ao Lucro Real, autônomos e pessoas físicas</li>
-        <li>Documentos em papel ou digitais, como você preferir</li>
+        <li>Guias e relatórios em papel ou digitais, como você preferir</li>
         <li>Abertura de empresa com custo zero de honorários</li>
       </ul>
     </aside>
@@ -267,14 +275,14 @@ footer{background:var(--navy);color:#c5cede;padding:56px 0 26px;font-size:15.5px
       <span class="eyebrow">Sobre a Kluke</span>
       <h2 style="font-size:clamp(28px,3.4vw,40px);margin:12px 0 22px">Quatro décadas acompanhando as empresas de Timbó e região</h2>
       <p>A Kluke Contabilidade começou em setembro de 1983, em Timbó, prestando serviços de contabilidade. Desde então atende empresas de todos os portes e segmentos, profissionais liberais e pessoas físicas — de Timbó, do Vale e de outras cidades.</p>
-      <p>Ao longo da história, investimos em tecnologia e na formação de sócios e colaboradores para automatizar o trabalho do escritório. Hoje trabalhamos com sistemas integrados e atendemos do jeito que cada cliente prefere: quem quiser manda e recebe tudo pelo computador; quem prefere papel continua trazendo os documentos ao escritório.</p>
+      <p>Ao longo da história, investimos em tecnologia e na formação de sócios e colaboradores para automatizar o trabalho do escritório. Hoje trabalhamos com sistemas integrados e atendemos do jeito que cada cliente prefere: quem quiser recebe as guias de impostos e os relatórios pelo computador; quem prefere papel continua recebendo tudo impresso, como sempre.</p>
       <p>Quando a lei muda — como agora, com a Reforma Tributária —, publicamos comunicados e guias para os nossos clientes saberem o que fazer e quando.</p>
     </div>
     <div class="marcos">
       <div class="marco"><b>1983</b><span>ano de fundação, em Timbó</span></div>
       <div class="marco"><b>CRC-SC 1081</b><span>registro no Conselho Regional de Contabilidade</span></div>
       <div class="marco"><b>Qualquer cidade</b><span>escritório em Timbó e atendimento a distância para empresas de onde você estiver</span></div>
-      <div class="marco"><b>Papel ou digital</b><span>você escolhe como entrega os documentos e recebe as guias</span></div>
+      <div class="marco"><b>Papel ou digital</b><span>você escolhe como recebe as guias de impostos e os relatórios</span></div>
     </div>
   </div>
 </section>
@@ -284,18 +292,18 @@ footer{background:var(--navy);color:#c5cede;padding:56px 0 26px;font-size:15.5px
     <div class="sec-head">
       <span class="eyebrow">Serviços</span>
       <h2>Tudo o que a sua empresa precisa, num só escritório</h2>
-      <p>Do MEI à grande empresa, e também para profissionais autônomos e pessoas físicas.</p>
+      <p>Do MEI à grande empresa, para autônomos e pessoas físicas — e para quem vai abrir a primeira empresa.</p>
     </div>
     <div class="serv-grid">
+      <div class="serv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21h18M5 21V9l7-5 7 5v12M10 21v-6h4v6"/></svg></div>
+        <h3>Abertura de empresas</h3><p>Do contrato social ao CNPJ e às inscrições: orientamos a escolha do tipo de empresa e do regime de impostos.</p>
+        <a class="more" href="https://link.kluke.com.br/registro/">O que reunir para abrir →</a></div>
       <div class="serv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V5m0 14h16M8 16v-5m4 5V8m4 8v-3"/></svg></div>
         <h3>Contabilidade</h3><p>Escrituração, balanços e demonstrativos, controle de patrimônio e relatórios que ajudam na gestão.</p></div>
       <div class="serv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"/></svg></div>
         <h3>Escrita fiscal</h3><p>Apuração de impostos em todos os níveis — federal, estadual e municipal — e as obrigações acessórias em dia.</p></div>
       <div class="serv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c1.8.7 3 2.4 3.5 5.2"/></svg></div>
         <h3>Folha de pagamento</h3><p>Admissões, rescisões, férias, pró-labore, eSocial e encargos, com atenção às convenções coletivas.</p></div>
-      <div class="serv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21h18M5 21V9l7-5 7 5v12M10 21v-6h4v6"/></svg></div>
-        <h3>Abertura de empresas</h3><p>Do contrato social ao CNPJ e às inscrições: orientamos a escolha do tipo de empresa e do regime de impostos.</p>
-        <a class="more" href="https://link.kluke.com.br/registro/">O que reunir para abrir →</a></div>
       <div class="serv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v18M17 7.5C17 5.6 14.8 4.5 12 4.5S7 5.7 7 7.8c0 4.7 10 2.5 10 7.6 0 2.1-2.2 3.3-5 3.3s-5-1.2-5-3.2"/></svg></div>
         <h3>Planejamento tributário</h3><p>Simples Nacional, Lucro Presumido ou Real: calculamos qual regime custa menos — agora também com IBS e CBS.</p>
         <a class="more" href="https://link.kluke.com.br/ibs-cbs-simples/">Reforma e o Simples →</a></div>
@@ -315,6 +323,14 @@ footer{background:var(--navy);color:#c5cede;padding:56px 0 26px;font-size:15.5px
         <h3>ESC — Empresa Simples de Crédito</h3>
         <p>Para quem quer emprestar recursos próprios a pequenos negócios da sua cidade. Fazemos a constituição, a escrituração e as obrigações da ESC.</p>
         <a class="btn btn-gold" href="https://link.kluke.com.br/esc/">Saber mais sobre ESC</a>
+      </div>
+      <div class="dest">
+        <span class="eyebrow">Certificado digital</span>
+        <h3>Certificado A1: e-CPF e e-CNPJ</h3>
+        <p>O certificado da pessoa física ou da empresa, válido por um ano. A emissão é por videoconferência, sem sair de casa, ou aqui no escritório.</p>
+        <p class="preco">A partir de <b>R$ 150</b></p>
+        <a class="zap-link" href="https://wa.me/5547984321322?text=Ol%C3%A1%2C%20quero%20emitir%20um%20certificado%20digital%20A1." target="_blank" rel="noopener">Pedir pelo WhatsApp →</a>
+        <a class="btn btn-gold" href="https://link.kluke.com.br/certificado/">Como funciona</a>
       </div>
     </div>
   </div>
