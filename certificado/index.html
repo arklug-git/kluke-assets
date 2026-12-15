@@ -201,54 +201,54 @@ footer{background:var(--navy);color:#c5cede;padding:56px 0 26px;font-size:15.5px
 
 /* ─── Desta página ─── */
 
-/* Duas formas */
-.formas{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.forma{background:var(--cream);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:4px;padding:30px 28px;display:flex;flex-direction:column;align-items:flex-start}
-.forma h3{font-size:25px;margin:10px 0 8px}
-.forma-preco{font-family:'Playfair Display',Georgia,serif;font-size:34px;color:var(--navy);line-height:1.2}
-.forma-preco small{font-family:'Source Sans 3',sans-serif;font-size:15px;color:var(--muted);margin-left:4px}
-.forma-preco .sep{color:var(--gold);margin:0 10px}
-.forma-pg{font-size:15px;color:var(--muted);margin:4px 0 18px}
-.forma ul{list-style:none;margin:0 0 24px;padding:0;display:grid;gap:8px;font-size:16.5px}
-.forma li{display:flex;gap:10px}
-.forma li::before{content:"";flex:0 0 6px;height:6px;margin-top:10px;background:var(--gold);transform:rotate(45deg)}
-.forma li strong{color:var(--navy)}
-.forma .btn{margin-top:auto}
-.quem{margin-top:22px;color:var(--muted);font-size:16.5px}
-.quem strong{color:var(--navy)}
+/* ─── Abertura: as duas formas, com preço, já no alto ─── */
+.hero .wrap{grid-template-columns:1.1fr 1fr;padding-top:64px;padding-bottom:68px}
+.fatos{list-style:none;margin:0 0 28px;padding:0;display:flex;flex-wrap:wrap;gap:8px 22px;color:#d9dfe8;font-size:16px}
+.fatos li{display:flex;gap:9px;align-items:center}
+.fatos li::before{content:"";flex:0 0 6px;height:6px;background:var(--gold);transform:rotate(45deg)}
+.opcoes{display:grid;gap:14px}
+.opcao{background:rgba(255,255,255,.05);border:1px solid rgba(200,168,75,.35);border-radius:6px;padding:20px 22px;display:grid;grid-template-columns:1fr auto;gap:2px 18px;align-items:center}
+.opcao .eyebrow{color:var(--gold-light);font-size:12px;grid-column:1/-1}
+.opcao h2{color:#fff;font-size:22px;margin-top:6px}
+.opcao-preco{font-family:'Playfair Display',Georgia,serif;font-size:30px;line-height:1.15;color:var(--gold-light);grid-column:1;margin-top:2px}
+.opcao-preco span{white-space:nowrap}
+.opcao-preco small{font-family:'Source Sans 3',sans-serif;font-size:14px;color:#c5cede;margin:0 6px 0 4px}
+.opcao p{grid-column:1;color:#d9dfe8;font-size:15.5px;margin-top:4px}
+.opcao p strong{color:#fff}
+.opcao .btn{grid-column:2;grid-row:2/span 3;align-self:center;white-space:nowrap}
 
-/* Pedido com Pix: nada sai do navegador; o QR é gerado aqui (comum/qrcode.js)
-   e o pedido vai pelo WhatsApp do cliente, já escrito. Some na impressão. */
-.pedido{background:#fff;border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:4px;padding:34px 36px}
-.pd-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 18px}
+/* ─── Pedido: formulário ao lado do que ter em mãos ─── */
+.pedido-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:start}
+.pedido{background:#fff;border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:4px;padding:30px 32px}
+.pd-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 16px}
 .pd-campo{display:flex;flex-direction:column;gap:6px;font-size:14.5px;font-weight:600;color:var(--navy)}
 .pd-campo.largo{grid-column:1/-1}
-.pd-local{grid-column:1/-1;display:grid;grid-template-columns:110px 1fr;gap:18px}
-.pd-campo input,.pd-campo select{width:100%;font:inherit;font-weight:400;font-size:16px;color:var(--text);border:1px solid var(--line);border-radius:4px;padding:11px 12px;background:var(--cream)}
+.pd-local{grid-column:1/-1;display:grid;grid-template-columns:100px 1fr;gap:16px}
+.pd-campo input,.pd-campo select{width:100%;font:inherit;font-weight:400;font-size:16px;color:var(--text);border:1px solid var(--line);border-radius:4px;padding:10px 12px;background:var(--cream)}
 .pd-campo input:focus,.pd-campo select:focus{outline:2px solid var(--gold);outline-offset:0;border-color:var(--gold);background:#fff}
 .pd-campo input.erro{border-color:#b3261e;background:#fdf1f0}
-.pd-tipo{grid-column:1/-1;border:0;display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:0;margin:0 0 4px;min-width:0}
-.pd-tipo legend{font-family:'Playfair Display',Georgia,serif;font-size:21px;font-weight:700;color:var(--navy);margin-bottom:12px;padding:0}
-.pd-tipo-op{position:relative;display:flex;flex-direction:column;gap:4px;border:1.5px solid var(--line);border-radius:6px;padding:16px 18px 16px 48px;background:var(--cream);cursor:pointer}
-.pd-tipo-op input{position:absolute;left:18px;top:20px;width:19px;height:19px;accent-color:var(--navy);margin:0}
-.pd-tipo-t{font-family:'Playfair Display',Georgia,serif;font-size:21px;font-weight:700;color:var(--navy);line-height:1.25}
-.pd-tipo-t small{font-family:'Source Sans 3',sans-serif;font-size:14px;font-weight:700;color:var(--gold-text);margin-left:6px}
-.pd-tipo-d{font-size:15px;line-height:1.5;color:var(--muted)}
+.pd-tipo{grid-column:1/-1;border:0;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0;margin:0;min-width:0}
+.pd-tipo legend{font-family:'Playfair Display',Georgia,serif;font-size:20px;font-weight:700;color:var(--navy);margin-bottom:10px;padding:0}
+.pd-tipo-op{position:relative;display:flex;flex-direction:column;gap:3px;border:1.5px solid var(--line);border-radius:6px;padding:14px 16px 14px 44px;background:var(--cream);cursor:pointer}
+.pd-tipo-op input{position:absolute;left:16px;top:18px;width:18px;height:18px;accent-color:var(--navy);margin:0}
+.pd-tipo-t{font-family:'Playfair Display',Georgia,serif;font-size:20px;font-weight:700;color:var(--navy);line-height:1.25}
+.pd-tipo-t small{display:block;font-family:'Source Sans 3',sans-serif;font-size:13.5px;font-weight:700;color:var(--gold-text)}
+.pd-tipo-d{font-size:14.5px;line-height:1.45;color:var(--muted)}
 .pd-tipo-op:has(input:checked){border-color:var(--navy);background:#fff;box-shadow:0 0 0 1px var(--navy)}
 .pd-tipo.erro .pd-tipo-op{border-color:#b3261e;background:#fdf1f0}
-.pd-tipo-ajuda{grid-column:1/-1;font-size:15px;color:var(--muted)}
+.pd-tipo-ajuda{grid-column:1/-1;font-size:14.5px;color:var(--muted)}
 .pd-tipo-ajuda a{color:var(--gold-text);font-weight:700}
 .pd-op{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:14.5px;font-weight:600;color:var(--navy)}
 .pd-op .pd-op-t{width:100%}
-.pd-op label{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:4px;padding:11px 14px;font-size:15.5px;font-weight:400;color:var(--text);cursor:pointer;background:var(--cream)}
+.pd-op label{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:4px;padding:10px 14px;font-size:15px;font-weight:400;color:var(--text);cursor:pointer;background:var(--cream)}
 .pd-op label:has(input:checked){border-color:var(--gold);background:#fbf3e3}
 .pd-op label b{color:var(--navy)}
 .pd-op input{accent-color:var(--navy);width:17px;height:17px;margin:0}
-.pd-cnh{grid-column:1/-1;display:flex;gap:12px;align-items:flex-start;background:#fbf3e3;border:1px solid var(--gold);border-radius:4px;padding:13px 16px;font-size:16px;line-height:1.5;color:var(--text);cursor:pointer}
+.pd-cnh{grid-column:1/-1;display:flex;gap:12px;align-items:flex-start;background:#fbf3e3;border:1px solid var(--gold);border-radius:4px;padding:12px 16px;font-size:15.5px;line-height:1.5;color:var(--text);cursor:pointer}
 .pd-cnh[hidden]{display:none}
 .pd-cnh input{margin-top:4px;width:18px;height:18px;accent-color:var(--navy);flex-shrink:0}
 .pd-cnh strong{color:var(--navy)}
-.pd-cnh em{display:block;font-style:normal;font-size:14.5px;color:var(--muted);margin-top:2px}
+.pd-cnh em{display:block;font-style:normal;font-size:14px;color:var(--muted);margin-top:2px}
 .pd-cnh.erro{border-color:#b3261e;background:#fdf1f0}
 .pd-cnpj{display:contents}
 .pd-cnpj[hidden]{display:none}
@@ -259,14 +259,14 @@ footer{background:var(--navy);color:#c5cede;padding:56px 0 26px;font-size:15.5px
 .pd-usar{font:inherit;font-size:13px;font-weight:700;color:var(--navy);background:var(--gold-light);border:0;border-radius:4px;padding:1px 9px;margin-left:4px;cursor:pointer}
 .pd-msg{grid-column:1/-1;font-size:15px;font-weight:600;color:#b3261e}
 .pd-msg:empty{display:none}
-.pd-btn{grid-column:1/-1;justify-self:start;font-size:17px;padding:14px 28px}
-.pd-priv{grid-column:1/-1;font-size:14px;color:var(--muted);line-height:1.5}
-.pd-res{margin-top:28px;padding-top:24px;border-top:1px dashed var(--line);display:grid;grid-template-columns:auto 1fr;gap:8px 28px;align-items:start}
+.pd-btn{grid-column:1/-1;justify-self:start;font-size:17px;padding:14px 30px}
+.pd-priv{grid-column:1/-1;font-size:13.5px;color:var(--muted);line-height:1.5}
+.pd-res{margin-top:26px;padding-top:22px;border-top:1px dashed var(--line);display:grid;grid-template-columns:auto 1fr;gap:8px 24px;align-items:start}
 .pd-res[hidden]{display:none}
-.pd-qr{grid-row:span 3;width:220px;height:220px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px}
+.pd-qr{grid-row:span 3;width:200px;height:200px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px}
 .pd-qr svg{display:block;width:100%;height:100%}
-.pd-res-t{font-family:'Playfair Display',Georgia,serif;font-size:24px;color:var(--navy);line-height:1.3}
-.pd-res ol{padding-left:22px;margin:0;font-size:16.5px;line-height:1.6}
+.pd-res-t{font-family:'Playfair Display',Georgia,serif;font-size:23px;color:var(--navy);line-height:1.3}
+.pd-res ol{padding-left:22px;margin:0;font-size:16px;line-height:1.6}
 .pd-res ol li{margin-bottom:8px}
 .pd-cod{display:flex;gap:8px;margin-top:6px}
 .pd-cod input{flex:1;min-width:0;font:13px/1.3 monospace;border:1px solid var(--line);border-radius:4px;padding:9px 10px;background:var(--cream);color:var(--text)}
@@ -277,112 +277,128 @@ footer{background:var(--navy);color:#c5cede;padding:56px 0 26px;font-size:15.5px
 .pd-id b{font-family:monospace;color:var(--navy);font-size:15px}
 #pedido{scroll-margin-top:90px}
 
-/* O que ter em mãos */
-.ter{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}
-.ter li{position:relative;background:var(--cream);border:1px solid var(--line);border-radius:4px;padding:14px 18px 14px 50px;font-size:16.5px;line-height:1.5}
-.ter li::before{content:'';position:absolute;left:18px;top:17px;width:20px;height:20px;border-radius:50%;background:var(--navy) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.3l2.6 2.5L12 5.4' fill='none' stroke='%23e8c97a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
-.ter li strong{color:var(--navy)}
-.ter li:last-child:nth-child(odd){grid-column:1/-1}
-.sozinho{display:flex;gap:16px;align-items:center;border:2px solid var(--navy);border-radius:4px;padding:18px 22px;font-size:18px;margin-top:22px;background:#fff}
-.sozinho svg{flex:0 0 28px;height:28px;color:var(--navy)}
+.lado{position:sticky;top:96px;display:grid;gap:16px}
+.lado-box{background:var(--navy);color:#d9dfe8;border-radius:4px;padding:26px 26px 22px}
+.lado-box h3{color:#fff;font-size:21px;margin-bottom:4px}
+.lado-box > p{font-size:15px;margin-bottom:14px}
+.ter{list-style:none;margin:0;padding:0;display:grid;gap:11px;font-size:15.5px;line-height:1.45}
+.ter li{position:relative;padding-left:30px}
+.ter li::before{content:'';position:absolute;left:0;top:2px;width:19px;height:19px;border-radius:50%;background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.3l2.6 2.5L12 5.4' fill='none' stroke='%230d1f3c' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/13px no-repeat}
+.ter li strong{color:#fff}
+.sozinho{display:flex;gap:14px;align-items:center;border:2px solid var(--navy);border-radius:4px;padding:15px 18px;font-size:16px;background:#fff}
+.sozinho svg{flex:0 0 26px;height:26px;color:var(--navy)}
 .sozinho strong{color:var(--navy)}
+.lado-quem{font-size:15px;color:var(--muted);padding:0 4px}
+.lado-quem strong{color:var(--navy)}
 
-/* Os quatro passos */
-.passo{display:grid;grid-template-columns:52px 1fr;gap:0 20px;position:relative;padding-bottom:26px}
-.passo:last-child{padding-bottom:0}
-.passo::before{content:'';position:absolute;left:25px;top:52px;bottom:4px;width:2px;background:var(--line)}
-.passo:last-child::before{display:none}
-.passo-n{width:52px;height:52px;border-radius:50%;background:var(--navy);color:var(--gold-light);font-family:'Playfair Display',Georgia,serif;font-size:22px;display:flex;align-items:center;justify-content:center}
-.passo-body{background:#fff;border:1px solid var(--line);border-radius:4px;padding:22px 26px}
-.passo-t{font-family:'Playfair Display',Georgia,serif;font-size:23px;color:var(--navy);line-height:1.3;margin:6px 0 12px}
-.passo-body ol{padding-left:22px;margin:0;font-size:16.5px;line-height:1.6}
-.passo-body ol li+li{margin-top:5px}
-.passo-body a{color:var(--gold-text);font-weight:700}
-.passo-lead{font-size:16.5px;color:var(--muted);line-height:1.55;margin-bottom:8px}
-.passo-dica{font-size:15.5px;color:var(--muted);line-height:1.55;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
-.passo-dica strong{color:var(--gold-text)}
-.passo-fim{font-size:17px;font-weight:700;color:var(--navy);margin-top:12px}
-.passo-senha{margin-top:14px;background:#fbf3e3;border:1.5px solid var(--gold);border-left:5px solid var(--gold);border-radius:4px;padding:13px 16px;font-size:16px;line-height:1.55}
-.passo-senha strong{color:var(--navy)}
-.passo-senha p+p{margin-top:8px}
-.mail{display:inline-block;font-weight:700;color:var(--navy);background:#f3ede0;border-radius:4px;padding:0 7px}
+/* ─── Os quatro passos, em abas: um passo por vez ───
+   Sem JavaScript (e na impressão) aparecem todos, um embaixo do outro. */
+.passos-topo{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 24px;margin-bottom:30px}
+.passos-topo .sec-head{margin-bottom:0}
+.tabs{display:none}
+.js .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:-1px;position:relative;z-index:1}
+.tab{display:flex;align-items:center;gap:12px;text-align:left;font:inherit;font-weight:700;font-size:15.5px;line-height:1.3;color:var(--navy);background:var(--cream);border:1px solid var(--line);border-radius:6px 6px 0 0;padding:14px 16px;cursor:pointer}
+.tab:hover{border-color:var(--gold)}
+.tab-n{flex:0 0 34px;height:34px;border-radius:50%;border:1.5px solid var(--gold);display:grid;place-items:center;font-family:'Playfair Display',Georgia,serif;font-size:16px}
+.tab.ativo{background:var(--navy);border-color:var(--navy);color:#fff}
+.tab.ativo .tab-n{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.painel{background:var(--cream);border:1px solid var(--line);border-radius:0 0 6px 6px;padding:30px 32px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px 36px;margin-bottom:18px}
+.js .painel{display:none;margin-bottom:0}
+.js .painel.ativo{display:grid}
+.painel h3{font-size:25px;margin-bottom:12px}
+.painel h3 .pn{color:var(--gold-text);margin-right:8px}
+.painel ol{padding-left:22px;margin:0;font-size:16.5px;line-height:1.6}
+.painel ol li+li{margin-top:6px}
+.painel a{color:var(--gold-text);font-weight:700}
+.passo-lead{font-size:16.5px;color:var(--muted);margin-bottom:10px}
+.passo-fim{font-size:17px;font-weight:700;color:var(--navy);margin-top:14px}
+.painel-lado{display:grid;gap:14px;align-content:start}
+.dica{background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:4px;padding:14px 18px;font-size:15.5px;line-height:1.55;color:var(--muted)}
+.dica strong{color:var(--gold-text)}
+.alerta{background:#fbf3e3;border:1.5px solid var(--gold);border-left:5px solid var(--gold);border-radius:4px;padding:14px 18px;font-size:15.5px;line-height:1.55}
+.alerta strong{color:var(--navy)}
+.alerta p+p{margin-top:8px}
+.painel-nav{grid-column:1/-1;display:none;justify-content:space-between;gap:12px;border-top:1px dashed var(--line);padding-top:18px}
+.js .painel-nav{display:flex}
+.painel-nav .btn{padding:10px 18px;font-size:15px}
+.painel-nav .vazio{visibility:hidden}
+.mail{display:inline-block;font-weight:700;color:var(--navy);background:#efe6d3;border-radius:4px;padding:0 7px}
 .ui{display:inline-block;font-size:14px;font-weight:700;color:#fff;background:var(--navy);border-radius:4px;padding:1px 9px;line-height:1.5;white-space:nowrap}
-.senha{background:#fbf3e3;border:1.5px solid var(--gold);border-radius:4px;padding:18px 24px;margin-top:30px}
-.senha h3{font-size:20px;margin-bottom:6px}
-.senha ul{margin:0;padding-left:20px;font-size:16.5px}
-.senha strong{color:var(--navy)}
 
-/* Se algo der errado */
-table.prob{width:100%;border-collapse:collapse;font-size:16px;background:#fff;border:1px solid var(--line)}
-table.prob th{background:var(--navy);color:#fff;font-family:'Playfair Display',Georgia,serif;font-size:16px;text-align:left;padding:12px 18px}
-table.prob td{padding:13px 18px;border-top:1px solid var(--line);vertical-align:top;line-height:1.5}
-table.prob tr:nth-child(even) td{background:var(--cream)}
-table.prob td:first-child{width:36%;font-weight:700;color:var(--navy)}
-table.prob a{color:var(--gold-text);font-weight:700}
-.validade{display:flex;gap:16px;align-items:center;margin-top:28px;background:#fbf3e3;border:1.5px solid var(--gold);border-radius:4px;padding:16px 22px;font-size:16.5px}
-.validade b{font-family:'Playfair Display',Georgia,serif;font-size:24px;color:var(--navy);white-space:nowrap}
+/* ─── Dúvidas: perguntas que abrem ao clicar ─── */
+.duvidas{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:start}
+.faq{display:grid;gap:10px}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:4px}
+.faq-q{width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;text-align:left;font:inherit;font-weight:700;font-size:17px;color:var(--navy);background:none;border:0;padding:16px 20px;cursor:pointer}
+.faq-q::after{content:"+";flex:0 0 28px;height:28px;border-radius:50%;border:1.5px solid var(--gold);display:grid;place-items:center;font-size:20px;font-weight:400;line-height:1;color:var(--gold-text)}
+.faq-item.aberto .faq-q::after{content:"−"}
+.faq-a{padding:0 20px 18px;font-size:16px;color:var(--text)}
+.faq-a a{color:var(--gold-text);font-weight:700}
+.js .faq-item:not(.aberto) .faq-a{display:none}
+.contato{background:var(--navy);color:#d9dfe8;border-radius:4px;padding:28px;position:sticky;top:96px}
+.contato h3{color:#fff;font-size:22px;margin-bottom:8px}
+.contato p{font-size:15.5px;margin-bottom:18px}
+.contato .sol{margin:18px 0 0;padding-top:16px;border-top:1px solid rgba(200,168,75,.35);font-size:14.5px}
+.contato .sol a{color:var(--gold-light);font-weight:700;text-decoration:none}
 
+@media (max-width:980px){
+  .hero .wrap{grid-template-columns:1fr;gap:32px}
+  .pedido-grid,.duvidas{grid-template-columns:1fr}
+  .lado,.contato{position:static}
+  .painel,.js .painel.ativo{grid-template-columns:1fr}
+}
 @media (max-width:760px){
-  .formas,.ter,.pd-tipo{grid-template-columns:1fr}
-  .pedido{padding:24px 18px}
-  .pd-grid{grid-template-columns:1fr}
+  .opcao{grid-template-columns:1fr}
+  .opcao .btn{grid-column:1;grid-row:auto;justify-self:start;margin-top:12px}
+  .pedido{padding:22px 16px}
+  .pd-grid,.pd-tipo{grid-template-columns:1fr}
   .pd-local{grid-template-columns:90px 1fr;gap:12px}
   .pd-res{grid-template-columns:1fr}
   .pd-qr{grid-row:auto;justify-self:center}
-  .passo{grid-template-columns:36px 1fr;gap:0 12px}
-  .passo-n{width:36px;height:36px;font-size:16px}
-  .passo::before{left:17px;top:36px}
-  .passo-body{padding:16px 16px}
-  .passo-t{font-size:20px;margin-top:2px}
-  table.prob td,table.prob th{padding:11px 12px}
-  table.prob td:first-child{width:40%}
+  .js .tabs{gap:6px}
+  .tab{justify-content:center;padding:10px 6px}
+  .tab-t{display:none}
+  .painel{padding:22px 18px}
+  .painel h3{font-size:22px}
+  .faq-q{font-size:16px;padding:14px 16px}
+  .faq-a{padding:0 16px 16px}
 }
 
 @media print{
-  #pedido-sec{display:none!important}
-  .formas,.ter{grid-template-columns:1fr 1fr!important}
-  .ter li:last-child:nth-child(odd){grid-column:1/-1}
-  .formas{gap:8px}
-  .forma{background:none;padding:6px 10px;border-top-width:2px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .forma .eyebrow{font-size:7.5px}
-  .forma h3{font-size:12px;margin:1px 0 1px}
-  .forma-preco{font-size:13px}
-  .forma-preco small{font-size:9px}
-  .forma-pg{font-size:9px;margin:0 0 3px}
-  .forma ul{font-size:9.5px;gap:1px;margin:0}
-  .forma li::before{margin-top:5px;flex-basis:4px;height:4px}
-  .quem{font-size:9.5px;margin-top:4px}
-  .ter{gap:3px 10px}
-  .ter li{background:none;padding:3px 8px 3px 24px;font-size:10px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .ter li::before{left:6px;top:5px;width:13px;height:13px;background-size:10px}
-  .sozinho{padding:5px 10px;font-size:10.5px;margin-top:6px;border-width:1.5px;gap:8px}
+  .hero .wrap{padding:0 0 7px}
+  .opcoes,.pedido,.pedido-sec .sec-head,.lado-quem,.tabs,.painel-nav,.contato,.passos-topo .btn{display:none!important}
+  .pedido-sec{padding-top:6px}
+  .pedido-grid,.duvidas{display:block}
+  .fatos{display:none}
+  .lado{position:static;display:block}
+  .lado-box{background:none!important;color:#222;padding:0}
+  .lado-box h3{color:#000;font-size:13px;margin:0}
+  .lado-box > p{font-size:9.5px;margin:0 0 4px}
+  .ter{grid-template-columns:1fr 1fr;gap:2px 14px;font-size:10px}
+  .ter li{padding-left:16px}
+  .ter li::before{width:11px;height:11px;background-size:8px;top:1px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .ter li strong{color:#000}
+  .sozinho{padding:4px 10px;font-size:10.5px;margin-top:6px;border-width:1.5px;gap:8px}
   .sozinho svg{flex-basis:14px;height:14px}
-  .passo{grid-template-columns:20px 1fr;gap:0 8px;padding-bottom:6px;break-inside:avoid}
-  .passo::before{display:none}
-  .passo-n{background:none!important;color:#000!important;border:1.5px solid var(--gold);width:20px;height:20px;font-size:11px}
-  .passo-body{border:none;border-left:1.5px solid var(--gold);border-radius:0;padding:0 0 0 8px}
-  .passo-t{font-size:11.5px;margin:1px 0 2px;color:#000}
-  .passo-body ol{font-size:10px;line-height:1.4;padding-left:15px}
-  .passo-body ol li+li{margin-top:0}
+  .passos-topo{margin-bottom:5px}
+  .painel,.js .painel,.js .painel.ativo{display:grid!important;grid-template-columns:1.3fr 1fr;gap:4px 14px;background:none;border:0;border-left:1.5px solid var(--gold);border-radius:0;padding:0 0 0 9px;margin-bottom:8px;break-inside:avoid}
+  .painel h3{font-size:11.5px;margin-bottom:2px;color:#000}
+  .painel ol{font-size:10px;line-height:1.4;padding-left:15px}
+  .painel ol li+li{margin-top:0}
   .passo-lead{font-size:9.5px;margin-bottom:2px}
-  .passo-dica{font-size:9.5px;line-height:1.35;margin-top:3px;padding-top:3px}
   .passo-fim{font-size:10px;margin-top:3px}
-  .passo-senha{padding:4px 8px;font-size:9.5px;margin-top:4px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .passo-senha p+p{margin-top:2px}
+  .painel-lado{gap:4px}
+  .dica,.alerta{padding:3px 7px;font-size:9.5px;line-height:1.35;border-left-width:2px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .alerta p+p{margin-top:2px}
   .mail{background:none;padding:0;color:#000}
   .mail::before{content:'“'}.mail::after{content:'”'}
   .ui{background:none;color:#000;padding:0;font-size:9.5px}
   .ui::before{content:'['}.ui::after{content:']'}
-  .senha{padding:4px 10px;margin-top:6px;break-inside:avoid}
-  .senha h3{font-size:10.5px;margin:0}
-  .senha ul{font-size:9.5px;padding-left:14px}
-  .junto{break-inside:avoid}
-  table.prob{font-size:9.5px;border:none}
-  table.prob th{background:none;color:#000;border-bottom:1.5px solid var(--gold);font-size:10px;padding:0 6px 2px 0}
-  table.prob td{padding:3px 6px 3px 0;line-height:1.35;border-top:1px solid #e6e2d8}
-  table.prob tr:nth-child(even) td{background:none}
-  .validade{padding:4px 10px;font-size:9.5px;margin-top:6px;gap:8px}
-  .validade b{font-size:12px}
+  .faq{gap:0;columns:2;column-gap:14px;display:block}
+  .faq-item{border:0;border-radius:0;break-inside:avoid;margin-bottom:5px}
+  .faq-q{padding:0;font-size:10px;color:#000}
+  .faq-q::after{display:none}
+  .faq-a,.js .faq-item:not(.aberto) .faq-a{display:block!important;padding:0;font-size:9.5px;line-height:1.35}
 }
 
 </style>
@@ -408,77 +424,52 @@ table.prob a{color:var(--gold-text);font-weight:700}
 </header>
 
 <main>
+<script>document.documentElement.classList.add('js')</script>
 <div class="hero">
   <div class="neve" aria-hidden="true"></div>
   <div class="wrap">
     <div>
       <span class="eyebrow"><a href="https://link.kluke.com.br/#servicos">Serviços</a>&nbsp;·&nbsp;Certificado digital</span>
       <h1>Certificado digital A1, <em>sem sair de casa</em></h1>
-      <p class="lead">O <strong>e-CPF</strong> ou <strong>e-CNPJ</strong> para emitir nota fiscal, entrar nos portais do governo e assinar documentos. Peça aqui, pague por Pix e faça a identificação por vídeo. Se preferir, venha ao escritório.</p>
+      <p class="lead">O <strong>e-CPF</strong> ou <strong>e-CNPJ</strong> para emitir nota fiscal, entrar nos portais do governo e assinar documentos. Peça aqui e a Kluke emite e ativa para você.</p>
+      <ul class="fatos">
+        <li>Inclusive MEI</li>
+        <li>Vale 1 ano</li>
+        <li>A Kluke avisa na renovação</li>
+      </ul>
       <div class="hero-ctas">
-        <a class="btn btn-gold" href="#formas">Pedir o meu certificado</a>
         <a class="btn btn-line" href="#passos">Já pedi: ver os passos</a>
       </div>
     </div>
-    <aside class="hero-card">
-      <div class="big">R$ 150<small>por vídeo</small></div>
-      <div class="sub">e-CPF ou e-CNPJ, pago por Pix</div>
-      <hr>
-      <ul>
-        <li><span>No escritório: <b>R$ 170</b> o e-CPF e <b>R$ 240</b> o e-CNPJ</span></li>
-        <li>Vale 1 ano. A Kluke avisa quando for a hora de renovar.</li>
-        <li>A Kluke emite e ativa o certificado para você</li>
-      </ul>
-    </aside>
+    <div class="opcoes">
+      <div class="opcao">
+        <span class="eyebrow">Por vídeo</span>
+        <h2>Videoconferência</h2>
+        <div class="opcao-preco">R$ 150<small>por Pix</small></div>
+        <p>Pelo celular ou computador. <strong>Precisa ter CNH.</strong> Seg. a sex., 8h às 18h.</p>
+        <button type="button" class="btn btn-gold forma-btn" data-modo="video">Pedir por vídeo</button>
+      </div>
+      <div class="opcao">
+        <span class="eyebrow">Presencial</span>
+        <h2>Aqui no escritório</h2>
+        <div class="opcao-preco"><span>R$ 170<small>e-CPF</small></span> <span>R$ 240<small>e-CNPJ</small></span></div>
+        <p>Para quem <strong>não tem CNH</strong>. Com horário marcado, em Timbó.</p>
+        <button type="button" class="btn btn-line forma-btn" data-modo="presencial">Marcar horário</button>
+      </div>
+    </div>
   </div>
 </div>
 
-<section id="formas" class="alt">
+<section id="formas" class="pedido-sec">
   <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow">Duas formas de fazer</span>
-      <h2>Por vídeo ou aqui no escritório</h2>
-      <p>O certificado é o mesmo. Muda só onde você faz a identificação.</p>
-    </div>
-    <div class="formas">
-      <div class="forma">
-        <span class="eyebrow">Por vídeo</span>
-        <h3>Videoconferência</h3>
-        <div class="forma-preco">R$ 150 <small>por Pix</small></div>
-        <div class="forma-pg">e-CPF ou e-CNPJ</div>
-        <ul>
-          <li><span>Pelo celular ou computador, sem sair de casa.</span></li>
-          <li><strong>Precisa ter CNH.</strong></li>
-          <li>Segunda a sexta, das 8h às 18h.</li>
-        </ul>
-        <button type="button" class="btn btn-navy forma-btn" data-modo="video">Pedir por vídeo</button>
-      </div>
-      <div class="forma">
-        <span class="eyebrow">Presencial</span>
-        <h3>Aqui no escritório</h3>
-        <div class="forma-preco">R$ 170 <small>e-CPF</small><span class="sep">·</span>R$ 240 <small>e-CNPJ</small></div>
-        <div class="forma-pg">Pago no escritório.</div>
-        <ul>
-          <li><span>Para quem <strong>não tem CNH</strong>.</span></li>
-          <li>Traga um documento com foto.</li>
-          <li>Com horário marcado. Av. Nereu Ramos, 64, Timbó.</li>
-        </ul>
-        <button type="button" class="btn btn-out forma-btn" data-modo="presencial">Marcar no escritório</button>
-      </div>
-    </div>
-    <p class="quem">Quem faz é sempre <strong>o próprio titular</strong> ou, no e-CNPJ, <strong>o representante legal</strong> da empresa.</p>
-  </div>
-</section>
-
-<section id="pedido-sec">
-  <div class="wrap estreito">
     <div class="sec-head">
       <span class="eyebrow">Pedido</span>
       <h2>Peça o seu certificado</h2>
-      <p>Preencha e envie o pedido pelo WhatsApp. Na videoconferência, o Pix sai pronto aqui. Depois é só seguir os <a href="#passos">quatro passos</a>.</p>
+      <p>Preencha e envie pelo WhatsApp. Na videoconferência, o Pix sai pronto aqui.</p>
     </div>
-    <div class="pedido" id="pedido">
-    <form class="pd-grid" id="pd-form" novalidate>
+    <div class="pedido-grid">
+      <div class="pedido" id="pedido">
+      <form class="pd-grid" id="pd-form" novalidate>
       <fieldset class="pd-tipo" id="pd-tipo">
         <legend>Para quem é o certificado?</legend>
         <label class="pd-tipo-op">
@@ -517,7 +508,7 @@ table.prob a{color:var(--gold-text);font-weight:700}
       <div class="pd-priv">Os dados não ficam guardados no site: vão só na mensagem que você mesmo envia pelo WhatsApp.</div>
     </form>
 
-    <div class="pd-res" id="pd-res" hidden>
+      <div class="pd-res" id="pd-res" hidden>
       <div class="pd-qr" id="pd-qr"></div>
       <div class="pd-res-t" id="pd-res-t">Pague R$ 150 pelo Pix</div>
       <ol id="pd-passos">
@@ -531,71 +522,75 @@ table.prob a{color:var(--gold-text);font-weight:700}
         <div class="pd-id" id="pd-id"></div>
       </div>
     </div>
+      </div>
+      <aside class="lado">
+        <div class="lado-box">
+          <h3>Para a videoconferência</h3>
+          <p>Tenha em mãos:</p>
+          <ul class="ter">
+            <li><strong>CNH</strong></li>
+            <li><strong>Celular</strong> ou computador com câmera</li>
+            <li>Acesso ao seu <strong>e-mail e celular</strong>: chegam códigos de 6 números</li>
+            <li><strong>Papel e caneta</strong> para anotar os códigos e a senha</li>
+            <li>Lugar <strong>silencioso e claro</strong>, sem boné nem óculos escuros</li>
+            <li>No e-CNPJ, o <strong>documento da empresa</strong> (MEI: CCMEI; Ltda: contrato social). Não tem? A Kluke envia.</li>
+          </ul>
+        </div>
+        <div class="sozinho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg><div><strong>Faça sozinho.</strong> Ninguém pode ajudar nem ficar junto durante a chamada.</div></div>
+        <p class="lado-quem">Quem faz é sempre <strong>o próprio titular</strong> ou, no e-CNPJ, <strong>o representante legal</strong>.</p>
+      </aside>
     </div>
   </div>
 </section>
 
-<section class="alt">
-  <div class="wrap estreito">
-    <div class="sec-head">
-      <span class="eyebrow">Antes da chamada</span>
-      <h2>O que ter em mãos</h2>
-      <p>Para a videoconferência.</p>
-    </div>
-    <ul class="ter">
-      <li><strong>CNH</strong></li>
-      <li><strong>Celular</strong> ou computador com câmera</li>
-      <li>Acesso ao seu <strong>e-mail e celular</strong> (chegam códigos de 6 números)</li>
-      <li><strong>Papel e caneta</strong> para anotar os códigos e a senha</li>
-      <li>Lugar <strong>silencioso e claro</strong>, sem boné nem óculos escuros</li>
-      <li>No e-CNPJ, o <strong>documento da empresa</strong> (MEI: CCMEI; Ltda: contrato social). Não tem? A Kluke envia.</li>
-    </ul>
-    <div class="sozinho">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>
-      <div><strong>Faça sozinho.</strong> Ninguém pode ajudar nem ficar junto durante a chamada.</div>
-    </div>
-  </div>
-</section>
-
-<section id="passos">
-  <div class="wrap estreito">
-    <div class="sec-head">
-      <span class="eyebrow">Passo a passo</span>
-      <h2>Os quatro passos</h2>
-      <p>Depois do pedido, chegam e-mails. Siga um de cada vez.</p>
+<section class="alt" id="passos">
+  <div class="wrap">
+    <div class="passos-topo">
+      <div class="sec-head">
+        <span class="eyebrow">Depois do pedido</span>
+        <h2>Os quatro passos</h2>
+        <p>Chegam e-mails. Siga um passo de cada vez.</p>
+      </div>
       <button type="button" class="btn btn-out" onclick="window.print()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>Imprimir o passo a passo</button>
     </div>
-
-    <div class="passos">
-    <div class="passo">
-      <div class="passo-n">1</div>
-      <div class="passo-body">
-        <div class="passo-t">Abra o convite</div>
+    <div class="tabs" role="tablist" aria-label="Os quatro passos" id="passos-tabs">
+      <button type="button" class="tab ativo" role="tab" id="tab-1" aria-controls="passo-1" aria-selected="true"><span class="tab-n">1</span><span class="tab-t">Abra o convite</span></button>
+      <button type="button" class="tab" role="tab" id="tab-2" aria-controls="passo-2" aria-selected="false" tabindex="-1"><span class="tab-n">2</span><span class="tab-t">Confira os dados</span></button>
+      <button type="button" class="tab" role="tab" id="tab-3" aria-controls="passo-3" aria-selected="false" tabindex="-1"><span class="tab-n">3</span><span class="tab-t">Videoconferência</span></button>
+      <button type="button" class="tab" role="tab" id="tab-4" aria-controls="passo-4" aria-selected="false" tabindex="-1"><span class="tab-n">4</span><span class="tab-t">A Kluke emite</span></button>
+    </div>
+    <div class="painel ativo" id="passo-1" role="tabpanel" aria-labelledby="tab-1">
+      <div>
+        <h3><span class="pn">1.</span>Abra o convite</h3>
         <ol>
           <li>Abra o e-mail <span class="mail">Solicitação de certificado</span>, da Thomson Reuters (Domínio Contábil).</li>
           <li>Clique em <span class="ui">Iniciar</span>.</li>
         </ol>
-        <div class="passo-dica"><strong>Dica:</strong> abra esse e-mail <strong>no celular</strong>. É o jeito mais fácil. Você tem <strong>30 dias</strong> para fazer a videoconferência.</div>
       </div>
+      <div class="painel-lado">
+        <div class="dica"><strong>Dica:</strong> abra esse e-mail <strong>no celular</strong>. É o jeito mais fácil. Você tem <strong>30 dias</strong> para fazer a videoconferência.</div>
+        <div class="dica"><strong>Não chegou?</strong> Olhe no spam. Se não estiver lá, avise a Kluke.</div>
+      </div>
+      <div class="painel-nav"><span class="vazio"></span><button type="button" class="btn btn-navy" data-ir="2">Próximo: Confira seus dados e o e-mail →</button></div>
     </div>
-
-    <div class="passo">
-      <div class="passo-n">2</div>
-      <div class="passo-body">
-        <div class="passo-t">Confira seus dados e o e-mail</div>
-        <div class="passo-lead">Abre a página da Soluti, a certificadora:</div>
+    <div class="painel" id="passo-2" role="tabpanel" aria-labelledby="tab-2">
+      <div>
+        <h3><span class="pn">2.</span>Confira seus dados e o e-mail</h3>
+        <p class="passo-lead">Abre a página da Soluti, a certificadora:</p>
         <ol>
           <li><strong>Confira os dados com atenção.</strong> Depois não dá para alterar.</li>
           <li>Digite o <strong>código de 6 dígitos</strong> que chega no seu e-mail e clique em <span class="ui">Confirmar código</span>.</li>
         </ol>
-        <div class="passo-dica"><strong>Algum dado errado?</strong> Pare e avise a Kluke antes de seguir. <strong>Não achou o código?</strong> Olhe no spam.</div>
       </div>
+      <div class="painel-lado">
+        <div class="dica"><strong>Algum dado errado?</strong> Pare e avise a Kluke antes de seguir.</div>
+        <div class="dica"><strong>Não achou o código?</strong> Olhe no spam.</div>
+      </div>
+      <div class="painel-nav"><button type="button" class="btn btn-out" data-ir="1">← Passo 1</button><button type="button" class="btn btn-navy" data-ir="3">Próximo: Faça a videoconferência →</button></div>
     </div>
-
-    <div class="passo">
-      <div class="passo-n">3</div>
-      <div class="passo-body">
-        <div class="passo-t">Faça a videoconferência</div>
+    <div class="painel" id="passo-3" role="tabpanel" aria-labelledby="tab-3">
+      <div>
+        <h3><span class="pn">3.</span>Faça a videoconferência</h3>
         <ol>
           <li>Clique em <span class="ui">Iniciar agora</span> ou agende um horário.</li>
           <li>Siga as instruções da tela: no e-CNPJ, envie primeiro o documento da empresa; depois, tire a foto do rosto.</li>
@@ -603,59 +598,78 @@ table.prob a{color:var(--gold-text);font-weight:700}
           <li><strong>Dite o código de confirmação</strong> para o atendente: são <strong>6 números</strong>, que chegam por e-mail e SMS durante a chamada. <strong>É um código novo, diferente do passo 2.</strong> A chamada só continua com o código certo.</li>
           <li><strong>Anote a senha do certificado.</strong> Ela aparece <strong>só na tela da chamada</strong>: não chega por e-mail nem por SMS.</li>
         </ol>
-        <div class="passo-senha">
+      </div>
+      <div class="painel-lado">
+        <div class="alerta">
           <p><strong>Não feche a chamada.</strong> Ao olhar o código novo no e-mail ou no SMS, anote os 6 números no papel e volte logo para a videoconferência para ditar.</p>
           <p><strong>A senha só aparece uma vez.</strong> Anote no papel, letra por letra: ela mistura MAIÚSCULAS e minúsculas. Se não entender alguma letra, peça para o atendente repetir.</p>
         </div>
-        <div class="passo-dica"><strong>A chamada caiu?</strong> Entre de novo pelo mesmo e-mail.</div>
+        <div class="dica"><strong>A chamada caiu?</strong> Entre de novo pelo mesmo e-mail.</div>
       </div>
+      <div class="painel-nav"><button type="button" class="btn btn-out" data-ir="2">← Passo 2</button><button type="button" class="btn btn-navy" data-ir="4">Próximo: Deixe a Kluke emitir →</button></div>
     </div>
-
-    <div class="passo">
-      <div class="passo-n">4</div>
-      <div class="passo-body">
-        <div class="passo-t">Deixe a Kluke emitir</div>
-        <div class="passo-lead">Depois da chamada, chega o e-mail <span class="mail">Emissão de certificado</span>, da <strong>Thomson Reuters</strong> (Domínio Contábil), dizendo que o certificado foi aprovado.</div>
+    <div class="painel" id="passo-4" role="tabpanel" aria-labelledby="tab-4">
+      <div>
+        <h3><span class="pn">4.</span>Deixe a Kluke emitir</h3>
+        <p class="passo-lead">Depois da chamada, chega o e-mail <span class="mail">Emissão de certificado</span>, da Thomson Reuters (Domínio Contábil), dizendo que o certificado foi aprovado.</p>
         <ol>
           <li><strong>Encaminhe esse e-mail</strong> para <a class="em" data-u="certificados" data-d="kluke.com.br">certificados (arroba) kluke.com.br</a>.</li>
           <li><strong>Envie a senha</strong> anotada na chamada pelo WhatsApp.</li>
         </ol>
-        <div class="passo-fim">Pronto! A Kluke emite e ativa o certificado para você.</div>
-        <div class="passo-dica"><strong>Prefere fazer você mesmo?</strong> No e-mail, clique em <span class="ui">Emitir</span> e confirme a senha. Em “Autorização de uso”, clique em <span class="ui">Sim, autorizo</span>. Depois, envie a senha para a Kluke.</div>
+        <p class="passo-fim">Pronto! A Kluke emite e ativa o certificado para você.</p>
       </div>
-    </div>
-
-  
-    </div>
-
-    <div class="senha">
-      <h3>Guarde bem a senha</h3>
-      <ul>
-        <li>Ela <strong>não pode ser trocada nem recuperada</strong>.</li>
-        <li>Se esquecer, é preciso <strong>pagar um certificado novo</strong>.</li>
-      </ul>
+      <div class="painel-lado">
+        <div class="dica"><strong>Prefere fazer você mesmo?</strong> No e-mail, clique em <span class="ui">Emitir</span> e confirme a senha. Em “Autorização de uso”, clique em <span class="ui">Sim, autorizo</span>. Depois, envie a senha para a Kluke.</div>
+      </div>
+      <div class="painel-nav"><button type="button" class="btn btn-out" data-ir="3">← Passo 3</button><a class="btn btn-zap" href="https://wa.me/5547984321322" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Enviar a senha pelo WhatsApp</a></div>
     </div>
   </div>
 </section>
 
-<section class="alt">
-  <div class="wrap estreito junto">
+<section id="duvidas">
+  <div class="wrap">
     <div class="sec-head">
-      <span class="eyebrow">Ajuda</span>
+      <span class="eyebrow">Dúvidas</span>
       <h2>Se algo der errado</h2>
-      <p>Os casos mais comuns.</p>
     </div>
-    <table class="prob">
-    <thead><tr><th>Problema</th><th>O que fazer</th></tr></thead>
-    <tbody>
-      <tr><td>Não chegou o e-mail</td><td>Olhe no spam. Se não estiver lá, avise a Kluke.</td></tr>
-      <tr><td>A fila está longa</td><td>Agende um horário, ou tente antes das 10h ou depois das 16h.</td></tr>
-      <tr><td>A foto do rosto não passa</td><td>Vá para um lugar mais claro, sem boné e óculos. Se continuar, ligue para a Soluti: <a href="tel:6240001807">(62) 4000-1807</a> (também WhatsApp).</td></tr>
-      <tr><td>“Não está apto para a videoconferência”</td><td>Quase sempre é falta de CNH. Faça aqui no escritório.</td></tr>
-      <tr><td>A câmera não abre no computador</td><td>Faça pelo celular, abrindo o e-mail nele.</td></tr>
-    </tbody>
-  </table>
-    <div class="validade"><b>1 ano</b><span>É quanto vale o certificado. A Kluke avisa quando for a hora de renovar. Ficou com dúvida? <a href="https://wa.me/5547984321322" target="_blank" rel="noopener" style="color:var(--gold-text);font-weight:700">Chame a gente no WhatsApp.</a></span></div>
+    <div class="duvidas">
+      <div class="faq">
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-0">A fila da videoconferência está longa</button>
+        <div class="faq-a" id="faq-0">Agende um horário, ou tente antes das 10h ou depois das 16h.</div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-1">A foto do rosto não passa</button>
+        <div class="faq-a" id="faq-1">Vá para um lugar mais claro, sem boné e óculos. Se continuar, ligue para a Soluti: <a href="tel:6240001807">(62) 4000-1807</a> (também WhatsApp).</div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-2">Apareceu “Não está apto para a videoconferência”</button>
+        <div class="faq-a" id="faq-2">Quase sempre é falta de CNH. Faça aqui no escritório.</div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-3">A câmera não abre no computador</button>
+        <div class="faq-a" id="faq-3">Faça pelo celular, abrindo o e-mail nele.</div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-4">Esqueci a senha do certificado</button>
+        <div class="faq-a" id="faq-4">Ela <strong>não pode ser trocada nem recuperada</strong>. É preciso pedir e pagar um certificado novo. Por isso, anote no papel durante a chamada e envie para a Kluke.</div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-5">Quanto tempo vale o certificado?</button>
+        <div class="faq-a" id="faq-5"><strong>1 ano.</strong> A Kluke avisa quando for a hora de renovar.</div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-6">Quem pode fazer a identificação?</button>
+        <div class="faq-a" id="faq-6">Sempre <strong>o próprio titular</strong> ou, no e-CNPJ, <strong>o representante legal</strong> da empresa. E sozinho: ninguém pode ajudar nem ficar junto durante a chamada.</div>
+      </div>
+      </div>
+      <aside class="contato">
+        <h3>Ficou com dúvida?</h3>
+        <p>Pergunte antes de pagar, ou em qualquer passo. A gente responde pelo WhatsApp.</p>
+        <a class="btn btn-gold" href="https://wa.me/5547984321322?text=Ol%C3%A1%21%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20certificado%20digital." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Falar com a Kluke</a>
+        <p class="sol">Problema na foto ou na chamada? Suporte da Soluti: <a href="tel:6240001807">(62) 4000-1807</a></p>
+      </aside>
+    </div>
     <p class="atualizado">Atualizado em 15/12/2026</p>
   </div>
 </section>
@@ -951,6 +965,43 @@ table.prob a{color:var(--gold-text);font-weight:700}
       .catch(function(){ if (!document.execCommand('copy')) throw 0; })
       .then(function(){ b.textContent = 'Copiado'; }, function(){ b.textContent = 'Copie o código acima'; })
       .then(function(){ setTimeout(function(){ b.textContent = 'Copiar'; }, 2500); });
+  });
+})();
+</script>
+<script>
+/* Abas dos quatro passos e perguntas que abrem ao clicar. Sem este script,
+   tudo aparece aberto (a classe "js" é que esconde). */
+(function(){
+  var tabs = [].slice.call(document.querySelectorAll('.tab')),
+      pains = [].slice.call(document.querySelectorAll('.painel'));
+  function abre(i, foco){
+    tabs.forEach(function(t, k){
+      var a = k === i;
+      t.classList.toggle('ativo', a); t.setAttribute('aria-selected', a); t.tabIndex = a ? 0 : -1;
+      pains[k].classList.toggle('ativo', a);
+    });
+    if (foco) tabs[i].focus();
+  }
+  tabs.forEach(function(t, i){
+    t.addEventListener('click', function(){ abre(i); });
+    t.addEventListener('keydown', function(e){
+      if (e.key === 'ArrowRight'){ e.preventDefault(); abre((i + 1) % tabs.length, true); }
+      if (e.key === 'ArrowLeft'){ e.preventDefault(); abre((i + tabs.length - 1) % tabs.length, true); }
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-ir]'), function(b){
+    b.addEventListener('click', function(){
+      abre(+b.dataset.ir - 1);
+      document.getElementById('passos-tabs').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+  var m = /^#passo-([1-4])$/.exec(location.hash);
+  if (m){ abre(+m[1] - 1); document.getElementById('passos').scrollIntoView(); }
+  Array.prototype.forEach.call(document.querySelectorAll('.faq-q'), function(b){
+    b.addEventListener('click', function(){
+      var aberto = b.parentNode.classList.toggle('aberto');
+      b.setAttribute('aria-expanded', aberto);
+    });
   });
 })();
 </script>
