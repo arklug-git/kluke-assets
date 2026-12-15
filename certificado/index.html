@@ -291,22 +291,15 @@ footer{background:var(--navy);color:#c5cede;padding:56px 0 26px;font-size:15.5px
 .lado-quem{font-size:15px;color:var(--muted);padding:0 4px}
 .lado-quem strong{color:var(--navy)}
 
-/* ─── Os quatro passos, em abas: um passo por vez ───
-   Sem JavaScript (e na impressão) aparecem todos, um embaixo do outro. */
+/* ─── Os quatro passos: todos abertos, um embaixo do outro ───
+   Número à esquerda, o que fazer no meio, dicas e alertas à direita. */
 .passos-topo{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 24px;margin-bottom:30px}
 .passos-topo .sec-head{margin-bottom:0}
-.tabs{display:none}
-.js .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:-1px;position:relative;z-index:1}
-.tab{display:flex;align-items:center;gap:12px;text-align:left;font:inherit;font-weight:700;font-size:15.5px;line-height:1.3;color:var(--navy);background:var(--cream);border:1px solid var(--line);border-radius:6px 6px 0 0;padding:14px 16px;cursor:pointer}
-.tab:hover{border-color:var(--gold)}
-.tab-n{flex:0 0 34px;height:34px;border-radius:50%;border:1.5px solid var(--gold);display:grid;place-items:center;font-family:'Playfair Display',Georgia,serif;font-size:16px}
-.tab.ativo{background:var(--navy);border-color:var(--navy);color:#fff}
-.tab.ativo .tab-n{background:var(--gold);border-color:var(--gold);color:var(--navy)}
-.painel{background:var(--cream);border:1px solid var(--line);border-radius:0 0 6px 6px;padding:30px 32px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px 36px;margin-bottom:18px}
-.js .painel{display:none;margin-bottom:0}
-.js .painel.ativo{display:grid}
-.painel h3{font-size:25px;margin-bottom:12px}
-.painel h3 .pn{color:var(--gold-text);margin-right:8px}
+.paineis{display:grid;gap:14px}
+.painel{background:var(--cream);border:1px solid var(--line);border-radius:6px;padding:24px 28px;display:grid;grid-template-columns:48px minmax(0,1.35fr) minmax(0,1fr);gap:16px 28px;align-items:start}
+.painel-n{width:48px;height:48px;border-radius:50%;background:var(--navy);color:var(--gold-light);font-family:'Playfair Display',Georgia,serif;font-size:21px;display:grid;place-items:center}
+.painel h3{font-size:23px;margin:8px 0 10px}
+.fim-zap{margin-top:16px}
 .painel ol{padding-left:22px;margin:0;font-size:16.5px;line-height:1.6}
 .painel ol li+li{margin-top:6px}
 .painel a{color:var(--gold-text);font-weight:700}
@@ -318,10 +311,6 @@ footer{background:var(--navy);color:#c5cede;padding:56px 0 26px;font-size:15.5px
 .alerta{background:#fbf3e3;border:1.5px solid var(--gold);border-left:5px solid var(--gold);border-radius:4px;padding:14px 18px;font-size:15.5px;line-height:1.55}
 .alerta strong{color:var(--navy)}
 .alerta p+p{margin-top:8px}
-.painel-nav{grid-column:1/-1;display:none;justify-content:space-between;gap:12px;border-top:1px dashed var(--line);padding-top:18px}
-.js .painel-nav{display:flex}
-.painel-nav .btn{padding:10px 18px;font-size:15px}
-.painel-nav .vazio{visibility:hidden}
 .mail{display:inline-block;font-weight:700;color:var(--navy);background:#efe6d3;border-radius:4px;padding:0 7px}
 .ui{display:inline-block;font-size:14px;font-weight:700;color:#fff;background:var(--navy);border-radius:4px;padding:1px 9px;line-height:1.5;white-space:nowrap}
 
@@ -345,7 +334,8 @@ footer{background:var(--navy);color:#c5cede;padding:56px 0 26px;font-size:15.5px
   .hero .wrap{grid-template-columns:1fr;gap:32px}
   .pedido-grid,.duvidas{grid-template-columns:1fr}
   .lado,.contato{position:static}
-  .painel,.js .painel.ativo{grid-template-columns:1fr}
+  .painel{grid-template-columns:44px minmax(0,1fr)}
+  .painel-lado{grid-column:2}
 }
 @media (max-width:760px){
   .opcao{grid-template-columns:1fr}
@@ -355,18 +345,17 @@ footer{background:var(--navy);color:#c5cede;padding:56px 0 26px;font-size:15.5px
   .pd-local{grid-template-columns:90px 1fr;gap:12px}
   .pd-res{grid-template-columns:1fr}
   .pd-qr{grid-row:auto;justify-self:center}
-  .js .tabs{gap:6px}
-  .tab{justify-content:center;padding:10px 6px}
-  .tab-t{display:none}
-  .painel{padding:22px 18px}
-  .painel h3{font-size:22px}
+  .painel{padding:18px 16px;grid-template-columns:36px minmax(0,1fr);gap:12px 14px}
+  .painel-n{width:36px;height:36px;font-size:17px}
+  .painel h3{font-size:20px;margin-top:4px}
+  .painel-lado{grid-column:1/-1}
   .faq-q{font-size:16px;padding:14px 16px}
   .faq-a{padding:0 16px 16px}
 }
 
 @media print{
   .hero .wrap{padding:0 0 7px}
-  .opcoes,.pedido,.pedido-sec .sec-head,.lado-quem,.tabs,.painel-nav,.contato,.passos-topo .btn{display:none!important}
+  .opcoes,.pedido,.pedido-sec .sec-head,.lado-quem,.contato,.passos-topo .btn,.fim-zap{display:none!important}
   .pedido-sec{padding-top:6px}
   .pedido-grid,.duvidas{display:block}
   .fatos{display:none}
@@ -381,13 +370,15 @@ footer{background:var(--navy);color:#c5cede;padding:56px 0 26px;font-size:15.5px
   .sozinho{padding:4px 10px;font-size:10.5px;margin-top:6px;border-width:1.5px;gap:8px}
   .sozinho svg{flex-basis:14px;height:14px}
   .passos-topo{margin-bottom:5px}
-  .painel,.js .painel,.js .painel.ativo{display:grid!important;grid-template-columns:1.3fr 1fr;gap:4px 14px;background:none;border:0;border-left:1.5px solid var(--gold);border-radius:0;padding:0 0 0 9px;margin-bottom:8px;break-inside:avoid}
-  .painel h3{font-size:11.5px;margin-bottom:2px;color:#000}
+  .paineis{gap:8px}
+  .painel{grid-template-columns:20px 1.3fr 1fr;gap:4px 12px;background:none;border:0;border-radius:0;padding:0;break-inside:avoid}
+  .painel-n{width:20px;height:20px;font-size:11px;background:none!important;color:#000;border:1.5px solid var(--gold)}
+  .painel h3{font-size:11.5px;margin:2px 0 2px;color:#000}
   .painel ol{font-size:10px;line-height:1.4;padding-left:15px}
   .painel ol li+li{margin-top:0}
   .passo-lead{font-size:9.5px;margin-bottom:2px}
   .passo-fim{font-size:10px;margin-top:3px}
-  .painel-lado{gap:4px}
+  .painel-lado{gap:4px;grid-column:auto!important}
   .dica,.alerta{padding:3px 7px;font-size:9.5px;line-height:1.35;border-left-width:2px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .alerta p+p{margin-top:2px}
   .mail{background:none;padding:0;color:#000}
@@ -553,15 +544,11 @@ footer{background:var(--navy);color:#c5cede;padding:56px 0 26px;font-size:15.5px
       </div>
       <button type="button" class="btn btn-out" onclick="window.print()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>Imprimir o passo a passo</button>
     </div>
-    <div class="tabs" role="tablist" aria-label="Os quatro passos" id="passos-tabs">
-      <button type="button" class="tab ativo" role="tab" id="tab-1" aria-controls="passo-1" aria-selected="true"><span class="tab-n">1</span><span class="tab-t">Abra o convite</span></button>
-      <button type="button" class="tab" role="tab" id="tab-2" aria-controls="passo-2" aria-selected="false" tabindex="-1"><span class="tab-n">2</span><span class="tab-t">Confira os dados</span></button>
-      <button type="button" class="tab" role="tab" id="tab-3" aria-controls="passo-3" aria-selected="false" tabindex="-1"><span class="tab-n">3</span><span class="tab-t">Videoconferência</span></button>
-      <button type="button" class="tab" role="tab" id="tab-4" aria-controls="passo-4" aria-selected="false" tabindex="-1"><span class="tab-n">4</span><span class="tab-t">A Kluke emite</span></button>
-    </div>
-    <div class="painel ativo" id="passo-1" role="tabpanel" aria-labelledby="tab-1">
+    <div class="paineis">
+    <div class="painel" id="passo-1">
+      <span class="painel-n">1</span>
       <div>
-        <h3><span class="pn">1.</span>Abra o convite</h3>
+        <h3>Abra o convite</h3>
         <ol>
           <li>Abra o e-mail <span class="mail">Solicitação de certificado</span>, da Thomson Reuters (Domínio Contábil).</li>
           <li>Clique em <span class="ui">Iniciar</span>.</li>
@@ -571,11 +558,11 @@ footer{background:var(--navy);color:#c5cede;padding:56px 0 26px;font-size:15.5px
         <div class="dica"><strong>Dica:</strong> abra esse e-mail <strong>no celular</strong>. É o jeito mais fácil. Você tem <strong>30 dias</strong> para fazer a videoconferência.</div>
         <div class="dica"><strong>Não chegou?</strong> Olhe no spam. Se não estiver lá, avise a Kluke.</div>
       </div>
-      <div class="painel-nav"><span class="vazio"></span><button type="button" class="btn btn-navy" data-ir="2">Próximo: Confira seus dados e o e-mail →</button></div>
     </div>
-    <div class="painel" id="passo-2" role="tabpanel" aria-labelledby="tab-2">
+    <div class="painel" id="passo-2">
+      <span class="painel-n">2</span>
       <div>
-        <h3><span class="pn">2.</span>Confira seus dados e o e-mail</h3>
+        <h3>Confira seus dados e o e-mail</h3>
         <p class="passo-lead">Abre a página da Soluti, a certificadora:</p>
         <ol>
           <li><strong>Confira os dados com atenção.</strong> Depois não dá para alterar.</li>
@@ -586,11 +573,11 @@ footer{background:var(--navy);color:#c5cede;padding:56px 0 26px;font-size:15.5px
         <div class="dica"><strong>Algum dado errado?</strong> Pare e avise a Kluke antes de seguir.</div>
         <div class="dica"><strong>Não achou o código?</strong> Olhe no spam.</div>
       </div>
-      <div class="painel-nav"><button type="button" class="btn btn-out" data-ir="1">← Passo 1</button><button type="button" class="btn btn-navy" data-ir="3">Próximo: Faça a videoconferência →</button></div>
     </div>
-    <div class="painel" id="passo-3" role="tabpanel" aria-labelledby="tab-3">
+    <div class="painel" id="passo-3">
+      <span class="painel-n">3</span>
       <div>
-        <h3><span class="pn">3.</span>Faça a videoconferência</h3>
+        <h3>Faça a videoconferência</h3>
         <ol>
           <li>Clique em <span class="ui">Iniciar agora</span> ou agende um horário.</li>
           <li>Siga as instruções da tela: no e-CNPJ, envie primeiro o documento da empresa; depois, tire a foto do rosto.</li>
@@ -606,22 +593,22 @@ footer{background:var(--navy);color:#c5cede;padding:56px 0 26px;font-size:15.5px
         </div>
         <div class="dica"><strong>A chamada caiu?</strong> Entre de novo pelo mesmo e-mail.</div>
       </div>
-      <div class="painel-nav"><button type="button" class="btn btn-out" data-ir="2">← Passo 2</button><button type="button" class="btn btn-navy" data-ir="4">Próximo: Deixe a Kluke emitir →</button></div>
     </div>
-    <div class="painel" id="passo-4" role="tabpanel" aria-labelledby="tab-4">
+    <div class="painel" id="passo-4">
+      <span class="painel-n">4</span>
       <div>
-        <h3><span class="pn">4.</span>Deixe a Kluke emitir</h3>
+        <h3>Deixe a Kluke emitir</h3>
         <p class="passo-lead">Depois da chamada, chega o e-mail <span class="mail">Emissão de certificado</span>, da Thomson Reuters (Domínio Contábil), dizendo que o certificado foi aprovado.</p>
         <ol>
           <li><strong>Encaminhe esse e-mail</strong> para <a class="em" data-u="certificados" data-d="kluke.com.br">certificados (arroba) kluke.com.br</a>.</li>
           <li><strong>Envie a senha</strong> anotada na chamada pelo WhatsApp.</li>
         </ol>
-        <p class="passo-fim">Pronto! A Kluke emite e ativa o certificado para você.</p>
+        <p class="passo-fim">Pronto! A Kluke emite e ativa o certificado para você.</p><a class="btn btn-zap fim-zap" href="https://wa.me/5547984321322" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Enviar a senha pelo WhatsApp</a>
       </div>
       <div class="painel-lado">
         <div class="dica"><strong>Prefere fazer você mesmo?</strong> No e-mail, clique em <span class="ui">Emitir</span> e confirme a senha. Em “Autorização de uso”, clique em <span class="ui">Sim, autorizo</span>. Depois, envie a senha para a Kluke.</div>
       </div>
-      <div class="painel-nav"><button type="button" class="btn btn-out" data-ir="3">← Passo 3</button><a class="btn btn-zap" href="https://wa.me/5547984321322" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Enviar a senha pelo WhatsApp</a></div>
+    </div>
     </div>
   </div>
 </section>
@@ -969,34 +956,9 @@ footer{background:var(--navy);color:#c5cede;padding:56px 0 26px;font-size:15.5px
 })();
 </script>
 <script>
-/* Abas dos quatro passos e perguntas que abrem ao clicar. Sem este script,
-   tudo aparece aberto (a classe "js" é que esconde). */
+/* Perguntas que abrem ao clicar. Sem este script, aparecem todas abertas
+   (a classe "js" é que esconde). */
 (function(){
-  var tabs = [].slice.call(document.querySelectorAll('.tab')),
-      pains = [].slice.call(document.querySelectorAll('.painel'));
-  function abre(i, foco){
-    tabs.forEach(function(t, k){
-      var a = k === i;
-      t.classList.toggle('ativo', a); t.setAttribute('aria-selected', a); t.tabIndex = a ? 0 : -1;
-      pains[k].classList.toggle('ativo', a);
-    });
-    if (foco) tabs[i].focus();
-  }
-  tabs.forEach(function(t, i){
-    t.addEventListener('click', function(){ abre(i); });
-    t.addEventListener('keydown', function(e){
-      if (e.key === 'ArrowRight'){ e.preventDefault(); abre((i + 1) % tabs.length, true); }
-      if (e.key === 'ArrowLeft'){ e.preventDefault(); abre((i + tabs.length - 1) % tabs.length, true); }
-    });
-  });
-  Array.prototype.forEach.call(document.querySelectorAll('[data-ir]'), function(b){
-    b.addEventListener('click', function(){
-      abre(+b.dataset.ir - 1);
-      document.getElementById('passos-tabs').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
-  });
-  var m = /^#passo-([1-4])$/.exec(location.hash);
-  if (m){ abre(+m[1] - 1); document.getElementById('passos').scrollIntoView(); }
   Array.prototype.forEach.call(document.querySelectorAll('.faq-q'), function(b){
     b.addEventListener('click', function(){
       var aberto = b.parentNode.classList.toggle('aberto');
