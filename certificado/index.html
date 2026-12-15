@@ -299,6 +299,10 @@ table.prob td:first-child{width:38%;font-weight:600;color:var(--navy)}
 .pd-op input{accent-color:var(--navy)}
 .pd-cnpj{display:contents}
 .pd-cnpj[hidden]{display:none}
+.pd-conf{font-size:12px;font-weight:600;min-height:0}
+.pd-conf:empty{display:none}
+.pd-conf.bom{color:#1f7a4d}
+.pd-conf.ruim{color:#b3261e}
 .pd-msg{grid-column:1/-1;font-size:12.5px;color:#b3261e;min-height:0}
 .pd-btn{grid-column:1/-1;justify-self:start;background:var(--navy);color:var(--gold-light);border:1px solid var(--gold);border-radius:50px;padding:11px 22px;font:inherit;font-size:14.5px;font-weight:600;cursor:pointer}
 .pd-btn:hover{background:var(--gold);color:var(--navy)}
@@ -432,11 +436,11 @@ table.prob td:first-child{width:38%;font-weight:600;color:var(--navy)}
         <div class="pd-tipo-ajuda">Na dúvida? <a href="https://wa.me/5547984321322" target="_blank" rel="noopener">Pergunte à Kluke antes de pagar.</a></div>
       </fieldset>
       <div class="pd-cnpj" id="pd-cnpj" hidden>
-        <label class="pd-campo">CNPJ<input name="cnpj" inputmode="numeric" autocomplete="off" placeholder="00.000.000/0000-00"></label>
+        <label class="pd-campo">CNPJ<input name="cnpj" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="00.000.000/0000-00"><span class="pd-conf" id="pd-conf-cnpj" aria-live="polite"></span></label>
         <label class="pd-campo">Razão social<input name="razao" autocomplete="organization"></label>
       </div>
       <label class="pd-campo largo"><span id="pd-nome-t">Nome completo</span><input name="nome" autocomplete="name"></label>
-      <label class="pd-campo">CPF<input name="cpf" inputmode="numeric" autocomplete="off" placeholder="000.000.000-00"></label>
+      <label class="pd-campo">CPF<input name="cpf" inputmode="numeric" autocomplete="off" placeholder="000.000.000-00"><span class="pd-conf" id="pd-conf-cpf" aria-live="polite"></span></label>
       <label class="pd-campo">E-mail<input name="email" type="email" autocomplete="email"></label>
       <label class="pd-campo">Celular<input name="cel" type="tel" inputmode="tel" autocomplete="tel" placeholder="(47) 90000-0000"></label>
       <label class="pd-campo">Data de nascimento<input name="nasc" inputmode="numeric" autocomplete="bday" placeholder="dd/mm/aaaa"></label>
@@ -637,7 +641,15 @@ table.prob td:first-child{width:38%;font-weight:600;color:var(--navy)}
       el.value = r;
     });
   }
-  mascara(f.cpf, '000.000.000-00'); mascara(f.cnpj, '00.000.000/0000-00');
+  mascara(f.cpf, '000.000.000-00');
+  // CNPJ: desde jul/2026 a Receita emite CNPJ alfanumérico (letras nas 12 primeiras
+  // posições; os 2 dígitos verificadores continuam números). Aceita os dois formatos.
+  var alnum = function(v){ return (v || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); };
+  f.cnpj.addEventListener('input', function(){
+    var d = alnum(f.cnpj.value).slice(0, 14), fmt = '00.000.000/0000-00', r = '', i = 0;
+    for (var k = 0; k < fmt.length && i < d.length; k++) r += fmt[k] === '0' ? d[i++] : fmt[k];
+    f.cnpj.value = r;
+  });
   mascara(f.nasc, '00/00/0000');
   f.cel.addEventListener('input', function(){
     var d = so(f.cel.value).slice(0, 11);
@@ -654,15 +666,34 @@ table.prob td:first-child{width:38%;font-weight:600;color:var(--navy)}
     return true;
   }
   function cnpjOk(c){
-    if (c.length !== 14 || /^(\d)\1+$/.test(c)) return false;
+    if (!/^[A-Z0-9]{12}\d{2}$/.test(c) || /^(.)\1+$/.test(c)) return false;
     for (var t = 12; t < 14; t++){
       var s = 0, p = t - 7;
-      for (var i = 0; i < t; i++){ s += c[i] * p--; if (p < 2) p = 9; }
+      // Cada caractere vale o código dele menos 48: '0'–'9' = 0–9, 'A' = 17… (regra da Receita)
+      for (var i = 0; i < t; i++){ s += (c.charCodeAt(i) - 48) * p--; if (p < 2) p = 9; }
       var r = s % 11 < 2 ? 0 : 11 - s % 11;
       if (r != c[t]) return false;
     }
     return true;
   }
+  // Conferência na hora: assim que o número fica completo (ou ao sair do campo),
+  // diz embaixo se está certo, antes de o cliente chegar ao botão do Pix.
+  function confere(el, out, limpa, tam, ok, nome){
+    function mostra(fim){
+      var v = limpa(el.value);
+      if (!v){ out.textContent = ''; out.className = 'pd-conf'; el.classList.remove('erro'); return; }
+      if (v.length < tam && !fim){ out.textContent = ''; out.className = 'pd-conf'; return; }
+      var bom = ok(v);
+      out.textContent = bom ? nome + ' correto ✓' : nome + ' incorreto: confira ' + (v.length < tam ? 'se faltou algum número' : 'os números');
+      out.className = 'pd-conf ' + (bom ? 'bom' : 'ruim');
+      el.classList.toggle('erro', !bom);
+    }
+    el.addEventListener('input', function(){ mostra(false); });
+    el.addEventListener('blur', function(){ mostra(true); });
+  }
+  confere(f.cpf, $('pd-conf-cpf'), so, 11, cpfOk, 'CPF');
+  confere(f.cnpj, $('pd-conf-cnpj'), alnum, 14, cnpjOk, 'CNPJ');
+
   function dataOk(v){
     var m = /^(\d\d)\/(\d\d)\/(\d{4})$/.exec(v); if (!m) return false;
     var d = new Date(+m[3], m[2] - 1, +m[1]);
@@ -729,7 +760,7 @@ table.prob td:first-child{width:38%;font-weight:600;color:var(--navy)}
     Array.prototype.forEach.call(f.querySelectorAll('input,.pd-cnh'), function(i){ i.classList.remove('erro'); });
     function exige(el, ok, msg){ if (!ok){ el.classList.add('erro'); erros.push(msg); } }
     if (pj){
-      exige(f.cnpj, cnpjOk(so(f.cnpj.value)), 'CNPJ');
+      exige(f.cnpj, cnpjOk(alnum(f.cnpj.value)), 'CNPJ');
       exige(f.razao, f.razao.value.trim().length > 2, 'razão social');
     }
     exige(f.nome, f.nome.value.trim().split(/\s+/).length > 1, 'nome completo');
@@ -746,7 +777,7 @@ table.prob td:first-child{width:38%;font-weight:600;color:var(--navy)}
     }
     $('pd-msg').textContent = '';
 
-    var doc = pj ? so(f.cnpj.value) : so(f.cpf.value);
+    var doc = pj ? alnum(f.cnpj.value) : so(f.cpf.value);
     var id = 'CERT' + doc;                       // vai no Pix (txid) e na mensagem
     var video = modo() === 'video', valor = VALOR[modo()];
     var comPix = video && pronto;
