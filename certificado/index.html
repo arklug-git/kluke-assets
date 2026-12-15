@@ -259,6 +259,7 @@ table.prob td:first-child{width:38%;font-weight:600;color:var(--navy)}
 .forma-t{font-family:'Playfair Display',serif;font-size:17px;color:var(--navy);line-height:1.3;margin-top:2px}
 .forma-preco{font-family:'Playfair Display',serif;font-size:22px;color:var(--navy);margin:6px 0 8px;line-height:1.2}
 .forma-preco span{font-family:'Source Sans 3',sans-serif;font-size:12.5px;color:var(--muted);margin-left:4px}
+.forma-pg{font-size:12.5px;color:var(--muted);margin:-4px 0 8px}
 .forma ul{list-style:none;font-size:13px;line-height:1.5;color:var(--text);margin-bottom:12px}
 .forma li{position:relative;padding-left:14px;margin-bottom:4px}
 .forma li::before{content:'';position:absolute;left:2px;top:8px;width:5px;height:5px;border-radius:50%;background:var(--gold)}
@@ -406,7 +407,8 @@ table.prob td:first-child{width:38%;font-weight:600;color:var(--navy)}
     <div class="forma">
       <div class="forma-k">Presencial</div>
       <div class="forma-t">Aqui no escritório</div>
-      <div class="forma-preco">R$ 200 <span>pago no escritório</span></div>
+      <div class="forma-preco">R$ 170 <span>e-CPF</span> · R$ 240 <span>e-CNPJ</span></div>
+      <div class="forma-pg">Pago no escritório.</div>
       <ul>
         <li>Para quem <strong>não tem CNH</strong>.</li>
         <li>Traga um documento com foto.</li>
@@ -451,7 +453,7 @@ table.prob td:first-child{width:38%;font-weight:600;color:var(--navy)}
       <div class="pd-op">
         <span class="pd-op-t">Atendimento</span>
         <label><input type="radio" name="modo" value="video" checked> <b>Videoconferência</b>&nbsp;R$&nbsp;150, por Pix</label>
-        <label><input type="radio" name="modo" value="presencial"> <b>No escritório</b>&nbsp;R$&nbsp;200</label>
+        <label><input type="radio" name="modo" value="presencial"> <b>No escritório</b>&nbsp;<span id="pd-preco-pres">R$&nbsp;170 (e-CPF) ou R$&nbsp;240 (e-CNPJ)</span></label>
       </div>
       <label class="pd-cnh" id="pd-cnh"><input type="checkbox" name="cnh"><span>Tenho <strong>CNH</strong>. <em>Sem CNH a videoconferência não funciona: escolha <strong>No escritório</strong>.</em></span></label>
       <div class="pd-msg" id="pd-msg" role="alert"></div>
@@ -628,7 +630,8 @@ table.prob td:first-child{width:38%;font-weight:600;color:var(--navy)}
     cidade: 'TIMBO'
   };
   var ZAP = '5547984321322';
-  var VALOR = { video: 150, presencial: 200 };
+  var VALOR = { video: 150 }, PRESENCIAL = { 'e-CPF': 170, 'e-CNPJ': 240 };
+  function valorDe(m, t){ return m === 'video' ? VALOR.video : PRESENCIAL[t]; }
 
   var f = document.getElementById('pd-form'), $ = function(id){ return document.getElementById(id); };
   var so = function(v){ return (v || '').replace(/\D/g, ''); };
@@ -707,6 +710,8 @@ table.prob td:first-child{width:38%;font-weight:600;color:var(--navy)}
     $('pd-cnpj').hidden = !pj;
     $('pd-nome-t').textContent = pj ? 'Nome do representante legal' : 'Nome completo';
     $('pd-cnh').hidden = modo() !== 'video';
+    var t = tipo();
+    $('pd-preco-pres').innerHTML = PRESENCIAL[t] ? 'R$&nbsp;' + PRESENCIAL[t] : 'R$&nbsp;170 (e-CPF) ou R$&nbsp;240 (e-CNPJ)';
     $('pd-btn').textContent = modo() === 'video' && pronto ? 'Gerar o Pix' : 'Montar o pedido';
     $('pd-res').hidden = true;
   }
@@ -779,7 +784,7 @@ table.prob td:first-child{width:38%;font-weight:600;color:var(--navy)}
 
     var doc = pj ? alnum(f.cnpj.value) : so(f.cpf.value);
     var id = 'CERT' + doc;                       // vai no Pix (txid) e na mensagem
-    var video = modo() === 'video', valor = VALOR[modo()];
+    var video = modo() === 'video', valor = valorDe(modo(), tipo());
     var comPix = video && pronto;
     var linhas = [
       'Olá! Quero pedir o certificado digital A1.',
@@ -809,7 +814,7 @@ table.prob td:first-child{width:38%;font-weight:600;color:var(--navy)}
     $('pd-li-zap').innerHTML = comPix
       ? 'Envie o pedido e, na mesma conversa, o <strong>comprovante do Pix</strong>:'
       : video ? 'Envie o pedido pelo WhatsApp. Respondemos com os dados para o pagamento de R$ 150.'
-              : 'Envie o pedido pelo WhatsApp para combinarmos o horário. O pagamento de R$ 200 é feito aqui no escritório.';
+              : 'Envie o pedido pelo WhatsApp para combinarmos o horário. O pagamento de R$ ' + valor + ' é feito aqui no escritório.';
     $('pd-res-t').textContent = comPix ? 'Pague R$ 150 pelo Pix' : 'Pedido pronto';
     $('pd-res').hidden = false;
 
