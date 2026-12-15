@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+<script>(function(){var d=new Date(),m=d.getMonth(),n=d.getDate();if((m===11&&n>=1)||(m===0&&n<=6))document.documentElement.classList.add('natal');})();</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Reforma Tributária: cronograma dos documentos fiscais eletrônicos (IBS e CBS) — Kluke Serviços Contábeis</title>
@@ -223,16 +224,53 @@ body{background:#e8e4de;font-family:'Source Sans 3',sans-serif;min-height:100vh;
   .com-obs{background:none!important;border:none!important;padding:0;margin-bottom:12px;color:#000!important;font-size:12.5px;page-break-inside:avoid}
   .com-obs-label{color:#000!important;font-weight:700;font-family:'Source Sans 3',sans-serif!important;letter-spacing:normal;text-transform:none;font-size:12.5px;margin-bottom:3px}
 }
+
+/* ── Barra do topo, como a do site (dez/2026) ──────────────────────────────
+   Logo oficial à esquerda, levando à página inicial; à direita, a lista de
+   comunicados. De 1º/12 a 6/1 (classe "natal" posta no <html> pelo script do
+   <head>) aparecem a faixa "Boas festas!" e o varal de luzes, como no site;
+   fora dessas datas nada disso aparece. A logo não muda no Natal. */
+.com-top{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 28px;background:var(--cream);border-bottom:1px solid var(--line)}
+.com-top .com-header-logo{height:38px;margin:0}
+.com-top-link{font-size:13.5px;font-weight:600;color:var(--navy);text-decoration:none;border-bottom:1px solid var(--gold);padding-bottom:1px;white-space:nowrap}
+.com-top-link:hover{color:var(--gold-text)}
+.com-top + .com-header{padding-top:18px}
+.com-top + .com-header .com-header-rules{margin-top:0}
+.natal-faixa{display:none}
+.natal .natal-faixa{display:block;background:#173d2f;color:#f3e7c4;text-align:center;font-size:13.5px;font-weight:600;letter-spacing:.02em;padding:8px 16px;line-height:1.35}
+.natal-faixa b{font-family:'Playfair Display',Georgia,serif;font-weight:700;color:var(--gold-light);font-size:15px;margin-right:6px}
+.natal-faixa .estrela{color:var(--gold-light);margin:0 8px}
+.natal .com-top::after{content:"";position:absolute;left:0;right:0;bottom:-20px;height:20px;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='20'%3E%3Cpath d='M0 1 Q20 9 40 1 Q60 9 80 1 Q100 9 120 1 Q140 9 160 1' fill='none' stroke='%234a5a50' stroke-width='1.2'/%3E%3Cg fill='%236b7a70'%3E%3Crect x='18.5' y='4' width='3' height='3.5' rx='.5'/%3E%3Crect x='58.5' y='4' width='3' height='3.5' rx='.5'/%3E%3Crect x='98.5' y='4' width='3' height='3.5' rx='.5'/%3E%3Crect x='138.5' y='4' width='3' height='3.5' rx='.5'/%3E%3C/g%3E%3Cellipse cx='20' cy='12' rx='3.4' ry='4.6' fill='%23c0392b'/%3E%3Cellipse cx='60' cy='12' rx='3.4' ry='4.6' fill='%23e8c97a'/%3E%3Cellipse cx='100' cy='12' rx='3.4' ry='4.6' fill='%232e8b57'/%3E%3Cellipse cx='140' cy='12' rx='3.4' ry='4.6' fill='%23e8c97a'/%3E%3C/svg%3E") repeat-x;
+  animation:pisca 2.4s ease-in-out infinite}
+.natal .com-top + .com-header{padding-top:28px}
+@keyframes pisca{0%,100%{filter:brightness(1) saturate(1)}50%{filter:brightness(1.35) saturate(1.25) drop-shadow(0 0 3px rgba(232,201,122,.7))}}
+@media (prefers-reduced-motion:reduce){.natal .com-top::after{animation:none}}
+@media (max-width:600px){
+  .com-top{padding:12px 18px}
+  .com-top .com-header-logo{height:32px}
+  .com-top-link{font-size:12.5px}
+  .natal .natal-faixa{font-size:12.5px}
+  .natal-faixa .extra{display:none}
+}
+@media print{
+  .natal-faixa,.com-top-link,.com-top::after{display:none!important}
+  .com-top{padding:0 0 6px;border-bottom:none;background:none;justify-content:center}
+  .com-top .com-header-logo{height:28px!important}
+  .com-top + .com-header,.natal .com-top + .com-header{padding-top:0}
+}
 </style>
 </head>
 <body>
 <div class="com-wrapper">
 
   <!-- Cabeçalho -->
-  <div class="com-header">
-  <a href="https://link.kluke.com.br/" title="Ver todos os comunicados">
-    <img class="com-header-logo" src="https://link.kluke.com.br/images/KlukeLogo.svg" alt="Kluke Serviços Contábeis">
-  </a>
+  <div class="natal-faixa" role="note"><b>Boas festas!</b> A Kluke deseja a você um Feliz Natal<span class="extra"> e um 2027 de bons negócios</span>.<span class="estrela" aria-hidden="true">✦</span></div>
+<div class="com-top">
+  <a href="https://link.kluke.com.br/" title="Página inicial da Kluke"><img class="com-header-logo" src="https://link.kluke.com.br/images/KlukeLogo-original.svg" alt="Kluke Serviços Contábeis"></a>
+  <a class="com-top-link" href="https://link.kluke.com.br/comunicados/">Todos os comunicados</a>
+</div>
+<div class="com-header">
   <div class="com-header-rules">
     <div class="com-firm-name">Kluke Serviços Contábeis e Econômicos</div>
   </div>
@@ -455,7 +493,7 @@ body{background:#e8e4de;font-family:'Source Sans 3',sans-serif;min-height:100vh;
 
   <!-- Rodapé -->
   <div class="com-footer">
-  <a class="com-todos" href="https://link.kluke.com.br/">Ver todos os comunicados</a>
+  <a class="com-todos" href="https://link.kluke.com.br/comunicados/">Ver todos os comunicados</a>
   <div class="com-footer-cols">
     <div class="com-footer-col">
       <div class="com-footer-h">Dúvidas? Fale conosco</div>

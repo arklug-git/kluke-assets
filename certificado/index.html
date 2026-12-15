@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+<script>(function(){var d=new Date(),m=d.getMonth(),n=d.getDate();if((m===11&&n>=1)||(m===0&&n<=6))document.documentElement.classList.add('natal');})();</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Certificado Digital A1 — Kluke Serviços Contábeis</title>
@@ -223,38 +224,229 @@ table.prob td:first-child{width:38%;font-weight:600;color:var(--navy)}
   /* Sem esta regra a linha fina herda o branco da tela e some no papel. */
   .com-footer-fine{border-top:none;margin-top:4px;padding-top:0;color:#777!important;font-size:7.5px;line-height:1.45}
 }
+
+/* ── Remodelagem de 15/12/2026: escolher → pedir → preparar → emitir ── */
+.sec-sub a{color:var(--gold-text);font-weight:600}
+.intro-links{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:10px}
+.intro-links a{font-weight:600;color:var(--navy);text-decoration:none;border-bottom:1px solid var(--gold)}
+.intro-links a::after{content:" →";color:var(--gold-text)}
+.formas{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:10px}
+.forma{background:#fff;border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:8px;padding:14px 18px 16px;display:flex;flex-direction:column;align-items:flex-start}
+.forma-k{font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-text)}
+.forma-t{font-family:'Playfair Display',serif;font-size:17px;color:var(--navy);line-height:1.3;margin-top:2px}
+.forma-preco{font-family:'Playfair Display',serif;font-size:22px;color:var(--navy);margin:6px 0 8px;line-height:1.2}
+.forma-preco span{font-family:'Source Sans 3',sans-serif;font-size:12.5px;color:var(--muted);margin-left:4px}
+.forma ul{list-style:none;font-size:13px;line-height:1.5;color:var(--text);margin-bottom:12px}
+.forma li{position:relative;padding-left:14px;margin-bottom:4px}
+.forma li::before{content:'';position:absolute;left:2px;top:8px;width:5px;height:5px;border-radius:50%;background:var(--gold)}
+.forma li strong{color:var(--navy)}
+.forma-btn{margin-top:auto;background:#fff;color:var(--navy);border:1.5px solid var(--navy);border-radius:50px;padding:8px 18px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer}
+.forma-btn:hover{background:var(--navy);color:var(--gold-light)}
+.quem{font-size:13px;line-height:1.55;color:var(--muted);margin-bottom:28px;padding-left:2px}
+.quem strong{color:var(--navy)}
+.pd-cnh{grid-column:1/-1;display:flex;gap:10px;align-items:flex-start;background:#fbf3e3;border:1px solid var(--gold);border-radius:6px;padding:10px 12px;font-size:13.5px;line-height:1.5;color:var(--text);cursor:pointer}
+.pd-cnh[hidden]{display:none}
+.pd-cnh input{margin-top:3px;width:16px;height:16px;accent-color:var(--navy);flex-shrink:0}
+.pd-cnh strong{color:var(--navy)}
+.pd-cnh em{display:block;font-style:normal;font-size:12.5px;color:var(--muted);margin-top:2px}
+.pd-cnh.erro{border-color:#b3261e;background:#fdf1f0}
+.pedido{scroll-margin-top:12px}
+.prep-item:last-child:nth-child(odd){grid-column:1/-1}
+#formas,#passos{scroll-margin-top:12px}
+@media (max-width:600px){.formas{grid-template-columns:1fr}}
+@media print{.intro-links,.forma-btn{display:none!important}.formas{gap:8px}.forma{padding:8px 12px}.forma ul{margin-bottom:0}.quem{margin-bottom:14px}}
+/* ── Pedido com Pix ─────────────────────────────────────────────────────────
+   Nada sai do navegador: o QR é gerado aqui (comum/qrcode.js) e o pedido vai
+   pelo WhatsApp do cliente, já escrito. Some na impressão. */
+.pedido{background:#fff;border:1.5px solid var(--gold);border-radius:10px;padding:18px 22px 20px;margin-bottom:30px}
+.pedido .sec-sub{margin-bottom:12px}
+.pd-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+.pd-campo{display:flex;flex-direction:column;gap:4px;font-size:12.5px;font-weight:600;color:var(--navy)}
+.pd-campo.largo{grid-column:1/-1}
+.pd-local{grid-column:1/-1;display:grid;grid-template-columns:90px 1fr;gap:14px}
+.pd-campo select{font:inherit;font-weight:400;font-size:14px;color:var(--text);border:1px solid var(--line);border-radius:6px;padding:8px 6px;background:var(--cream)}
+.pd-campo input{font:inherit;font-weight:400;font-size:14px;color:var(--text);border:1px solid var(--line);border-radius:6px;padding:8px 10px;background:var(--cream)}
+.pd-campo input:focus{outline:2px solid var(--gold);outline-offset:0;background:#fff}
+.pd-campo input.erro{border-color:#b3261e;background:#fdf1f0}
+.pd-op{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:12.5px;font-weight:600;color:var(--navy)}
+.pd-op .pd-op-t{width:100%}
+.pd-op label{display:flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:6px;padding:8px 12px;font-size:13.5px;font-weight:400;color:var(--text);cursor:pointer;background:var(--cream)}
+.pd-op label:has(input:checked){border-color:var(--gold);background:#fbf3e3}
+.pd-op label b{color:var(--navy)}
+.pd-op input{accent-color:var(--navy)}
+.pd-cnpj{display:contents}
+.pd-cnpj[hidden]{display:none}
+.pd-msg{grid-column:1/-1;font-size:12.5px;color:#b3261e;min-height:0}
+.pd-btn{grid-column:1/-1;justify-self:start;background:var(--navy);color:var(--gold-light);border:1px solid var(--gold);border-radius:50px;padding:11px 22px;font:inherit;font-size:14.5px;font-weight:600;cursor:pointer}
+.pd-btn:hover{background:var(--gold);color:var(--navy)}
+.pd-priv{grid-column:1/-1;font-size:11.5px;color:var(--muted);line-height:1.5}
+.pd-res{margin-top:18px;padding-top:16px;border-top:1px dashed var(--line);display:grid;grid-template-columns:auto 1fr;gap:6px 22px;align-items:start}
+.pd-res[hidden]{display:none}
+.pd-qr{grid-row:span 3;width:200px;height:200px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px}
+.pd-qr svg{display:block;width:100%;height:100%}
+.pd-res-t{font-family:'Playfair Display',serif;font-size:16px;color:var(--navy);line-height:1.3}
+.pd-res ol{padding-left:20px;font-size:13.5px;line-height:1.6;color:var(--text)}
+.pd-res ol li{margin-bottom:6px}
+.pd-cod{display:flex;gap:8px;margin-top:4px}
+.pd-cod input{flex:1;min-width:0;font:12px/1.3 monospace;border:1px solid var(--line);border-radius:6px;padding:7px 8px;background:var(--cream);color:var(--text)}
+.pd-cod button{flex-shrink:0;font:inherit;font-size:12.5px;font-weight:600;border:1px solid var(--navy);background:#fff;color:var(--navy);border-radius:6px;padding:6px 12px;cursor:pointer}
+.pd-zap{display:inline-flex;align-items:center;gap:8px;background:#1f7a4d;color:#fff;border-radius:50px;padding:10px 20px;font-weight:600;font-size:14px;text-decoration:none;margin-top:2px}
+.pd-zap:hover{background:#17603c}
+.pd-id{font-size:12px;color:var(--muted)}
+.pd-id b{font-family:monospace;color:var(--navy);font-size:13px}
+@media (max-width:600px){
+  .pedido{padding:16px 14px 18px}
+  .pd-grid{grid-template-columns:1fr}
+  .pd-res{grid-template-columns:1fr}
+  .pd-qr{grid-row:auto;justify-self:center}
+}
+@media print{.pedido{display:none!important}}
+
+/* ── Barra do topo, como a do site (dez/2026) ──────────────────────────────
+   Logo oficial à esquerda, levando à página inicial; à direita, a lista de
+   comunicados. De 1º/12 a 6/1 (classe "natal" posta no <html> pelo script do
+   <head>) aparecem a faixa "Boas festas!" e o varal de luzes, como no site;
+   fora dessas datas nada disso aparece. A logo não muda no Natal. */
+.com-top{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 28px;background:var(--cream);border-bottom:1px solid var(--line)}
+.com-top .com-header-logo{height:38px;margin:0}
+.com-top-link{font-size:13.5px;font-weight:600;color:var(--navy);text-decoration:none;border-bottom:1px solid var(--gold);padding-bottom:1px;white-space:nowrap}
+.com-top-link:hover{color:var(--gold-text)}
+.com-top + .com-header{padding-top:18px}
+.com-top + .com-header .com-header-rules{margin-top:0}
+.natal-faixa{display:none}
+.natal .natal-faixa{display:block;background:#173d2f;color:#f3e7c4;text-align:center;font-size:13.5px;font-weight:600;letter-spacing:.02em;padding:8px 16px;line-height:1.35}
+.natal-faixa b{font-family:'Playfair Display',Georgia,serif;font-weight:700;color:var(--gold-light);font-size:15px;margin-right:6px}
+.natal-faixa .estrela{color:var(--gold-light);margin:0 8px}
+.natal .com-top::after{content:"";position:absolute;left:0;right:0;bottom:-20px;height:20px;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='20'%3E%3Cpath d='M0 1 Q20 9 40 1 Q60 9 80 1 Q100 9 120 1 Q140 9 160 1' fill='none' stroke='%234a5a50' stroke-width='1.2'/%3E%3Cg fill='%236b7a70'%3E%3Crect x='18.5' y='4' width='3' height='3.5' rx='.5'/%3E%3Crect x='58.5' y='4' width='3' height='3.5' rx='.5'/%3E%3Crect x='98.5' y='4' width='3' height='3.5' rx='.5'/%3E%3Crect x='138.5' y='4' width='3' height='3.5' rx='.5'/%3E%3C/g%3E%3Cellipse cx='20' cy='12' rx='3.4' ry='4.6' fill='%23c0392b'/%3E%3Cellipse cx='60' cy='12' rx='3.4' ry='4.6' fill='%23e8c97a'/%3E%3Cellipse cx='100' cy='12' rx='3.4' ry='4.6' fill='%232e8b57'/%3E%3Cellipse cx='140' cy='12' rx='3.4' ry='4.6' fill='%23e8c97a'/%3E%3C/svg%3E") repeat-x;
+  animation:pisca 2.4s ease-in-out infinite}
+.natal .com-top + .com-header{padding-top:28px}
+@keyframes pisca{0%,100%{filter:brightness(1) saturate(1)}50%{filter:brightness(1.35) saturate(1.25) drop-shadow(0 0 3px rgba(232,201,122,.7))}}
+@media (prefers-reduced-motion:reduce){.natal .com-top::after{animation:none}}
+@media (max-width:600px){
+  .com-top{padding:12px 18px}
+  .com-top .com-header-logo{height:32px}
+  .com-top-link{font-size:12.5px}
+  .natal .natal-faixa{font-size:12.5px}
+  .natal-faixa .extra{display:none}
+}
+@media print{
+  .natal-faixa,.com-top-link,.com-top::after{display:none!important}
+  .com-top{padding:0 0 6px;border-bottom:none;background:none;justify-content:center}
+  .com-top .com-header-logo{height:28px!important}
+  .com-top + .com-header,.natal .com-top + .com-header{padding-top:0}
+}
 </style>
 </head>
 <body>
 <div class="com-wrapper">
 
+<div class="natal-faixa" role="note"><b>Boas festas!</b> A Kluke deseja a você um Feliz Natal<span class="extra"> e um 2027 de bons negócios</span>.<span class="estrela" aria-hidden="true">✦</span></div>
+<div class="com-top">
+  <a href="https://link.kluke.com.br/" title="Página inicial da Kluke"><img class="com-header-logo" src="https://link.kluke.com.br/images/KlukeLogo-original.svg" alt="Kluke Serviços Contábeis"></a>
+  <a class="com-top-link" href="https://link.kluke.com.br/comunicados/">Todos os comunicados</a>
+</div>
 <div class="com-header">
-  <a href="https://link.kluke.com.br/comunicados/" title="Ver todos os comunicados">
-    <img class="com-header-logo" src="https://link.kluke.com.br/images/KlukeLogo.svg" alt="Kluke Serviços Contábeis">
-  </a>
   <div class="com-header-rules">
     <div class="com-firm-name">Kluke Serviços Contábeis e Econômicos</div>
   </div>
   <h1 class="com-title">Certificado Digital A1</h1>
-  <div class="com-subtitle">Emissão por videoconferência, passo a passo</div>
+  <div class="com-subtitle">Como pedir e emitir, passo a passo</div>
 </div>
 <div class="com-gold-bar"></div>
 
 <div class="doc-main">
 
-  <div class="com-intro"><span class="intro-h">Seu certificado digital, emitido pela Kluke.</span>O certificado A1 (<strong>e-CPF</strong> ou <strong>e-CNPJ</strong>) é a identidade digital da sua empresa: com ele você emite nota fiscal, acessa os portais do governo e assina documentos. Com a Kluke você faz tudo <strong>por vídeo, sem sair de casa</strong>, em poucos minutos — ou, se preferir, <strong>aqui no escritório</strong>. Vence o seu ou precisa do primeiro? <a href="https://wa.me/5547984321322" target="_blank" rel="noopener">Chame a gente no WhatsApp</a>. Já pediu? Siga os passos abaixo: a identificação é feita pela Soluti, certificadora parceira da Domínio Sistemas.</div>
+  <div class="com-intro"><span class="intro-h">Seu certificado digital, emitido pela Kluke.</span>O certificado A1 (<strong>e-CPF</strong> ou <strong>e-CNPJ</strong>) é a identidade digital da sua empresa: com ele você emite nota fiscal, acessa os portais do governo e assina documentos. Você <strong>pede por aqui, paga por Pix</strong> e faz a identificação <strong>por vídeo, sem sair de casa</strong> — ou, se preferir, <strong>aqui no escritório</strong>. A identificação é feita pela Soluti, certificadora parceira da Domínio Sistemas.
+    <div class="intro-links"><a href="#formas">Quero pedir o meu</a><a href="#passos">Já pedi: ver os passos</a></div>
+  </div>
 
-  <h2 class="sec-h">Antes de começar</h2>
+
+  <h2 class="sec-h" id="formas">Duas formas de fazer</h2>
+  <div class="sec-sub">O certificado é o mesmo; muda só onde você faz a identificação.</div>
+
+  <div class="formas">
+    <div class="forma">
+      <div class="forma-k">Por vídeo</div>
+      <div class="forma-t">Videoconferência</div>
+      <div class="forma-preco">R$ 150 <span>por Pix, aqui na página</span></div>
+      <ul>
+        <li>Sem sair de casa, pelo computador ou pelo celular, em poucos minutos.</li>
+        <li><strong>Precisa de biometria cadastrada no CPF:</strong> quem tem CNH já tem.</li>
+        <li>Segunda a sexta, das 8h às 18h, na hora ou com horário agendado.</li>
+      </ul>
+      <button type="button" class="forma-btn" data-modo="video">Pedir por vídeo</button>
+    </div>
+    <div class="forma">
+      <div class="forma-k">Presencial</div>
+      <div class="forma-t">Aqui no escritório</div>
+      <div class="forma-preco">R$ 200 <span>pago no escritório</span></div>
+      <ul>
+        <li>Para quem <strong>não tem CNH</strong> ou prefere ser atendido pessoalmente.</li>
+        <li>Traga um documento oficial com foto.</li>
+        <li>Com horário marcado, na Av. Nereu Ramos, 64, em Timbó.</li>
+      </ul>
+      <button type="button" class="forma-btn" data-modo="presencial">Marcar no escritório</button>
+    </div>
+  </div>
+  <div class="quem"><strong>Nos dois casos, quem faz é o próprio titular</strong> (e-CPF) ou o <strong>representante legal</strong> da empresa (e-CNPJ). Ninguém pode fazer no lugar dele.</div>
+
+  <div class="pedido" id="pedido">
+    <h2 class="sec-h">Peça o seu certificado</h2>
+    <div class="sec-sub">Preencha, pague o Pix e mande o pedido pelo WhatsApp. Em seguida a Kluke cadastra a emissão e você recebe os e-mails dos <a href="#passos">quatro passos</a>.</div>
+    <form class="pd-grid" id="pd-form" novalidate>
+      <div class="pd-op">
+        <span class="pd-op-t">Certificado</span>
+        <label><input type="radio" name="tipo" value="e-CPF" checked> <b>e-CPF</b>&nbsp;pessoa física</label>
+        <label><input type="radio" name="tipo" value="e-CNPJ"> <b>e-CNPJ</b>&nbsp;empresa</label>
+      </div>
+      <div class="pd-cnpj" id="pd-cnpj" hidden>
+        <label class="pd-campo">CNPJ<input name="cnpj" inputmode="numeric" autocomplete="off" placeholder="00.000.000/0000-00"></label>
+        <label class="pd-campo">Razão social<input name="razao" autocomplete="organization"></label>
+      </div>
+      <label class="pd-campo largo"><span id="pd-nome-t">Nome completo</span><input name="nome" autocomplete="name"></label>
+      <label class="pd-campo">CPF<input name="cpf" inputmode="numeric" autocomplete="off" placeholder="000.000.000-00"></label>
+      <label class="pd-campo">E-mail<input name="email" type="email" autocomplete="email"></label>
+      <label class="pd-campo">Celular<input name="cel" type="tel" inputmode="tel" autocomplete="tel" placeholder="(47) 90000-0000"></label>
+      <label class="pd-campo">Data de nascimento<input name="nasc" inputmode="numeric" autocomplete="bday" placeholder="dd/mm/aaaa"></label>
+      <div class="pd-local">
+        <label class="pd-campo">UF<select name="uf" autocomplete="address-level1"><option>AC</option><option>AL</option><option>AP</option><option>AM</option><option>BA</option><option>CE</option><option>DF</option><option>ES</option><option>GO</option><option>MA</option><option>MT</option><option>MS</option><option>MG</option><option>PA</option><option>PB</option><option>PR</option><option>PE</option><option>PI</option><option>RJ</option><option>RN</option><option>RS</option><option>RO</option><option>RR</option><option selected>SC</option><option>SP</option><option>SE</option><option>TO</option></select></label>
+        <label class="pd-campo">Município<input name="mun" autocomplete="address-level2" placeholder="Timbó"></label>
+      </div>
+      <div class="pd-op">
+        <span class="pd-op-t">Atendimento</span>
+        <label><input type="radio" name="modo" value="video" checked> <b>Videoconferência</b>&nbsp;R$&nbsp;150, por Pix</label>
+        <label><input type="radio" name="modo" value="presencial"> <b>No escritório</b>&nbsp;R$&nbsp;200</label>
+      </div>
+      <label class="pd-cnh" id="pd-cnh"><input type="checkbox" name="cnh"><span>Tenho <strong>CNH</strong> (ou biometria cadastrada no CPF). <em>A videoconferência compara o seu rosto com essa biometria; sem ela não funciona. Não tem? Escolha <strong>No escritório</strong>.</em></span></label>
+      <div class="pd-msg" id="pd-msg" role="alert"></div>
+      <button class="pd-btn" type="submit" id="pd-btn">Gerar o Pix</button>
+      <div class="pd-priv">Os dados não ficam guardados no site: vão só na mensagem que você mesmo envia pelo WhatsApp.</div>
+    </form>
+
+    <div class="pd-res" id="pd-res" hidden>
+      <div class="pd-qr" id="pd-qr"></div>
+      <div class="pd-res-t" id="pd-res-t">Pague R$ 150 pelo Pix</div>
+      <ol id="pd-passos">
+        <li id="pd-li-pix">Abra o app do banco, escolha <strong>Pix → Ler QR Code</strong> e aponte para o código. No celular, use o <strong>Pix Copia e Cola</strong>:
+          <div class="pd-cod"><input id="pd-copia" readonly aria-label="Código Pix Copia e Cola"><button type="button" id="pd-copiar">Copiar</button></div>
+        </li>
+        <li id="pd-li-zap">Envie o pedido e, na mesma conversa, o <strong>comprovante do Pix</strong>:</li>
+      </ol>
+      <div>
+        <a class="pd-zap" id="pd-zap" href="https://wa.me/5547984321322" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.2-.2-.2-.5-.4z"/></svg>Enviar pedido pelo WhatsApp</a>
+        <div class="pd-id" id="pd-id"></div>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="sec-h">Antes da videoconferência</h2>
   <div class="sec-sub">Confira estes pontos antes de abrir o e-mail — a maior parte dos problemas na chamada vem deles.</div>
 
   <div class="prep">
     <div class="prep-item">
-      <div class="prep-k">Quem faz</div>
-      <div class="prep-v">O <strong>próprio titular</strong> (e-CPF) ou o <strong>representante legal</strong> da empresa (e-CNPJ). Ninguém pode fazer no lugar dele.</div>
-    </div>
-    <div class="prep-item">
       <div class="prep-k">Documento com foto</div>
-      <div class="prep-v">De preferência a <strong>CNH</strong>. O seu rosto é comparado com as bases oficiais. Para e-CNPJ, podem pedir documentos da empresa.</div>
+      <div class="prep-v">De preferência a <strong>CNH</strong>, à mão. O seu rosto é comparado com as bases oficiais. Para e-CNPJ, podem pedir documentos da empresa.</div>
     </div>
     <div class="prep-item">
       <div class="prep-k">Equipamento</div>
@@ -287,13 +479,8 @@ table.prob td:first-child{width:38%;font-weight:600;color:var(--navy)}
     <div><strong>Faça a videoconferência sozinho.</strong> Não pode ter <strong>auxílio externo</strong> nem <strong>outras pessoas presentes</strong>.</div>
   </div>
 
-  <div class="alert">
-    <span class="alert-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></span>
-    <div><strong>Não tem CNH?</strong> O sistema procura uma biometria cadastrada no seu CPF. Se não houver, a emissão por vídeo não é possível — mas você pode fazer <strong>presencialmente aqui na Kluke</strong>, que também emite certificados. Combine o horário com a gente.</div>
-  </div>
-
-  <h2 class="sec-h">Os quatro passos</h2>
-  <div class="sec-sub">Cada passo começa por um e-mail. Os textos <span class="mail">assim</span> são o assunto a procurar; os <span class="ui">assim</span>, o botão em que clicar.</div>
+  <h2 class="sec-h" id="passos">Os quatro passos</h2>
+  <div class="sec-sub">Para quem faz por vídeo, depois do pedido. Cada passo começa por um e-mail. Os textos <span class="mail">assim</span> são o assunto a procurar; os <span class="ui">assim</span>, o botão em que clicar. No escritório, a gente conduz tudo com você.</div>
 
   <div class="passos">
 
@@ -418,10 +605,194 @@ table.prob td:first-child{width:38%;font-weight:600;color:var(--navy)}
   </div>
   <div class="com-footer-fine">
     © 2026 Kluke Serviços Contábeis e Econômicos Ltda &nbsp;·&nbsp; CNPJ 76.860.386/0001-73 &nbsp;·&nbsp; CRC-SC 1081<br>
-    Atualizado em 14/12/2026
+    Atualizado em 15/12/2026
   </div>
 </div>
 </div>
 <button class="btn-print" onclick="window.print()"><svg style="width:16px;height:16px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>Imprimir</button>
+<script>
+/* Pedido do certificado com Pix (BR Code estático, padrão do Banco Central).
+   Com chave 'PIX-PENDENTE' a página não mostra QR: monta só o pedido, e o
+   publica.js avisa. */
+(function(){
+  var PIX = {
+    chave: '76860386000173',          // chave Pix da Kluke: o CNPJ, só números
+    nome: 'KLUKE SERVICOS CONTABEIS', // até 25 letras, sem acento
+    cidade: 'TIMBO'
+  };
+  var ZAP = '5547984321322';
+  var VALOR = { video: 150, presencial: 200 };
+
+  var f = document.getElementById('pd-form'), $ = function(id){ return document.getElementById(id); };
+  var so = function(v){ return (v || '').replace(/\D/g, ''); };
+  var pronto = PIX.chave && PIX.chave !== 'PIX-PENDENTE';
+
+  function mascara(el, fmt){
+    el.addEventListener('input', function(){
+      var d = so(el.value), r = '', i = 0;
+      for (var k = 0; k < fmt.length && i < d.length; k++) r += fmt[k] === '0' ? d[i++] : fmt[k];
+      el.value = r;
+    });
+  }
+  mascara(f.cpf, '000.000.000-00'); mascara(f.cnpj, '00.000.000/0000-00');
+  mascara(f.nasc, '00/00/0000');
+  f.cel.addEventListener('input', function(){
+    var d = so(f.cel.value).slice(0, 11);
+    f.cel.value = d.length > 6 ? '(' + d.slice(0,2) + ') ' + d.slice(2, d.length - 4) + '-' + d.slice(-4)
+                : d.length > 2 ? '(' + d.slice(0,2) + ') ' + d.slice(2) : d;
+  });
+
+  function cpfOk(c){
+    if (c.length !== 11 || /^(\d)\1+$/.test(c)) return false;
+    for (var t = 9; t < 11; t++){
+      var s = 0; for (var i = 0; i < t; i++) s += c[i] * (t + 1 - i);
+      if (((s * 10) % 11) % 10 != c[t]) return false;
+    }
+    return true;
+  }
+  function cnpjOk(c){
+    if (c.length !== 14 || /^(\d)\1+$/.test(c)) return false;
+    for (var t = 12; t < 14; t++){
+      var s = 0, p = t - 7;
+      for (var i = 0; i < t; i++){ s += c[i] * p--; if (p < 2) p = 9; }
+      var r = s % 11 < 2 ? 0 : 11 - s % 11;
+      if (r != c[t]) return false;
+    }
+    return true;
+  }
+  function dataOk(v){
+    var m = /^(\d\d)\/(\d\d)\/(\d{4})$/.exec(v); if (!m) return false;
+    var d = new Date(+m[3], m[2] - 1, +m[1]);
+    return d.getDate() == m[1] && d.getMonth() == m[2] - 1 && m[3] > 1900 && d < new Date();
+  }
+
+  function tipo(){ return f.tipo.value; }
+  function modo(){ return f.modo.value; }
+  function atualiza(){
+    var pj = tipo() === 'e-CNPJ';
+    $('pd-cnpj').hidden = !pj;
+    $('pd-nome-t').textContent = pj ? 'Nome do representante legal' : 'Nome completo';
+    $('pd-cnh').hidden = modo() !== 'video';
+    $('pd-btn').textContent = modo() === 'video' && pronto ? 'Gerar o Pix' : 'Montar o pedido';
+    $('pd-res').hidden = true;
+  }
+  Array.prototype.forEach.call(f.querySelectorAll('input[type=radio]'), function(r){ r.addEventListener('change', atualiza); });
+  atualiza();
+
+  // Botões dos cartões "Duas formas de fazer": marcam o atendimento e levam ao formulário.
+  Array.prototype.forEach.call(document.querySelectorAll('.forma-btn'), function(b){
+    b.addEventListener('click', function(){
+      f.modo.value = b.dataset.modo; atualiza();
+      $('pedido').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setTimeout(function(){ f.querySelector('input[name=tipo]:checked').focus({ preventScroll: true }); }, 400);
+    });
+  });
+
+  // ── BR Code (EMV) ──
+  function campo(id, v){ return id + ('0' + v.length).slice(-2) + v; }
+  function crc16(s){
+    var c = 0xFFFF;
+    for (var i = 0; i < s.length; i++){
+      c ^= s.charCodeAt(i) << 8;
+      for (var b = 0; b < 8; b++) c = c & 0x8000 ? (c << 1) ^ 0x1021 : c << 1;
+      c &= 0xFFFF;
+    }
+    return ('000' + c.toString(16).toUpperCase()).slice(-4);
+  }
+  function brcode(valor, txid, desc){
+    var s = campo('00', '01')
+      + campo('26', campo('00', 'br.gov.bcb.pix') + campo('01', PIX.chave) + campo('02', desc))
+      + campo('52', '0000') + campo('53', '986') + campo('54', valor.toFixed(2))
+      + campo('58', 'BR') + campo('59', PIX.nome) + campo('60', PIX.cidade)
+      + campo('62', campo('05', txid)) + '6304';
+    return s + crc16(s);
+  }
+  function qr(texto){
+    var q = qrcode(0, 'M'); q.addData(texto); q.make();
+    $('pd-qr').innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+  }
+  function carregaQR(pronto){
+    if (window.qrcode) return pronto();
+    var s = document.createElement('script');
+    s.src = (location.protocol === 'file:' ? '' : '/') + 'comum/qrcode.js?v=1';
+    s.onload = pronto; document.head.appendChild(s);
+  }
+
+  f.addEventListener('submit', function(e){
+    e.preventDefault();
+    var pj = tipo() === 'e-CNPJ', erros = [];
+    Array.prototype.forEach.call(f.querySelectorAll('input,.pd-cnh'), function(i){ i.classList.remove('erro'); });
+    function exige(el, ok, msg){ if (!ok){ el.classList.add('erro'); erros.push(msg); } }
+    if (pj){
+      exige(f.cnpj, cnpjOk(so(f.cnpj.value)), 'CNPJ');
+      exige(f.razao, f.razao.value.trim().length > 2, 'razão social');
+    }
+    exige(f.nome, f.nome.value.trim().split(/\s+/).length > 1, 'nome completo');
+    exige(f.cpf, cpfOk(so(f.cpf.value)), 'CPF');
+    exige(f.nasc, dataOk(f.nasc.value), 'data de nascimento');
+    exige(f.email, /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.value.trim()), 'e-mail');
+    exige(f.cel, so(f.cel.value).length >= 10, 'celular');
+    exige(f.mun, f.mun.value.trim().length > 1, 'município');
+    if (modo() === 'video') exige($('pd-cnh'), f.cnh.checked, 'a CNH (sem ela, escolha No escritório)');
+    if (erros.length){
+      $('pd-msg').textContent = 'Confira: ' + erros.join(', ') + '.';
+      var e1 = f.querySelector('.erro'); (e1.tagName === 'LABEL' ? e1.querySelector('input') : e1).focus();
+      return;
+    }
+    $('pd-msg').textContent = '';
+
+    var doc = pj ? so(f.cnpj.value) : so(f.cpf.value);
+    var id = 'CERT' + doc;                       // vai no Pix (txid) e na mensagem
+    var video = modo() === 'video', valor = VALOR[modo()];
+    var comPix = video && pronto;
+    var linhas = [
+      'Olá! Quero pedir o certificado digital A1.',
+      '',
+      'Pedido: ' + id,
+      'Certificado: ' + tipo()
+    ];
+    if (pj) linhas.push('CNPJ: ' + f.cnpj.value, 'Razão social: ' + f.razao.value.trim());
+    linhas.push(
+      (pj ? 'Representante legal: ' : 'Nome: ') + f.nome.value.trim(),
+      'CPF: ' + f.cpf.value,
+      'E-mail: ' + f.email.value.trim(),
+      'Telefone: ' + f.cel.value,
+      'Nascimento: ' + f.nasc.value,
+      'UF: ' + f.uf.value,
+      'Município: ' + f.mun.value.trim(),
+      'Atendimento: ' + (video ? 'videoconferência' : 'no escritório') + ' (R$ ' + valor + ')'
+    );
+    if (comPix) linhas.push('', 'Paguei o Pix e envio o comprovante a seguir.');
+    else if (video) linhas.push('', 'Aguardo os dados para o pagamento.');
+    else linhas.push('', 'Gostaria de combinar o horário.');
+    $('pd-zap').href = 'https://wa.me/' + ZAP + '?text=' + encodeURIComponent(linhas.join('\n'));
+    $('pd-id').innerHTML = 'Identificação do pedido: <b>' + id + '</b>';
+
+    $('pd-qr').hidden = $('pd-li-pix').hidden = !comPix;
+    $('pd-res').style.gridTemplateColumns = comPix ? '' : '1fr';
+    $('pd-li-zap').innerHTML = comPix
+      ? 'Envie o pedido e, na mesma conversa, o <strong>comprovante do Pix</strong>:'
+      : video ? 'Envie o pedido pelo WhatsApp. Respondemos com os dados para o pagamento de R$ 150.'
+              : 'Envie o pedido pelo WhatsApp para combinarmos o horário. O pagamento de R$ 200 é feito aqui no escritório.';
+    $('pd-res-t').textContent = comPix ? 'Pague R$ 150 pelo Pix' : 'Pedido pronto';
+    $('pd-res').hidden = false;
+
+    if (comPix){
+      var codigo = brcode(valor, id, 'Certificado A1 ' + tipo());
+      $('pd-copia').value = codigo;
+      carregaQR(function(){ qr(codigo); });
+    }
+    $('pd-res').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+
+  $('pd-copiar').addEventListener('click', function(){
+    var b = this, c = $('pd-copia');
+    c.select();
+    (navigator.clipboard ? navigator.clipboard.writeText(c.value) : Promise.reject())
+      .catch(function(){ document.execCommand('copy'); })
+      .then(function(){ b.textContent = 'Copiado'; setTimeout(function(){ b.textContent = 'Copiar'; }, 2000); });
+  });
+})();
+</script>
 </body>
 </html>
