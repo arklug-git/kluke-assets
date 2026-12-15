@@ -509,7 +509,7 @@ td.col-when{width:150px;text-align:right;white-space:nowrap}
           <span class="com-card-label">Responsável</span>
           <div class="com-card-person">
             <span class="com-card-name">Kátia Denise Klug</span>
-            <a href="mailto:katia@kluke.com.br">katia@kluke.com.br</a>
+            <a class="em" data-u="katia" data-d="kluke.com.br">katia (arroba) kluke.com.br</a>
           </div>
         </div>
       </div>
@@ -546,5 +546,13 @@ td.col-when{width:150px;text-align:right;white-space:nowrap}
 </div>
 <button class="btn-print" onclick="window.print()">🖨️ Imprimir</button>
 
+<script>
+/* E-mail montado só no navegador: no HTML não há nenhum endereço completo,
+   para os robôs que coletam e-mails para spam não acharem. */
+Array.prototype.forEach.call(document.querySelectorAll('a.em'), function(a){
+  var e = a.dataset.u + '@' + a.dataset.d;
+  a.href = 'mailto:' + e; a.textContent = e;
+});
+</script>
 </body>
 </html>

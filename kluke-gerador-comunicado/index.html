@@ -936,7 +936,7 @@ function headerHTML(ed){
 <div class="com-gold-bar"></div>`;
 }
 
-function contactHTML(){
+function contactHTML(ed){
   const rs = comState.resps.filter(r => r.name.trim() || r.email.trim());
   if (!rs.length) return '';
   const label = rs.length === 1 ? 'Responsável' : 'Responsáveis';
@@ -944,7 +944,14 @@ function contactHTML(){
   rs.forEach(r => {
     cards += `<div style="margin-bottom:8px">`;
     if (r.name.trim())  cards += `<span class="com-card-name">${escHtml(r.name.trim())}</span>`;
-    if (r.email.trim()) cards += `<a href="mailto:${escHtml(r.email.trim().toLowerCase())}">${escHtml(r.email.trim().toLowerCase())}</a>`;
+    if (r.email.trim()){
+      const em = r.email.trim().toLowerCase(), i = em.lastIndexOf('@');
+      // No arquivo publicado o endereço vai em pedaços e o script do fim da página
+      // o monta (contra robôs de spam); no editor, o link comum.
+      cards += (ed || i < 0)
+        ? `<a href="mailto:${escHtml(em)}">${escHtml(em)}</a>`
+        : `<a class="em" data-u="${escHtml(em.slice(0, i))}" data-d="${escHtml(em.slice(i + 1))}">${escHtml(em.slice(0, i))} (arroba) ${escHtml(em.slice(i + 1))}</a>`;
+    }
     cards += `</div>`;
   });
   cards += `</div>`;
@@ -1015,7 +1022,7 @@ function documentHTML(ed){
       ${addBtn('obs','Observação','M12 17v.01M12 7v6M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z')}
     </div>`;
   }
-  h += contactHTML();
+  h += contactHTML(ed);
   h += `</div>` + footerHTML(ed) + `</div>`;
   return h;
 }
@@ -1287,9 +1294,17 @@ ${COM_CSS}
 </style>
 </head>
 <body>
-<script type="application/json" id="kluke-comm-data">${JSON.stringify(stateForFile()).replace(/</g,'\\u003c')}<\/script>
+<script type="application/json" id="kluke-comm-data">${JSON.stringify(stateForFile()).replace(/</g,'\\u003c').replace(/@/g,'\\u0040')}<\/script>
 ${documentHTML(false)}
 <button class="btn-print" onclick="window.print()"><svg style="width:16px;height:16px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>Imprimir</button>
+<script>
+/* E-mail montado só no navegador: no HTML não há nenhum endereço completo,
+   para os robôs que coletam e-mails para spam não acharem. */
+Array.prototype.forEach.call(document.querySelectorAll('a.em'), function(a){
+  var e = a.dataset.u + '@' + a.dataset.d;
+  a.href = 'mailto:' + e; a.textContent = e;
+});
+<\/script>
 </body>
 </html>`;
 }

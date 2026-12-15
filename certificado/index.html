@@ -226,7 +226,30 @@ table.prob td:first-child{width:38%;font-weight:600;color:var(--navy)}
 }
 
 /* ── Remodelagem de 15/12/2026: escolher → pedir → preparar → emitir ── */
-.sec-sub a{color:var(--gold-text);font-weight:600}
+.sec-sub a,table.prob a,.passo-body a{color:var(--gold-text);font-weight:600}
+.ter{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;margin-bottom:14px}
+.ter li{position:relative;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 12px 10px 38px;font-size:14px;line-height:1.45;color:var(--text)}
+.ter li::before{content:'';position:absolute;left:12px;top:11px;width:16px;height:16px;border-radius:50%;background:var(--navy) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.3l2.6 2.5L12 5.4' fill='none' stroke='%23e8c97a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
+.ter li strong{color:var(--navy)}
+.ter li:last-child:nth-child(odd){grid-column:1/-1}
+@media (max-width:600px){.ter{grid-template-columns:1fr}}
+@media print{.ter{gap:4px 10px}.ter li{padding:5px 10px 5px 30px;font-size:12px;-webkit-print-color-adjust:exact;print-color-adjust:exact}.ter li::before{left:8px;top:6px;width:14px;height:14px}}
+.pd-tipo{grid-column:1/-1;border:0;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0;margin:0}
+.pd-tipo legend{font-size:14.5px;font-weight:700;color:var(--navy);margin-bottom:8px;padding:0}
+.pd-tipo-op{position:relative;display:flex;flex-direction:column;gap:3px;border:1.5px solid var(--line);border-radius:8px;padding:12px 14px 12px 42px;background:var(--cream);cursor:pointer}
+.pd-tipo-op input{position:absolute;left:14px;top:15px;width:18px;height:18px;accent-color:var(--navy);margin:0}
+.pd-tipo-t{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:var(--navy);line-height:1.25}
+.pd-tipo-t small{font-family:'Source Sans 3',sans-serif;font-size:13px;font-weight:600;color:var(--gold-text);margin-left:4px}
+.pd-tipo-d{font-size:13px;line-height:1.45;color:var(--muted)}
+.pd-tipo-op:has(input:checked){border-color:var(--navy);background:#fff;box-shadow:0 0 0 1px var(--navy)}
+.pd-tipo.erro .pd-tipo-op{border-color:#b3261e;background:#fdf1f0}
+.pd-tipo-ajuda{grid-column:1/-1;font-size:12.5px;color:var(--muted)}
+.pd-tipo-ajuda a{color:var(--gold-text);font-weight:600}
+@media (max-width:600px){.pd-tipo{grid-template-columns:1fr}}
+.passo-senha{margin-top:10px;background:#fbf3e3;border:1.5px solid var(--gold);border-left:4px solid var(--gold);border-radius:6px;padding:9px 12px;font-size:13.5px;line-height:1.5;color:var(--text)}
+.passo-senha strong{color:var(--navy)}
+.passo-senha p+p{margin-top:6px}
+@media print{.passo-senha{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 .intro-links{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:10px}
 .intro-links a{font-weight:600;color:var(--navy);text-decoration:none;border-bottom:1px solid var(--gold)}
 .intro-links a::after{content:" →";color:var(--gold-text)}
@@ -357,23 +380,22 @@ table.prob td:first-child{width:38%;font-weight:600;color:var(--navy)}
 
 <div class="doc-main">
 
-  <div class="com-intro"><span class="intro-h">Seu certificado digital, emitido pela Kluke.</span>O certificado A1 (<strong>e-CPF</strong> ou <strong>e-CNPJ</strong>) é a identidade digital da sua empresa: com ele você emite nota fiscal, acessa os portais do governo e assina documentos. Você <strong>pede por aqui, paga por Pix</strong> e faz a identificação <strong>por vídeo, sem sair de casa</strong> — ou, se preferir, <strong>aqui no escritório</strong>. A identificação é feita pela Soluti, certificadora parceira da Domínio Sistemas.
+  <div class="com-intro"><span class="intro-h">Seu certificado digital, emitido pela Kluke.</span>O certificado A1 (<strong>e-CPF</strong> ou <strong>e-CNPJ</strong>) serve para emitir nota fiscal, entrar nos portais do governo e assinar documentos. Você <strong>pede aqui, paga por Pix</strong> e faz a identificação <strong>por vídeo</strong>, sem sair de casa. Se preferir, faz <strong>aqui no escritório</strong>.
     <div class="intro-links"><a href="#formas">Quero pedir o meu</a><a href="#passos">Já pedi: ver os passos</a></div>
   </div>
 
-
   <h2 class="sec-h" id="formas">Duas formas de fazer</h2>
-  <div class="sec-sub">O certificado é o mesmo; muda só onde você faz a identificação.</div>
+  <div class="sec-sub">O certificado é o mesmo. Muda só onde você faz a identificação.</div>
 
   <div class="formas">
     <div class="forma">
       <div class="forma-k">Por vídeo</div>
       <div class="forma-t">Videoconferência</div>
-      <div class="forma-preco">R$ 150 <span>por Pix, aqui na página</span></div>
+      <div class="forma-preco">R$ 150 <span>por Pix</span></div>
       <ul>
-        <li>Sem sair de casa, pelo computador ou pelo celular, em poucos minutos.</li>
-        <li><strong>Precisa de biometria cadastrada no CPF:</strong> quem tem CNH já tem.</li>
-        <li>Segunda a sexta, das 8h às 18h, na hora ou com horário agendado.</li>
+        <li>Pelo celular ou computador, sem sair de casa.</li>
+        <li><strong>Precisa ter CNH.</strong></li>
+        <li>Segunda a sexta, das 8h às 18h.</li>
       </ul>
       <button type="button" class="forma-btn" data-modo="video">Pedir por vídeo</button>
     </div>
@@ -382,24 +404,33 @@ table.prob td:first-child{width:38%;font-weight:600;color:var(--navy)}
       <div class="forma-t">Aqui no escritório</div>
       <div class="forma-preco">R$ 200 <span>pago no escritório</span></div>
       <ul>
-        <li>Para quem <strong>não tem CNH</strong> ou prefere ser atendido pessoalmente.</li>
-        <li>Traga um documento oficial com foto.</li>
-        <li>Com horário marcado, na Av. Nereu Ramos, 64, em Timbó.</li>
+        <li>Para quem <strong>não tem CNH</strong>.</li>
+        <li>Traga um documento com foto.</li>
+        <li>Com horário marcado. Av. Nereu Ramos, 64, Timbó.</li>
       </ul>
       <button type="button" class="forma-btn" data-modo="presencial">Marcar no escritório</button>
     </div>
   </div>
-  <div class="quem"><strong>Nos dois casos, quem faz é o próprio titular</strong> (e-CPF) ou o <strong>representante legal</strong> da empresa (e-CNPJ). Ninguém pode fazer no lugar dele.</div>
+  <div class="quem">Quem faz é sempre <strong>o próprio titular</strong> ou, no e-CNPJ, <strong>o representante legal</strong> da empresa.</div>
 
   <div class="pedido" id="pedido">
     <h2 class="sec-h">Peça o seu certificado</h2>
-    <div class="sec-sub">Preencha, pague o Pix e mande o pedido pelo WhatsApp. Em seguida a Kluke cadastra a emissão e você recebe os e-mails dos <a href="#passos">quatro passos</a>.</div>
+    <div class="sec-sub">Preencha, pague o Pix e envie o pedido pelo WhatsApp. Depois é só seguir os <a href="#passos">quatro passos</a>.</div>
     <form class="pd-grid" id="pd-form" novalidate>
-      <div class="pd-op">
-        <span class="pd-op-t">Certificado</span>
-        <label><input type="radio" name="tipo" value="e-CPF" checked> <b>e-CPF</b>&nbsp;pessoa física</label>
-        <label><input type="radio" name="tipo" value="e-CNPJ"> <b>e-CNPJ</b>&nbsp;empresa</label>
-      </div>
+      <fieldset class="pd-tipo" id="pd-tipo">
+        <legend>Para quem é o certificado?</legend>
+        <label class="pd-tipo-op">
+          <input type="radio" name="tipo" value="e-CNPJ">
+          <span class="pd-tipo-t">e-CNPJ <small>para a empresa</small></span>
+          <span class="pd-tipo-d">Inclusive MEI. Para emitir nota fiscal e usar os sistemas da empresa.</span>
+        </label>
+        <label class="pd-tipo-op">
+          <input type="radio" name="tipo" value="e-CPF">
+          <span class="pd-tipo-t">e-CPF <small>para você, pessoa física</small></span>
+          <span class="pd-tipo-d">Em seu nome. Para Imposto de Renda, Receita e assinar documentos pessoais.</span>
+        </label>
+        <div class="pd-tipo-ajuda">Na dúvida? <a href="https://wa.me/5547984321322" target="_blank" rel="noopener">Pergunte à Kluke antes de pagar.</a></div>
+      </fieldset>
       <div class="pd-cnpj" id="pd-cnpj" hidden>
         <label class="pd-campo">CNPJ<input name="cnpj" inputmode="numeric" autocomplete="off" placeholder="00.000.000/0000-00"></label>
         <label class="pd-campo">Razão social<input name="razao" autocomplete="organization"></label>
@@ -418,7 +449,7 @@ table.prob td:first-child{width:38%;font-weight:600;color:var(--navy)}
         <label><input type="radio" name="modo" value="video" checked> <b>Videoconferência</b>&nbsp;R$&nbsp;150, por Pix</label>
         <label><input type="radio" name="modo" value="presencial"> <b>No escritório</b>&nbsp;R$&nbsp;200</label>
       </div>
-      <label class="pd-cnh" id="pd-cnh"><input type="checkbox" name="cnh"><span>Tenho <strong>CNH</strong> (ou biometria cadastrada no CPF). <em>A videoconferência compara o seu rosto com essa biometria; sem ela não funciona. Não tem? Escolha <strong>No escritório</strong>.</em></span></label>
+      <label class="pd-cnh" id="pd-cnh"><input type="checkbox" name="cnh"><span>Tenho <strong>CNH</strong>. <em>Sem CNH a videoconferência não funciona: escolha <strong>No escritório</strong>.</em></span></label>
       <div class="pd-msg" id="pd-msg" role="alert"></div>
       <button class="pd-btn" type="submit" id="pd-btn">Gerar o Pix</button>
       <div class="pd-priv">Os dados não ficam guardados no site: vão só na mensagem que você mesmo envia pelo WhatsApp.</div>
@@ -440,72 +471,50 @@ table.prob td:first-child{width:38%;font-weight:600;color:var(--navy)}
     </div>
   </div>
 
-  <h2 class="sec-h">Antes da videoconferência</h2>
-  <div class="sec-sub">Confira estes pontos antes de abrir o e-mail — a maior parte dos problemas na chamada vem deles.</div>
+  <h2 class="sec-h">O que ter em mãos</h2>
+  <div class="sec-sub">Para a videoconferência.</div>
 
-  <div class="prep">
-    <div class="prep-item">
-      <div class="prep-k">Documento com foto</div>
-      <div class="prep-v">De preferência a <strong>CNH</strong>, à mão. O seu rosto é comparado com as bases oficiais. Para e-CNPJ, podem pedir documentos da empresa.</div>
-    </div>
-    <div class="prep-item">
-      <div class="prep-k">Equipamento</div>
-      <div class="prep-v">Computador com câmera e microfone, ou celular.</div>
-    </div>
-    <div class="prep-item">
-      <div class="prep-k">E-mail ou celular à mão</div>
-      <div class="prep-v">Durante a chamada vão pedir <strong>um código de confirmação</strong>. É o mesmo código, enviado por e-mail e para o celular: basta ter acesso a um dos dois na hora.</div>
-    </div>
-    <div class="prep-item">
-      <div class="prep-k">Papel e caneta</div>
-      <div class="prep-v">O atendente vai passar <strong>senha e códigos</strong> pelo vídeo. Tenha onde anotar.</div>
-    </div>
-    <div class="prep-item">
-      <div class="prep-k">Local</div>
-      <div class="prep-v">Bem iluminado, silencioso e <strong>reservado</strong>, para você ficar sozinho.</div>
-    </div>
-    <div class="prep-item">
-      <div class="prep-k">Aparência</div>
-      <div class="prep-v">Rosto livre: sem boné, chapéu ou óculos escuros. Roupa adequada para foto.</div>
-    </div>
-    <div class="prep-item">
-      <div class="prep-k">Horário</div>
-      <div class="prep-v">Segunda a sexta, das 8h às 18h. <strong>Antes das 10h ou depois das 16h</strong> a fila é menor.</div>
-    </div>
-  </div>
+  <ul class="ter">
+    <li><strong>CNH</strong></li>
+    <li><strong>Celular</strong> ou computador com câmera</li>
+    <li>Acesso ao seu <strong>e-mail e celular</strong> (chega um código de 6 números)</li>
+    <li><strong>Papel e caneta</strong> para anotar o código e a senha</li>
+    <li>Lugar <strong>silencioso e claro</strong>, sem boné nem óculos escuros</li>
+    <li>No e-CNPJ, o <strong>documento da empresa</strong> (MEI: CCMEI; Ltda: contrato social). Não tem? A Kluke envia.</li>
+  </ul>
 
   <div class="alert alert-forte">
     <span class="alert-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></span>
-    <div><strong>Faça a videoconferência sozinho.</strong> Não pode ter <strong>auxílio externo</strong> nem <strong>outras pessoas presentes</strong>.</div>
+    <div><strong>Faça sozinho.</strong> Ninguém pode ajudar nem ficar junto durante a chamada.</div>
   </div>
 
   <h2 class="sec-h" id="passos">Os quatro passos</h2>
-  <div class="sec-sub">Para quem faz por vídeo, depois do pedido. Cada passo começa por um e-mail. Os textos <span class="mail">assim</span> são o assunto a procurar; os <span class="ui">assim</span>, o botão em que clicar. No escritório, a gente conduz tudo com você.</div>
+  <div class="sec-sub">Depois do pedido, chegam e-mails. Siga um de cada vez.</div>
 
   <div class="passos">
 
     <div class="passo">
       <div class="passo-n">1</div>
       <div class="passo-body">
-        <div class="passo-t">Confirme o seu e-mail</div>
+        <div class="passo-t">Abra o convite</div>
         <ol>
-          <li>Abra o e-mail <span class="mail">VRA - validação de posse de email</span>.</li>
-          <li>Clique em <span class="ui">Confirmar e-mail</span> e depois em <span class="ui">Confirmar</span>.</li>
+          <li>Abra o e-mail <span class="mail">Solicitação de certificado</span>, da Thomson Reuters (Domínio Contábil).</li>
+          <li>Clique em <span class="ui">Iniciar</span>.</li>
         </ol>
-        <div class="passo-dica"><strong>Não achou?</strong> Olhe no spam (lixo eletrônico) e nas abas “Promoções” ou “Atualizações”.</div>
+        <div class="passo-dica"><strong>Dica:</strong> abra esse e-mail <strong>no celular</strong>. É o jeito mais fácil. Você tem <strong>30 dias</strong> para fazer a videoconferência.</div>
       </div>
     </div>
 
     <div class="passo">
       <div class="passo-n">2</div>
       <div class="passo-body">
-        <div class="passo-t">Abra o convite da videoconferência</div>
+        <div class="passo-t">Confira seus dados e o e-mail</div>
+        <div class="passo-lead">Abre a página da Soluti, a certificadora:</div>
         <ol>
-          <li>Abra o e-mail <span class="mail">Solicitação de certificado</span>, que chega em nome da Kluke.</li>
-          <li>Confira se o nome, o CPF e o produto estão corretos.</li>
-          <li>Clique em <span class="ui">Iniciar</span>.</li>
+          <li><strong>Confira os dados com atenção.</strong> Depois não dá para alterar.</li>
+          <li>Digite o <strong>código de 6 dígitos</strong> que chega no seu e-mail e clique em <span class="ui">Confirmar código</span>.</li>
         </ol>
-        <div class="passo-dica"><strong>Não recebeu?</strong> Avise a Kluke: conferimos o endereço e reenviamos.</div>
+        <div class="passo-dica"><strong>Algum dado errado?</strong> Pare e avise a Kluke antes de seguir. <strong>Não achou o código?</strong> Olhe no spam.</div>
       </div>
     </div>
 
@@ -514,69 +523,63 @@ table.prob td:first-child{width:38%;font-weight:600;color:var(--navy)}
       <div class="passo-body">
         <div class="passo-t">Faça a videoconferência</div>
         <ol>
-          <li>Escolha <span class="ui">Iniciar agora</span> ou <span class="ui">Agendar horário</span>. Quem agenda recebe lembrete por e-mail e WhatsApp no dia.</li>
-          <li>Siga as orientações do reconhecimento facial que aparecem na tela.</li>
-          <li>Escolha por onde fazer a chamada:
-            <ul>
-              <li><strong>Computador:</strong> clique em <span class="ui">Continuar pelo computador</span>, permita o uso da câmera, aguarde o atendente e ative áudio e vídeo.</li>
-              <li><strong>Celular:</strong> abra o e-mail direto no celular e faça tudo por ele, sem precisar do computador. Se começou pelo computador, também dá para apontar a câmera do celular para o QR Code da tela e, ao terminar, clicar em <span class="ui">Já concluí esta etapa</span>.</li>
-            </ul>
-          </li>
-          <li>Quando pedirem, informe o <strong>código de confirmação</strong>. Ele chega no e-mail e no celular; é o mesmo nos dois.</li>
-          <li>O atendente confere os seus dados e passa <strong>a senha e os códigos</strong> do certificado. Anote na hora e guarde em local seguro.</li>
+          <li>Clique em <span class="ui">Iniciar agora</span> ou agende um horário.</li>
+          <li>Tire a foto do rosto. No e-CNPJ, envie também o documento da empresa.</li>
+          <li>Aguarde na fila até o atendente entrar.</li>
+          <li><strong>Dite o código de confirmação</strong> para o atendente: são <strong>6 números</strong>, que chegam por e-mail e SMS. A chamada só continua com o código certo.</li>
+          <li><strong>Anote a senha do certificado.</strong> Ela aparece <strong>só na tela da chamada</strong>: não chega por e-mail nem por SMS.</li>
         </ol>
-        <div class="passo-dica"><strong>A chamada caiu?</strong> Entre de novo pelo mesmo link do e-mail: ele continua valendo.</div>
+        <div class="passo-senha">
+          <p><strong>Não feche a chamada.</strong> Ao olhar o código no e-mail ou no SMS, anote os 6 números no papel e volte logo para a videoconferência para ditar.</p>
+          <p><strong>A senha só aparece uma vez.</strong> Anote no papel, letra por letra: ela mistura MAIÚSCULAS e minúsculas. Se não entender alguma letra, peça para o atendente repetir.</p>
+        </div>
+        <div class="passo-dica"><strong>A chamada caiu?</strong> Entre de novo pelo mesmo e-mail.</div>
       </div>
     </div>
 
     <div class="passo">
       <div class="passo-n">4</div>
       <div class="passo-body">
-        <div class="passo-t">Emita e autorize o certificado</div>
-        <div class="passo-lead">Com a videoconferência aprovada, chega um novo e-mail:</div>
+        <div class="passo-t">Deixe a Kluke emitir</div>
+        <div class="passo-lead">Depois da chamada, chega o e-mail <span class="mail">Emissão de certificado</span>, da <strong>Thomson Reuters</strong> (Domínio Contábil), dizendo que o certificado foi aprovado.</div>
         <ol>
-          <li>Clique em <span class="ui">Emitir</span>.</li>
-          <li>Escolha criar uma senha nova ou manter a senha recebida na chamada.</li>
-          <li>Confirme a senha.</li>
-          <li><strong>Anote a senha e envie para a Kluke.</strong> Sem ela não conseguimos usar o certificado nas obrigações da sua empresa.</li>
-          <li>Na tela “Autorização de uso”, clique em <span class="ui">Sim, autorizo</span>. É isso que ativa o certificado.</li>
-          <li>Baixar o certificado é opcional.</li>
+          <li><strong>Encaminhe esse e-mail</strong> para <a class="em" data-u="certificados" data-d="kluke.com.br">certificados (arroba) kluke.com.br</a>.</li>
+          <li><strong>Envie a senha</strong> anotada na chamada pelo WhatsApp.</li>
         </ol>
-        <div class="passo-fim">Pronto! Avise a Kluke que concluiu e informe a senha.</div>
+        <div class="passo-fim">Pronto! A Kluke emite e ativa o certificado para você.</div>
+        <div class="passo-dica"><strong>Prefere fazer você mesmo?</strong> No e-mail, clique em <span class="ui">Emitir</span> e confirme a senha. Em “Autorização de uso”, clique em <span class="ui">Sim, autorizo</span>. Depois, envie a senha para a Kluke.</div>
       </div>
     </div>
 
   </div>
 
   <div class="senha">
-    <div class="senha-h">Atenção à senha</div>
+    <div class="senha-h">Guarde bem a senha</div>
     <ul>
-      <li>Depois da emissão, a senha <strong>não pode ser alterada nem recuperada</strong>.</li>
-      <li>Se for esquecida, será preciso <strong>emitir e pagar um certificado novo</strong>.</li>
-      <li>Informe a senha à Kluke pelo canal combinado, para usarmos o certificado nas obrigações da sua empresa.</li>
+      <li>Ela <strong>não pode ser trocada nem recuperada</strong>.</li>
+      <li>Se esquecer, é preciso <strong>pagar um certificado novo</strong>.</li>
     </ul>
   </div>
 
   <div class="junto">
   <h2 class="sec-h">Se algo der errado</h2>
-  <div class="sec-sub">As situações mais comuns e como resolver.</div>
+  <div class="sec-sub">Os casos mais comuns.</div>
 
   <table class="prob">
-    <thead><tr><th>Situação</th><th>O que fazer</th></tr></thead>
+    <thead><tr><th>Problema</th><th>O que fazer</th></tr></thead>
     <tbody>
-      <tr><td>Não recebi nenhum e-mail</td><td>Olhe no spam e avise a Kluke para conferir o endereço e reenviar.</td></tr>
-      <tr><td>A fila está muito longa</td><td>Use <span class="ui">Agendar horário</span> ou tente antes das 10h ou depois das 16h.</td></tr>
-      <tr><td>A biometria não reconhece o rosto</td><td>Vá para um lugar mais iluminado, tire óculos e boné e tente de novo. Se falhar mais de uma vez, fale com a central da Soluti.</td></tr>
-      <tr><td>“Representante legal não está apto para a videoconferência”</td><td>Quase sempre é falta de biometria cadastrada (por exemplo, sem CNH). Fale com a Kluke: a emissão pode ser feita presencialmente aqui no escritório.</td></tr>
-      <tr><td>A câmera não abre no computador</td><td>Libere a câmera no navegador ou faça pelo celular, abrindo o e-mail direto nele.</td></tr>
-      <tr><td>A chamada caiu no meio</td><td>Entre de novo pelo mesmo link do e-mail.</td></tr>
+      <tr><td>Não chegou o e-mail</td><td>Olhe no spam. Se não estiver lá, avise a Kluke.</td></tr>
+      <tr><td>A fila está longa</td><td>Agende um horário, ou tente antes das 10h ou depois das 16h.</td></tr>
+      <tr><td>A foto do rosto não passa</td><td>Vá para um lugar mais claro, sem boné e óculos. Se continuar, ligue para a Soluti: <a href="tel:6240001807">(62) 4000-1807</a> (também WhatsApp).</td></tr>
+      <tr><td>“Não está apto para a videoconferência”</td><td>Quase sempre é falta de CNH. Faça aqui no escritório.</td></tr>
+      <tr><td>A câmera não abre no computador</td><td>Faça pelo celular, abrindo o e-mail nele.</td></tr>
     </tbody>
   </table>
   </div>
 
   <div class="com-obs">
     <span class="com-obs-label">Validade</span>
-    O certificado A1 vale <strong>1 ano</strong> a partir da emissão. A Kluke acompanha o vencimento e avisa quando for a hora de renovar. Ficou com dúvida em algum passo? Chame a gente no WhatsApp.
+    O certificado vale <strong>1 ano</strong>. A Kluke avisa quando for a hora de renovar. Ficou com dúvida? Chame a gente no WhatsApp.
   </div>
 
 </div>
@@ -684,7 +687,7 @@ table.prob td:first-child{width:38%;font-weight:600;color:var(--navy)}
     b.addEventListener('click', function(){
       f.modo.value = b.dataset.modo; atualiza();
       $('pedido').scrollIntoView({ behavior: 'smooth', block: 'start' });
-      setTimeout(function(){ f.querySelector('input[name=tipo]:checked').focus({ preventScroll: true }); }, 400);
+      setTimeout(function(){ (f.querySelector('input[name=tipo]:checked') || f.querySelector('input[name=tipo]')).focus({ preventScroll: true }); }, 400);
     });
   });
 
@@ -721,6 +724,8 @@ table.prob td:first-child{width:38%;font-weight:600;color:var(--navy)}
   f.addEventListener('submit', function(e){
     e.preventDefault();
     var pj = tipo() === 'e-CNPJ', erros = [];
+    $('pd-tipo').classList.remove('erro');
+    if (!tipo()){ $('pd-tipo').classList.add('erro'); erros.push('escolha e-CNPJ ou e-CPF'); }
     Array.prototype.forEach.call(f.querySelectorAll('input,.pd-cnh'), function(i){ i.classList.remove('erro'); });
     function exige(el, ok, msg){ if (!ok){ el.classList.add('erro'); erros.push(msg); } }
     if (pj){
@@ -736,7 +741,7 @@ table.prob td:first-child{width:38%;font-weight:600;color:var(--navy)}
     if (modo() === 'video') exige($('pd-cnh'), f.cnh.checked, 'a CNH (sem ela, escolha No escritório)');
     if (erros.length){
       $('pd-msg').textContent = 'Confira: ' + erros.join(', ') + '.';
-      var e1 = f.querySelector('.erro'); (e1.tagName === 'LABEL' ? e1.querySelector('input') : e1).focus();
+      var e1 = f.querySelector('.erro'); (e1.tagName === 'LABEL' || e1.tagName === 'FIELDSET' ? e1.querySelector('input') : e1).focus();
       return;
     }
     $('pd-msg').textContent = '';
@@ -749,7 +754,7 @@ table.prob td:first-child{width:38%;font-weight:600;color:var(--navy)}
       'Olá! Quero pedir o certificado digital A1.',
       '',
       'Pedido: ' + id,
-      'Certificado: ' + tipo()
+      'Certificado: ' + tipo() + (tipo() === 'e-CNPJ' ? ' (para a empresa)' : ' (pessoa física)')
     ];
     if (pj) linhas.push('CNPJ: ' + f.cnpj.value, 'Razão social: ' + f.razao.value.trim());
     linhas.push(
@@ -793,6 +798,14 @@ table.prob td:first-child{width:38%;font-weight:600;color:var(--navy)}
       .then(function(){ b.textContent = 'Copiado'; setTimeout(function(){ b.textContent = 'Copiar'; }, 2000); });
   });
 })();
+</script>
+<script>
+/* E-mail montado só no navegador: no HTML não há nenhum endereço completo,
+   para os robôs que coletam e-mails para spam não acharem. */
+Array.prototype.forEach.call(document.querySelectorAll('a.em'), function(a){
+  var e = a.dataset.u + '@' + a.dataset.d;
+  a.href = 'mailto:' + e; a.textContent = e;
+});
 </script>
 </body>
 </html>
