@@ -4,12 +4,13 @@
 <script>(function(){var d=new Date(),m=d.getMonth(),n=d.getDate();if((m===11&&n>=1)||(m===0&&n<=6))document.documentElement.classList.add('natal');})();</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Certificado Digital A1 — Kluke Serviços Contábeis</title>
-<meta name="description" content="Passo a passo para emitir o certificado digital A1 (e-CPF ou e-CNPJ) por videoconferência, sem sair de casa: o que preparar, os quatro passos e o que fazer se algo der errado.">
-<meta property="og:type" content="article">
-<meta property="og:site_name" content="Kluke Serviços Contábeis">
-<meta property="og:title" content="Certificado Digital A1 — emissão por videoconferência, passo a passo">
-<meta property="og:description" content="O que preparar, os quatro passos da emissão por vídeo e o que fazer se algo der errado.">
+<title>Certificado digital A1 — Kluke Contabilidade, Timbó-SC</title>
+<meta name="description" content="Peça o seu certificado digital A1 (e-CPF ou e-CNPJ) com a Kluke: identificação por vídeo, sem sair de casa, por R$ 150 no Pix, ou aqui no escritório. Passo a passo da emissão.">
+<link rel="canonical" href="https://link.kluke.com.br/certificado/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kluke Contabilidade">
+<meta property="og:title" content="Certificado digital A1 com a Kluke — por vídeo, sem sair de casa">
+<meta property="og:description" content="e-CPF ou e-CNPJ: peça pelo site, pague por Pix e faça a identificação por vídeo. Ou venha ao escritório em Timbó.">
 <meta property="og:url" content="https://link.kluke.com.br/certificado/">
 <meta property="og:image" content="https://link.kluke.com.br/original-5b2bf023264c2-K.png">
 <meta property="og:locale" content="pt_BR">
@@ -19,409 +20,464 @@
 <link rel="icon" type="image/png" sizes="96x96" href="https://link.kluke.com.br/images/kluke_favicon_96px.png">
 <link rel="icon" type="image/png" sizes="192x192" href="https://link.kluke.com.br/images/kluke_favicon_192px.png">
 <link rel="icon" type="image/png" sizes="512x512" href="https://link.kluke.com.br/images/kluke_favicon_512px.png">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#0d1f3c;--gold:#c8a84b;--gold-light:#e8c97a;--gold-text:#7a6019;--cream:#f8f4ee;--text:#2a2a2a;--muted:#6b6b6b;--line:#ddd5c4}
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:#e8e4de;font-family:'Source Sans 3',sans-serif;min-height:100vh}
-.com-wrapper{max-width:820px;margin:0 auto;background:var(--cream);box-shadow:0 4px 32px rgba(0,0,0,0.15)}
-/* ─── Cabeçalho: timbrado clássico ───
-   Símbolo centralizado, razão social entre dois filetes dourados de espessuras
-   diferentes, título abaixo. CNPJ e CRC não vêm aqui: vivem no rodapé, para a
-   mesma informação não aparecer duas vezes na página. */
-.com-header{background:var(--cream);padding:22px 28px 20px;text-align:center;border-bottom:1px solid var(--line)}
-/* Logotipo em SVG: a 28px e 300dpi o papel pede ~117px de altura, e o PNG de
-   325x90 saía interpolado. Altura inalterada — o vetor resolve a nitidez, não
-   o tamanho. Não passar de ~46px: ver CLAUDE.md. */
-.com-header-logo{display:block;height:42px;width:auto;max-width:100%;margin:0 auto}
-.com-header-rules{border-top:2px solid var(--gold);border-bottom:1px solid var(--gold);padding:9px 0;margin:15px 0}
-.com-firm-name{font-family:'Playfair Display',serif;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--navy);line-height:1.4}
-.com-title{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--navy);line-height:1.3}
-.com-subtitle{font-size:12px;font-weight:300;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin-top:5px}
-.com-gold-bar{height:3px;background:linear-gradient(90deg,var(--gold),var(--gold-light),var(--gold))}
+/* ─── Página de serviço: mesma casca da página inicial (modelo A) ───
+   Topo, abertura azul, seções alternando creme e branco, rodapé e barra do
+   celular são os do site. O que é próprio da página vem depois. */
+:root{
+  --navy:#0d1f3c; --navy-2:#16294a; --gold:#c8a84b; --gold-light:#e8c97a; --gold-text:#7a6019;
+  --cream:#f8f4ee; --text:#2a2a2a; --muted:#6b6b6b; --line:#ddd5c4; --white:#fff;
+  --wrap:1120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;font:400 17px/1.6 'Source Sans 3',system-ui,sans-serif;color:var(--text);background:var(--cream)}
+a{color:inherit}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;font-weight:700;line-height:1.2;color:var(--navy);margin:0}
+p{margin:0}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+.wrap.estreito{max-width:920px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-text)}
+.eyebrow::before{content:"";width:28px;height:2px;background:var(--gold)}
+.eyebrow a{text-decoration:none}.eyebrow a:hover{text-decoration:underline}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:4px;font:inherit;font-weight:700;font-size:16px;line-height:1.3;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:.15s}
+.btn-gold{background:var(--gold);color:var(--navy)}
+.btn-gold:hover{background:var(--gold-light)}
+.btn-line{border-color:rgba(255,255,255,.45);color:#fff;background:transparent}
+.btn-line:hover{border-color:var(--gold);color:var(--gold-light)}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-navy:hover{background:var(--navy-2)}
+.btn-out{border-color:var(--navy);color:var(--navy);background:transparent}
+.btn-out:hover{background:var(--navy);color:#fff}
+.btn-zap{background:#1f7a4d;color:#fff}
+.btn-zap:hover{background:#17603c}
+.btn svg{width:18px;height:18px;flex-shrink:0}
 
-.doc-main{padding:30px 30px 44px}
-.com-intro{background:#fff;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;padding:16px 20px;margin-bottom:26px;font-size:14px;color:var(--muted);line-height:1.65}
-.com-intro strong{color:var(--navy)}
-.com-intro .intro-h{display:block;font-family:'Playfair Display',serif;font-size:17px;color:var(--navy);line-height:1.3;margin-bottom:5px}
-.com-intro a{color:var(--gold-text);font-weight:600}
-/* ─── Antes de começar: grade de requisitos ───
-   Não são papéis para juntar, são condições para a chamada dar certo; por isso
-   cartões curtos em vez de checklist. */
-.sec-h{font-family:'Playfair Display',serif;font-size:18px;color:var(--navy);margin:0 0 4px}
-.sec-sub{font-size:12.5px;color:var(--muted);line-height:1.55;margin-bottom:14px}
-.prep{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
-.prep-item{background:#fff;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:0 8px 8px 0;padding:11px 14px}
-.prep-k{font-size:13.5px;font-weight:600;color:var(--navy);line-height:1.35}
-.prep-v{font-size:12.5px;color:var(--muted);line-height:1.5;margin-top:3px}
-.prep-v strong{color:var(--text)}
+/* Cabeçalho */
+.top{position:sticky;top:0;z-index:20;background:rgba(248,244,238,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:28px;height:72px}
+.top .logo img{height:40px;width:auto}
+.nav{display:flex;gap:24px;margin-left:auto}
+.nav a{text-decoration:none;font-weight:600;font-size:15.5px;color:var(--navy);padding:6px 0;border-bottom:2px solid transparent}
+.nav a:hover,.nav a.atual{border-color:var(--gold)}
+.top .btn{padding:9px 16px;font-size:15px}
+.menu-btn{display:none;margin-left:auto;background:none;border:0;padding:8px;cursor:pointer;color:var(--navy)}
+.menu-btn svg{width:28px;height:28px}
 
-.alert{display:flex;gap:12px;background:#fff;border:1.5px solid var(--gold);border-radius:8px;padding:12px 16px;font-size:13px;line-height:1.55;color:var(--text);margin-bottom:28px}
-.alert-ico{flex-shrink:0;width:20px;height:20px;color:var(--gold-text);margin-top:1px}
-.alert-ico svg{width:100%;height:100%;display:block}
-.alert strong{color:var(--navy)}
-.alert-forte{border:2px solid var(--navy);font-size:15px;margin-bottom:12px}
-.alert-forte .alert-ico{color:var(--navy)}
+/* Abertura */
+.hero{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-120px;top:-120px;width:520px;height:520px;border:1px solid rgba(200,168,75,.25);border-radius:50%}
+.hero::before{content:"";position:absolute;right:-40px;top:-40px;width:360px;height:360px;border:1px solid rgba(200,168,75,.18);border-radius:50%}
+.hero .wrap{display:grid;grid-template-columns:1.3fr .85fr;gap:56px;align-items:center;padding-top:72px;padding-bottom:76px;position:relative;z-index:1}
+.hero .eyebrow{color:var(--gold-light)}
+.hero h1{color:#fff;font-size:clamp(32px,4.2vw,50px);margin:16px 0 18px}
+.hero h1 em{font-style:normal;color:var(--gold-light)}
+.hero p.lead{font-size:19px;color:#d9dfe8;max-width:580px;margin:0 0 30px}
+.hero p.lead strong{color:#fff}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:14px}
+.hero-card{background:rgba(255,255,255,.05);border:1px solid rgba(200,168,75,.35);border-radius:6px;padding:30px}
+.hero-card .big{font-family:'Playfair Display',Georgia,serif;font-size:52px;line-height:1;color:var(--gold-light)}
+.hero-card .big small{font-size:20px;color:#fff;margin-left:8px}
+.hero-card .sub{color:#d9dfe8;margin-top:10px}
+.hero-card hr{border:0;border-top:1px solid rgba(200,168,75,.35);margin:22px 0}
+.hero-card ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;color:#d9dfe8;font-size:16px}
+.hero-card li{display:flex;gap:10px}
+.hero-card li::before{content:"";flex:0 0 6px;height:6px;margin-top:10px;background:var(--gold);transform:rotate(45deg)}
+.hero-card li b{color:#fff}
 
-/* ─── Os quatro passos ───
-   Número grande à esquerda, linha vertical ligando os passos. Assunto do e-mail
-   e nome do botão têm aparência própria: é o que o cliente procura na tela. */
-.passos{margin-bottom:28px}
-.passo{display:grid;grid-template-columns:40px 1fr;gap:0 14px;position:relative;padding-bottom:20px}
-.passo:last-child{padding-bottom:0}
-.passo::before{content:'';position:absolute;left:19px;top:40px;bottom:4px;width:2px;background:var(--line)}
-.passo:last-child::before{display:none}
-.passo-n{width:40px;height:40px;border-radius:50%;background:var(--navy);color:var(--gold-light);font-family:'Playfair Display',serif;font-size:18px;display:flex;align-items:center;justify-content:center}
-.passo-body{background:#fff;border:1px solid var(--line);border-radius:10px;padding:13px 18px 14px}
-.passo-t{font-family:'Playfair Display',serif;font-size:16px;color:var(--navy);line-height:1.3;margin-bottom:8px}
-.passo-body ol{padding-left:20px;font-size:13.5px;line-height:1.6;color:var(--text)}
-.passo-body ol li+li{margin-top:3px}
-.passo-body ul{list-style:none;padding:0;margin:6px 0 2px}
-.passo-body ul li{padding-left:14px;position:relative;font-size:13px;line-height:1.5;margin-top:4px}
-.passo-body ul li::before{content:'';position:absolute;left:2px;top:8px;width:5px;height:5px;border-radius:50%;background:var(--gold)}
-.passo-lead{font-size:13px;color:var(--muted);line-height:1.5;margin-bottom:6px}
-.passo-dica{font-size:12.5px;color:var(--muted);line-height:1.5;margin-top:10px;padding-top:9px;border-top:1px dashed var(--line)}
-.passo-dica strong{color:var(--gold-text)}
-.passo-fim{font-size:13.5px;font-weight:700;color:var(--navy);margin-top:10px}
-.mail{display:inline-block;font-weight:600;color:var(--navy);background:#f3ede0;border-radius:4px;padding:0 6px}
-.ui{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--navy);border-radius:4px;padding:1px 8px;line-height:1.5;white-space:nowrap}
+/* Seções */
+section{padding:80px 0}
+.sec-head{max-width:700px;margin-bottom:40px}
+.sec-head h2{font-size:clamp(28px,3.2vw,38px);margin:12px 0 12px}
+.sec-head p{color:var(--muted);font-size:18px}
+.sec-head p a{color:var(--gold-text);font-weight:700}
+.sec-head .btn{margin-top:20px}
+.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.atualizado{margin-top:32px;font-size:14px;color:var(--muted)}
 
-/* ─── Senha ─── */
-.senha{background:#fbf3e3;border:1.5px solid var(--gold);border-radius:8px;padding:14px 20px;margin-bottom:28px}
-.senha-h{font-family:'Playfair Display',serif;color:var(--gold-text);font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
-.senha ul{padding-left:18px;font-size:13.5px;line-height:1.6;color:var(--text)}
-.senha strong{color:var(--navy)}
+/* Rodapé */
+footer{background:var(--navy);color:#c5cede;padding:56px 0 26px;font-size:15.5px}
+.ft{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px}
+.ft img{height:38px;width:auto;margin-bottom:14px}
+.ft h4{margin:0 0 12px;color:var(--gold-light);font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.ft ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.ft a{text-decoration:none}.ft a:hover{color:#fff;text-decoration:underline}
+.ft-fine{margin-top:40px;padding-top:20px;border-top:1px solid rgba(200,168,75,.3);font-size:13.5px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.ft-print{display:none}
+.social{display:flex;gap:10px;margin-top:14px}
+.social a{width:38px;height:38px;border:1px solid rgba(200,168,75,.5);border-radius:50%;display:grid;place-items:center;color:var(--gold-light)}
+.social a:hover{background:var(--gold);color:var(--navy)}
+.social svg{width:18px;height:18px}
 
-/* ─── Problemas comuns ─── */
-table.prob{width:100%;border-collapse:collapse;font-size:13px;background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:24px}
-table.prob th{background:var(--navy);color:#fff;font-family:'Playfair Display',serif;font-size:13px;font-weight:700;text-align:left;padding:9px 14px}
-table.prob td{padding:10px 14px;border-top:1px solid var(--line);vertical-align:top;line-height:1.5}
-table.prob tr:nth-child(even) td{background:#faf8f3}
-table.prob td:first-child{width:38%;font-weight:600;color:var(--navy)}
+.wa-float{position:fixed;right:20px;bottom:20px;z-index:30;width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.wa-float svg{width:30px;height:30px}
 
-.com-obs{background:#fbf3e3;border:1.5px solid var(--gold);color:#4a4a4a;border-radius:8px;padding:15px 22px;font-size:13.5px;line-height:1.65}
-.com-obs-label{font-family:'Playfair Display',serif;color:var(--gold-text);font-size:13px;line-height:1.2;letter-spacing:.12em;text-transform:uppercase;display:block;margin-bottom:6px}
-
-/* ─── Rodapé: três colunas ───
-   Único lugar da página com CNPJ, CRC e as redes. Como ele imprime (ver @media
-   print), o antigo .com-print-footer duplicado deixou de existir. */
-.com-footer{background:var(--navy);border-top:2px solid var(--gold);padding:22px 28px;color:rgba(255,255,255,.6);font-size:12px;line-height:1.75}
-.com-footer-cols{display:flex;flex-wrap:wrap;gap:22px}
-.com-footer-col{flex:1 1 160px}
-.com-footer-h{font-size:9.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:7px}
-.com-footer a{color:rgba(255,255,255,.8);text-decoration:none;display:block}
-.com-footer a:hover{color:var(--gold-light)}
-.com-footer .addr-p{display:block}
-.com-footer-social{display:flex;gap:9px;margin-top:8px}
-.com-footer-social a{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border:1px solid rgba(255,255,255,.3);border-radius:50%;color:var(--gold-light)}
-.com-footer-social a:hover{border-color:var(--gold);color:var(--gold)}
-.com-footer-social svg{width:15px;height:15px}
-.com-footer-fine{border-top:1px solid rgba(255,255,255,.15);margin-top:18px;padding-top:12px;font-size:11px;color:rgba(255,255,255,.55);text-align:center;line-height:1.7}
-/* Volta ao catálogo (a raiz do site). Só em tela: no papel não é clicável. */
-.com-footer .com-todos{display:table;margin:0 auto 20px;padding:8px 20px;border:1px solid var(--gold);border-radius:20px;color:var(--gold-light);font-size:13px;font-weight:600;text-align:center}
-.com-footer .com-todos:hover{background:var(--gold);color:var(--navy)}
-@media print{.com-footer .com-todos{display:none}}
-.btn-print{position:fixed;bottom:28px;right:28px;background:var(--navy);color:var(--gold);border:1px solid var(--gold);border-radius:50px;padding:12px 22px;font-family:'Source Sans 3',sans-serif;font-size:14px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:8px;box-shadow:0 4px 16px rgba(13,31,60,.25);transition:background .2s,color .2s;z-index:999}
-.btn-print:hover{background:var(--gold);color:var(--navy)}
-/* O botão flutuante não pode cobrir o rodapé (CNPJ) ao rolar até o fim: reserva um respiro sob a página e afasta o botão da borda. Só em tela; na impressão o botão some. */
-@media screen and (max-width:1140px){body{padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))}.btn-print{bottom:calc(16px + env(safe-area-inset-bottom,0px));right:16px}}
+@media (max-width:980px){
+  .nav,.top .btn{display:none}
+  .menu-btn{display:block}
+  .top.open .nav{display:flex;position:absolute;top:72px;left:0;right:0;flex-direction:column;gap:0;background:var(--cream);border-bottom:1px solid var(--line);padding:8px 24px 16px}
+  .top.open .nav a{padding:12px 0;border-bottom:1px solid var(--line)}
+  .hero .wrap{grid-template-columns:1fr;gap:36px}
+  .ft{grid-template-columns:1fr 1fr}
+}
 @media (max-width:600px){
-  .com-header{padding:18px 20px 16px}
-  .com-firm-name{font-size:10.5px;letter-spacing:.14em}
-  .com-footer{padding:20px}
-  .doc-main{padding:22px 16px 34px}
-  .prep{grid-template-columns:1fr}
-  .passo{grid-template-columns:30px 1fr;gap:0 10px}
-  .passo-n{width:30px;height:30px;font-size:14px}
-  .passo::before{left:14px;top:30px}
-  .passo-body{padding:12px 14px}
-  table.prob td{padding:9px 10px}
-  table.prob td:first-child{width:42%}
+  body{font-size:16.5px}
+  section{padding:56px 0}
+  .hero .wrap{padding-top:48px;padding-bottom:52px}
+  .hero p.lead{font-size:18px}
+  .hero-card{padding:24px}
+  .hero-card .big{font-size:44px}
+  .sec-head{margin-bottom:28px}
+  .sec-head p{font-size:17px}
+  .ft{grid-template-columns:1fr}
 }
 
+/* Barrinha de contato: só no celular (substitui o botão flutuante) */
+.barra-cel{display:none}
+@media (max-width:760px){
+  .barra-cel{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--navy);border-top:2px solid var(--gold);padding-bottom:env(safe-area-inset-bottom)}
+  .barra-cel a{display:flex;align-items:center;justify-content:center;gap:9px;height:54px;text-decoration:none;font-weight:700;font-size:16px}
+  .barra-cel a svg{width:20px;height:20px}
+  .barra-cel .ligar{color:#fff}
+  .barra-cel .zap{background:var(--gold);color:var(--navy)}
+  .wa-float{display:none}
+  body{padding-bottom:calc(56px + env(safe-area-inset-bottom))}
+}
+
+/* ─── Natal: só de 1º/12 a 6/1, como na página inicial ─── */
+.natal-faixa{display:none}
+.natal .natal-faixa{display:block;background:#173d2f;color:#f3e7c4;text-align:center;font-size:14px;font-weight:600;letter-spacing:.02em;padding:8px 16px;line-height:1.35}
+.natal-faixa b{font-family:'Playfair Display',Georgia,serif;font-weight:700;color:var(--gold-light);font-size:15.5px;margin-right:6px}
+.natal-faixa .estrela{color:var(--gold-light);margin:0 8px}
+.natal .top::after{content:"";position:absolute;left:0;right:0;bottom:-20px;height:20px;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='20'%3E%3Cpath d='M0 1 Q20 9 40 1 Q60 9 80 1 Q100 9 120 1 Q140 9 160 1' fill='none' stroke='%234a5a50' stroke-width='1.2'/%3E%3Cg fill='%236b7a70'%3E%3Crect x='18.5' y='4' width='3' height='3.5' rx='.5'/%3E%3Crect x='58.5' y='4' width='3' height='3.5' rx='.5'/%3E%3Crect x='98.5' y='4' width='3' height='3.5' rx='.5'/%3E%3Crect x='138.5' y='4' width='3' height='3.5' rx='.5'/%3E%3C/g%3E%3Cellipse cx='20' cy='12' rx='3.4' ry='4.6' fill='%23c0392b'/%3E%3Cellipse cx='60' cy='12' rx='3.4' ry='4.6' fill='%23e8c97a'/%3E%3Cellipse cx='100' cy='12' rx='3.4' ry='4.6' fill='%232e8b57'/%3E%3Cellipse cx='140' cy='12' rx='3.4' ry='4.6' fill='%23e8c97a'/%3E%3C/svg%3E") repeat-x;
+  animation:pisca 2.4s ease-in-out infinite}
+@keyframes pisca{0%,100%{filter:brightness(1) saturate(1)}50%{filter:brightness(1.35) saturate(1.25) drop-shadow(0 0 3px rgba(232,201,122,.7))}}
+.neve{display:none}
+.natal .neve{display:block;position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.55;
+  background-image:radial-gradient(2px 2px at 20px 30px,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 90px 120px,#fff 50%,transparent 51%),radial-gradient(2.5px 2.5px at 160px 60px,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 230px 170px,#fff 50%,transparent 51%),radial-gradient(2px 2px at 60px 200px,#fff 50%,transparent 51%);
+  background-size:260px 240px;animation:neve 18s linear infinite}
+@keyframes neve{from{background-position:0 0}to{background-position:40px 240px}}
+@media (prefers-reduced-motion:reduce){.natal .top::after,.natal .neve{animation:none}}
+@media (max-width:600px){.natal .natal-faixa{font-size:13px}.natal-faixa .extra{display:none}}
+
+/* ─── Impressão: folha limpa, sem menu, cores de fundo nem botões ───
+   Logo no alto, título, conteúdo e uma linha de contato no pé. */
 @media print{
   @page{size:A4;margin:9mm 11mm}
-  body{background:#fff}
-  .btn-print{display:none!important}
-  .com-wrapper{box-shadow:none;max-width:100%;background:#fff}
-  .com-header{padding:2px 0 5px;border-bottom:none}
-  .com-header-logo{height:28px!important}
-  .com-header-rules{padding:5px 0;margin:8px 0 9px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .com-firm-name{font-size:9px;letter-spacing:.16em}
-  .com-title{font-size:16px}
-  .com-subtitle{font-size:8.5px;margin-top:2px}
-  .com-gold-bar{height:2px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .doc-main{padding:8px 0 0}
-  .com-intro{background:none;border:none;font-size:10.5px;line-height:1.45;color:#333!important;padding:0 0 0 7px;border-left:2px solid var(--gold);margin-bottom:10px}
-  .com-intro .intro-h{font-size:12.5px;color:#000!important;margin-bottom:2px}
-  .com-intro a{color:#000!important;font-weight:400}
-  .com-intro a::after{content:" (47) 98432-1322"}
-
-  /* Nada aqui depende de fundo: impresso sem "gráficos de plano de fundo",
-     texto claro sobre navy some. Hierarquia por peso, corpo e filetes. */
-  .sec-h{font-size:12.5px;color:#000!important;margin-bottom:1px}
-  .sec-sub{font-size:9.5px;margin-bottom:5px}
-  .prep{gap:4px 14px;margin-bottom:6px}
-  .prep-item{background:none;border:none;border-left:1.5px solid var(--gold);border-radius:0;padding:0 0 0 6px;break-inside:avoid}
-  .prep-k{font-size:10px;color:#111!important}
-  .prep-v{font-size:9.5px;line-height:1.35;margin-top:0;color:#454545!important}
-  .alert{background:none;border:1px solid var(--gold);padding:5px 9px;font-size:9.5px;line-height:1.4;margin-bottom:10px;gap:7px;break-inside:avoid}
-  .alert-ico{width:12px;height:12px}
-  .alert-forte{border:1.5px solid #000;font-size:10.5px;margin-bottom:5px}
-  .alert-forte .alert-ico,.alert-forte strong{color:#000!important}
-
-  .passos{margin-bottom:10px}
-  .passo{grid-template-columns:20px 1fr;gap:0 8px;padding-bottom:7px;break-inside:avoid}
-  .passo::before{display:none}
-  .passo-n{background:none!important;color:#000!important;border:1.5px solid var(--gold);width:20px;height:20px;font-size:11px}
-  .passo-body{background:none;border:none;border-left:1.5px solid var(--gold);border-radius:0;padding:0 0 0 8px}
-  .passo-t{font-size:11.5px;margin-bottom:2px;color:#000!important}
-  .passo-body ol{font-size:10px;line-height:1.4;padding-left:15px}
-  .passo-body ol li+li{margin-top:0}
-  .passo-body ul{margin:1px 0}
-  .passo-body ul li{font-size:9.5px;line-height:1.35;margin-top:1px}
-  .passo-lead{font-size:9.5px;margin-bottom:2px}
-  .passo-dica{font-size:9.5px;line-height:1.35;margin-top:3px;padding-top:3px}
-  .passo-fim{font-size:10px;margin-top:3px}
-  .mail{background:none;padding:0;color:#000!important}
-  .mail::before{content:'“'}.mail::after{content:'”'}
-  /* Botão escuro na tela vira texto entre colchetes no papel. */
-  .ui{background:none;color:#000!important;padding:0;font-size:9.5px}
-  .ui::before{content:'['}.ui::after{content:']'}
-
-  .senha{background:none;border:1px solid var(--gold);padding:5px 10px;margin-bottom:10px;break-inside:avoid}
-  .senha-h{font-size:9.5px;color:#000!important;margin-bottom:2px}
-  .senha ul{font-size:9.5px;line-height:1.4;padding-left:14px}
-
-  /* Título e tabela na mesma folha: sozinho no pé da página, o título fica órfão. */
-  .junto{break-inside:avoid}
-  .sec-h{break-after:avoid}
-  table.prob{font-size:9.5px;border:none;margin-bottom:8px;break-inside:avoid}
-  table.prob th{background:none;color:#000!important;border-bottom:1.5px solid var(--gold);font-size:10px;padding:0 6px 2px 0}
-  table.prob td{padding:3px 6px 3px 0;line-height:1.35;border-top:1px solid #e6e2d8}
-  table.prob tr:nth-child(even) td{background:none}
-  table.prob td:first-child{color:#111!important}
-
-  .com-obs{background:none;border:none;border-left:2px solid var(--gold);border-radius:0;padding:0 0 0 7px;margin-bottom:8px;font-size:9.5px;line-height:1.4;color:#333!important}
-  .com-obs-label{color:#000!important;font-size:9.5px;margin-bottom:2px}
-
-  /* O rodapé agora imprime: vira texto escuro sobre branco, em linha, e por
-     isso o antigo bloco .com-print-footer duplicado deixou de ser necessário. */
-  .com-footer{background:none!important;border-top:1px solid #ccc;padding:7px 0 0;color:#444!important;font-size:8.5px;line-height:1.5}
-  .com-footer-cols{gap:0 16px;justify-content:center}
-  .com-footer-col{flex:0 0 auto;text-align:center}
-  .com-footer-h{color:#888!important;font-size:7px;margin-bottom:2px;letter-spacing:.1em}
-  .com-footer a{color:#444!important;display:inline;margin:0 4px}
-  /* A coluna de redes sai inteira na impressão: os ícones não são clicáveis
-     no papel, e esconder só eles deixava o rótulo "Acompanhe" órfão.
-     nth-child(3) é seguro porque o rodapé sempre emite as 3 colunas na ordem
-     telefones, endereço, redes. */
-  .com-footer-col:nth-child(3){display:none!important}
-  /* Na impressão o endereço vira uma linha só, para a coluna não ficar mais
-     alta que a dos telefones e esticar o rodapé. */
-  .com-footer .addr-p{display:inline}
-  .com-footer .addr-p+.addr-p::before{content:" · "}
-  /* Sem esta regra a linha fina herda o branco da tela e some no papel. */
-  .com-footer-fine{border-top:none;margin-top:4px;padding-top:0;color:#777!important;font-size:7.5px;line-height:1.45}
+  html{scroll-behavior:auto}
+  body{background:#fff!important;font-size:10.5px;line-height:1.45;padding:0!important}
+  .natal-faixa,.nav,.menu-btn,.top .btn,.barra-cel,.wa-float,.hero-ctas,.hero-card,.neve,.no-print,.btn{display:none!important}
+  .top{position:static;background:none;border:0;backdrop-filter:none}
+  .top::after{display:none!important}
+  .top .wrap{height:auto;justify-content:center;padding:0 0 6px}
+  .top .logo img{height:28px}
+  .wrap,.wrap.estreito{max-width:none;padding:0}
+  .hero{background:none!important;color:#000}
+  .hero::before,.hero::after{display:none}
+  .hero .wrap{display:block;padding:0 0 7px;border-bottom:2px solid var(--gold);text-align:center;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .hero .eyebrow{display:none}
+  .hero h1{color:#000;font-size:18px;margin:0 0 3px}
+  .hero h1 em{color:#000}
+  .hero p.lead{color:#333;font-size:10.5px;max-width:none;margin:0}
+  .hero p.lead strong{color:#000}
+  section{padding:9px 0 0}
+  .alt{background:none;border:0}
+  .sec-head{max-width:none;margin-bottom:5px;break-after:avoid}
+  .sec-head .eyebrow{display:none}
+  .sec-head h2{font-size:13px;margin:0 0 1px;color:#000}
+  .sec-head p{font-size:9.5px}
+  .sec-head p a{color:#000;font-weight:400}
+  .atualizado{margin-top:6px;font-size:8.5px}
+  footer{background:none!important;color:#444;padding:6px 0 0;margin-top:10px;border-top:1px solid #ccc;font-size:8.5px}
+  .ft,.ft-fine a{display:none}
+  .ft-print{display:block;text-align:center}
+  .ft-fine{margin:2px 0 0;padding:0;border:0;justify-content:center;font-size:7.5px;color:#777}
 }
 
-/* ── Remodelagem de 15/12/2026: escolher → pedir → preparar → emitir ── */
-.sec-sub a,table.prob a,.passo-body a{color:var(--gold-text);font-weight:600}
-.ter{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;margin-bottom:14px}
-.ter li{position:relative;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 12px 10px 38px;font-size:14px;line-height:1.45;color:var(--text)}
-.ter li::before{content:'';position:absolute;left:12px;top:11px;width:16px;height:16px;border-radius:50%;background:var(--navy) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.3l2.6 2.5L12 5.4' fill='none' stroke='%23e8c97a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
-.ter li strong{color:var(--navy)}
-.ter li:last-child:nth-child(odd){grid-column:1/-1}
-@media (max-width:600px){.ter{grid-template-columns:1fr}}
-@media print{.ter{gap:4px 10px}.ter li{padding:5px 10px 5px 30px;font-size:12px;-webkit-print-color-adjust:exact;print-color-adjust:exact}.ter li::before{left:8px;top:6px;width:14px;height:14px}}
-.pd-tipo{grid-column:1/-1;border:0;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0;margin:0}
-.pd-tipo legend{font-size:14.5px;font-weight:700;color:var(--navy);margin-bottom:8px;padding:0}
-.pd-tipo-op{position:relative;display:flex;flex-direction:column;gap:3px;border:1.5px solid var(--line);border-radius:8px;padding:12px 14px 12px 42px;background:var(--cream);cursor:pointer}
-.pd-tipo-op input{position:absolute;left:14px;top:15px;width:18px;height:18px;accent-color:var(--navy);margin:0}
-.pd-tipo-t{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:var(--navy);line-height:1.25}
-.pd-tipo-t small{font-family:'Source Sans 3',sans-serif;font-size:13px;font-weight:600;color:var(--gold-text);margin-left:4px}
-.pd-tipo-d{font-size:13px;line-height:1.45;color:var(--muted)}
+/* ─── Desta página ─── */
+
+/* Duas formas */
+.formas{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.forma{background:var(--cream);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:4px;padding:30px 28px;display:flex;flex-direction:column;align-items:flex-start}
+.forma h3{font-size:25px;margin:10px 0 8px}
+.forma-preco{font-family:'Playfair Display',Georgia,serif;font-size:34px;color:var(--navy);line-height:1.2}
+.forma-preco small{font-family:'Source Sans 3',sans-serif;font-size:15px;color:var(--muted);margin-left:4px}
+.forma-preco .sep{color:var(--gold);margin:0 10px}
+.forma-pg{font-size:15px;color:var(--muted);margin:4px 0 18px}
+.forma ul{list-style:none;margin:0 0 24px;padding:0;display:grid;gap:8px;font-size:16.5px}
+.forma li{display:flex;gap:10px}
+.forma li::before{content:"";flex:0 0 6px;height:6px;margin-top:10px;background:var(--gold);transform:rotate(45deg)}
+.forma li strong{color:var(--navy)}
+.forma .btn{margin-top:auto}
+.quem{margin-top:22px;color:var(--muted);font-size:16.5px}
+.quem strong{color:var(--navy)}
+
+/* Pedido com Pix: nada sai do navegador; o QR é gerado aqui (comum/qrcode.js)
+   e o pedido vai pelo WhatsApp do cliente, já escrito. Some na impressão. */
+.pedido{background:#fff;border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:4px;padding:34px 36px}
+.pd-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 18px}
+.pd-campo{display:flex;flex-direction:column;gap:6px;font-size:14.5px;font-weight:600;color:var(--navy)}
+.pd-campo.largo{grid-column:1/-1}
+.pd-local{grid-column:1/-1;display:grid;grid-template-columns:110px 1fr;gap:18px}
+.pd-campo input,.pd-campo select{width:100%;font:inherit;font-weight:400;font-size:16px;color:var(--text);border:1px solid var(--line);border-radius:4px;padding:11px 12px;background:var(--cream)}
+.pd-campo input:focus,.pd-campo select:focus{outline:2px solid var(--gold);outline-offset:0;border-color:var(--gold);background:#fff}
+.pd-campo input.erro{border-color:#b3261e;background:#fdf1f0}
+.pd-tipo{grid-column:1/-1;border:0;display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:0;margin:0 0 4px;min-width:0}
+.pd-tipo legend{font-family:'Playfair Display',Georgia,serif;font-size:21px;font-weight:700;color:var(--navy);margin-bottom:12px;padding:0}
+.pd-tipo-op{position:relative;display:flex;flex-direction:column;gap:4px;border:1.5px solid var(--line);border-radius:6px;padding:16px 18px 16px 48px;background:var(--cream);cursor:pointer}
+.pd-tipo-op input{position:absolute;left:18px;top:20px;width:19px;height:19px;accent-color:var(--navy);margin:0}
+.pd-tipo-t{font-family:'Playfair Display',Georgia,serif;font-size:21px;font-weight:700;color:var(--navy);line-height:1.25}
+.pd-tipo-t small{font-family:'Source Sans 3',sans-serif;font-size:14px;font-weight:700;color:var(--gold-text);margin-left:6px}
+.pd-tipo-d{font-size:15px;line-height:1.5;color:var(--muted)}
 .pd-tipo-op:has(input:checked){border-color:var(--navy);background:#fff;box-shadow:0 0 0 1px var(--navy)}
 .pd-tipo.erro .pd-tipo-op{border-color:#b3261e;background:#fdf1f0}
-.pd-tipo-ajuda{grid-column:1/-1;font-size:12.5px;color:var(--muted)}
-.pd-tipo-ajuda a{color:var(--gold-text);font-weight:600}
-@media (max-width:600px){.pd-tipo{grid-template-columns:1fr}}
-.passo-senha{margin-top:10px;background:#fbf3e3;border:1.5px solid var(--gold);border-left:4px solid var(--gold);border-radius:6px;padding:9px 12px;font-size:13.5px;line-height:1.5;color:var(--text)}
-.passo-senha strong{color:var(--navy)}
-.passo-senha p+p{margin-top:6px}
-@media print{.passo-senha{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
-.intro-links{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:10px}
-.intro-links a{font-weight:600;color:var(--navy);text-decoration:none;border-bottom:1px solid var(--gold)}
-.intro-links a::after{content:" →";color:var(--gold-text)}
-.formas{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:10px}
-.forma{background:#fff;border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:8px;padding:14px 18px 16px;display:flex;flex-direction:column;align-items:flex-start}
-.forma-k{font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-text)}
-.forma-t{font-family:'Playfair Display',serif;font-size:17px;color:var(--navy);line-height:1.3;margin-top:2px}
-.forma-preco{font-family:'Playfair Display',serif;font-size:22px;color:var(--navy);margin:6px 0 8px;line-height:1.2}
-.forma-preco span{font-family:'Source Sans 3',sans-serif;font-size:12.5px;color:var(--muted);margin-left:4px}
-.forma-pg{font-size:12.5px;color:var(--muted);margin:-4px 0 8px}
-.forma ul{list-style:none;font-size:13px;line-height:1.5;color:var(--text);margin-bottom:12px}
-.forma li{position:relative;padding-left:14px;margin-bottom:4px}
-.forma li::before{content:'';position:absolute;left:2px;top:8px;width:5px;height:5px;border-radius:50%;background:var(--gold)}
-.forma li strong{color:var(--navy)}
-.forma-btn{margin-top:auto;background:#fff;color:var(--navy);border:1.5px solid var(--navy);border-radius:50px;padding:8px 18px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer}
-.forma-btn:hover{background:var(--navy);color:var(--gold-light)}
-.quem{font-size:13px;line-height:1.55;color:var(--muted);margin-bottom:28px;padding-left:2px}
-.quem strong{color:var(--navy)}
-.pd-cnh{grid-column:1/-1;display:flex;gap:10px;align-items:flex-start;background:#fbf3e3;border:1px solid var(--gold);border-radius:6px;padding:10px 12px;font-size:13.5px;line-height:1.5;color:var(--text);cursor:pointer}
-.pd-cnh[hidden]{display:none}
-.pd-cnh input{margin-top:3px;width:16px;height:16px;accent-color:var(--navy);flex-shrink:0}
-.pd-cnh strong{color:var(--navy)}
-.pd-cnh em{display:block;font-style:normal;font-size:12.5px;color:var(--muted);margin-top:2px}
-.pd-cnh.erro{border-color:#b3261e;background:#fdf1f0}
-.pedido{scroll-margin-top:12px}
-.prep-item:last-child:nth-child(odd){grid-column:1/-1}
-#formas,#passos{scroll-margin-top:12px}
-@media (max-width:600px){.formas{grid-template-columns:1fr}}
-@media print{.intro-links,.forma-btn{display:none!important}.formas{gap:8px}.forma{padding:8px 12px}.forma ul{margin-bottom:0}.quem{margin-bottom:14px}}
-/* ── Pedido com Pix ─────────────────────────────────────────────────────────
-   Nada sai do navegador: o QR é gerado aqui (comum/qrcode.js) e o pedido vai
-   pelo WhatsApp do cliente, já escrito. Some na impressão. */
-.pedido{background:#fff;border:1.5px solid var(--gold);border-radius:10px;padding:18px 22px 20px;margin-bottom:30px}
-.pedido .sec-sub{margin-bottom:12px}
-.pd-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
-.pd-campo{display:flex;flex-direction:column;gap:4px;font-size:12.5px;font-weight:600;color:var(--navy)}
-.pd-campo.largo{grid-column:1/-1}
-.pd-local{grid-column:1/-1;display:grid;grid-template-columns:90px 1fr;gap:14px}
-.pd-campo select{font:inherit;font-weight:400;font-size:14px;color:var(--text);border:1px solid var(--line);border-radius:6px;padding:8px 6px;background:var(--cream)}
-.pd-campo input{font:inherit;font-weight:400;font-size:14px;color:var(--text);border:1px solid var(--line);border-radius:6px;padding:8px 10px;background:var(--cream)}
-.pd-campo input:focus{outline:2px solid var(--gold);outline-offset:0;background:#fff}
-.pd-campo input.erro{border-color:#b3261e;background:#fdf1f0}
-.pd-op{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:12.5px;font-weight:600;color:var(--navy)}
+.pd-tipo-ajuda{grid-column:1/-1;font-size:15px;color:var(--muted)}
+.pd-tipo-ajuda a{color:var(--gold-text);font-weight:700}
+.pd-op{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:14.5px;font-weight:600;color:var(--navy)}
 .pd-op .pd-op-t{width:100%}
-.pd-op label{display:flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:6px;padding:8px 12px;font-size:13.5px;font-weight:400;color:var(--text);cursor:pointer;background:var(--cream)}
+.pd-op label{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:4px;padding:11px 14px;font-size:15.5px;font-weight:400;color:var(--text);cursor:pointer;background:var(--cream)}
 .pd-op label:has(input:checked){border-color:var(--gold);background:#fbf3e3}
 .pd-op label b{color:var(--navy)}
-.pd-op input{accent-color:var(--navy)}
+.pd-op input{accent-color:var(--navy);width:17px;height:17px;margin:0}
+.pd-cnh{grid-column:1/-1;display:flex;gap:12px;align-items:flex-start;background:#fbf3e3;border:1px solid var(--gold);border-radius:4px;padding:13px 16px;font-size:16px;line-height:1.5;color:var(--text);cursor:pointer}
+.pd-cnh[hidden]{display:none}
+.pd-cnh input{margin-top:4px;width:18px;height:18px;accent-color:var(--navy);flex-shrink:0}
+.pd-cnh strong{color:var(--navy)}
+.pd-cnh em{display:block;font-style:normal;font-size:14.5px;color:var(--muted);margin-top:2px}
+.pd-cnh.erro{border-color:#b3261e;background:#fdf1f0}
 .pd-cnpj{display:contents}
 .pd-cnpj[hidden]{display:none}
-.pd-conf{font-size:12px;font-weight:600;min-height:0}
+.pd-conf{font-size:13.5px;font-weight:600}
 .pd-conf:empty{display:none}
 .pd-conf.bom{color:#1f7a4d}
 .pd-conf.ruim{color:#b3261e}
-.pd-msg{grid-column:1/-1;font-size:12.5px;color:#b3261e;min-height:0}
-.pd-btn{grid-column:1/-1;justify-self:start;background:var(--navy);color:var(--gold-light);border:1px solid var(--gold);border-radius:50px;padding:11px 22px;font:inherit;font-size:14.5px;font-weight:600;cursor:pointer}
-.pd-btn:hover{background:var(--gold);color:var(--navy)}
-.pd-priv{grid-column:1/-1;font-size:11.5px;color:var(--muted);line-height:1.5}
-.pd-res{margin-top:18px;padding-top:16px;border-top:1px dashed var(--line);display:grid;grid-template-columns:auto 1fr;gap:6px 22px;align-items:start}
+.pd-usar{font:inherit;font-size:13px;font-weight:700;color:var(--navy);background:var(--gold-light);border:0;border-radius:4px;padding:1px 9px;margin-left:4px;cursor:pointer}
+.pd-msg{grid-column:1/-1;font-size:15px;font-weight:600;color:#b3261e}
+.pd-msg:empty{display:none}
+.pd-btn{grid-column:1/-1;justify-self:start;font-size:17px;padding:14px 28px}
+.pd-priv{grid-column:1/-1;font-size:14px;color:var(--muted);line-height:1.5}
+.pd-res{margin-top:28px;padding-top:24px;border-top:1px dashed var(--line);display:grid;grid-template-columns:auto 1fr;gap:8px 28px;align-items:start}
 .pd-res[hidden]{display:none}
-.pd-qr{grid-row:span 3;width:200px;height:200px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px}
+.pd-qr{grid-row:span 3;width:220px;height:220px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px}
 .pd-qr svg{display:block;width:100%;height:100%}
-.pd-res-t{font-family:'Playfair Display',serif;font-size:16px;color:var(--navy);line-height:1.3}
-.pd-res ol{padding-left:20px;font-size:13.5px;line-height:1.6;color:var(--text)}
-.pd-res ol li{margin-bottom:6px}
-.pd-cod{display:flex;gap:8px;margin-top:4px}
-.pd-cod input{flex:1;min-width:0;font:12px/1.3 monospace;border:1px solid var(--line);border-radius:6px;padding:7px 8px;background:var(--cream);color:var(--text)}
-.pd-cod button{flex-shrink:0;font:inherit;font-size:12.5px;font-weight:600;border:1px solid var(--navy);background:#fff;color:var(--navy);border-radius:6px;padding:6px 12px;cursor:pointer}
-.pd-zap{display:inline-flex;align-items:center;gap:8px;background:#1f7a4d;color:#fff;border-radius:50px;padding:10px 20px;font-weight:600;font-size:14px;text-decoration:none;margin-top:2px}
+.pd-res-t{font-family:'Playfair Display',Georgia,serif;font-size:24px;color:var(--navy);line-height:1.3}
+.pd-res ol{padding-left:22px;margin:0;font-size:16.5px;line-height:1.6}
+.pd-res ol li{margin-bottom:8px}
+.pd-cod{display:flex;gap:8px;margin-top:6px}
+.pd-cod input{flex:1;min-width:0;font:13px/1.3 monospace;border:1px solid var(--line);border-radius:4px;padding:9px 10px;background:var(--cream);color:var(--text)}
+.pd-cod button{flex-shrink:0;font:inherit;font-size:14.5px;font-weight:700;border:1.5px solid var(--navy);background:#fff;color:var(--navy);border-radius:4px;padding:7px 14px;cursor:pointer}
+.pd-zap{display:inline-flex;align-items:center;gap:9px;background:#1f7a4d;color:#fff;border-radius:4px;padding:13px 22px;font-weight:700;font-size:16.5px;text-decoration:none;margin-top:4px}
 .pd-zap:hover{background:#17603c}
-.pd-id{font-size:12px;color:var(--muted)}
-.pd-id b{font-family:monospace;color:var(--navy);font-size:13px}
-@media (max-width:600px){
-  .pedido{padding:16px 14px 18px}
+.pd-id{font-size:14px;color:var(--muted);margin-top:8px}
+.pd-id b{font-family:monospace;color:var(--navy);font-size:15px}
+#pedido{scroll-margin-top:90px}
+
+/* O que ter em mãos */
+.ter{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}
+.ter li{position:relative;background:var(--cream);border:1px solid var(--line);border-radius:4px;padding:14px 18px 14px 50px;font-size:16.5px;line-height:1.5}
+.ter li::before{content:'';position:absolute;left:18px;top:17px;width:20px;height:20px;border-radius:50%;background:var(--navy) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.3l2.6 2.5L12 5.4' fill='none' stroke='%23e8c97a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.ter li strong{color:var(--navy)}
+.ter li:last-child:nth-child(odd){grid-column:1/-1}
+.sozinho{display:flex;gap:16px;align-items:center;border:2px solid var(--navy);border-radius:4px;padding:18px 22px;font-size:18px;margin-top:22px;background:#fff}
+.sozinho svg{flex:0 0 28px;height:28px;color:var(--navy)}
+.sozinho strong{color:var(--navy)}
+
+/* Os quatro passos */
+.passo{display:grid;grid-template-columns:52px 1fr;gap:0 20px;position:relative;padding-bottom:26px}
+.passo:last-child{padding-bottom:0}
+.passo::before{content:'';position:absolute;left:25px;top:52px;bottom:4px;width:2px;background:var(--line)}
+.passo:last-child::before{display:none}
+.passo-n{width:52px;height:52px;border-radius:50%;background:var(--navy);color:var(--gold-light);font-family:'Playfair Display',Georgia,serif;font-size:22px;display:flex;align-items:center;justify-content:center}
+.passo-body{background:#fff;border:1px solid var(--line);border-radius:4px;padding:22px 26px}
+.passo-t{font-family:'Playfair Display',Georgia,serif;font-size:23px;color:var(--navy);line-height:1.3;margin:6px 0 12px}
+.passo-body ol{padding-left:22px;margin:0;font-size:16.5px;line-height:1.6}
+.passo-body ol li+li{margin-top:5px}
+.passo-body a{color:var(--gold-text);font-weight:700}
+.passo-lead{font-size:16.5px;color:var(--muted);line-height:1.55;margin-bottom:8px}
+.passo-dica{font-size:15.5px;color:var(--muted);line-height:1.55;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.passo-dica strong{color:var(--gold-text)}
+.passo-fim{font-size:17px;font-weight:700;color:var(--navy);margin-top:12px}
+.passo-senha{margin-top:14px;background:#fbf3e3;border:1.5px solid var(--gold);border-left:5px solid var(--gold);border-radius:4px;padding:13px 16px;font-size:16px;line-height:1.55}
+.passo-senha strong{color:var(--navy)}
+.passo-senha p+p{margin-top:8px}
+.mail{display:inline-block;font-weight:700;color:var(--navy);background:#f3ede0;border-radius:4px;padding:0 7px}
+.ui{display:inline-block;font-size:14px;font-weight:700;color:#fff;background:var(--navy);border-radius:4px;padding:1px 9px;line-height:1.5;white-space:nowrap}
+.senha{background:#fbf3e3;border:1.5px solid var(--gold);border-radius:4px;padding:18px 24px;margin-top:30px}
+.senha h3{font-size:20px;margin-bottom:6px}
+.senha ul{margin:0;padding-left:20px;font-size:16.5px}
+.senha strong{color:var(--navy)}
+
+/* Se algo der errado */
+table.prob{width:100%;border-collapse:collapse;font-size:16px;background:#fff;border:1px solid var(--line)}
+table.prob th{background:var(--navy);color:#fff;font-family:'Playfair Display',Georgia,serif;font-size:16px;text-align:left;padding:12px 18px}
+table.prob td{padding:13px 18px;border-top:1px solid var(--line);vertical-align:top;line-height:1.5}
+table.prob tr:nth-child(even) td{background:var(--cream)}
+table.prob td:first-child{width:36%;font-weight:700;color:var(--navy)}
+table.prob a{color:var(--gold-text);font-weight:700}
+.validade{display:flex;gap:16px;align-items:center;margin-top:28px;background:#fbf3e3;border:1.5px solid var(--gold);border-radius:4px;padding:16px 22px;font-size:16.5px}
+.validade b{font-family:'Playfair Display',Georgia,serif;font-size:24px;color:var(--navy);white-space:nowrap}
+
+@media (max-width:760px){
+  .formas,.ter,.pd-tipo{grid-template-columns:1fr}
+  .pedido{padding:24px 18px}
   .pd-grid{grid-template-columns:1fr}
+  .pd-local{grid-template-columns:90px 1fr;gap:12px}
   .pd-res{grid-template-columns:1fr}
   .pd-qr{grid-row:auto;justify-self:center}
+  .passo{grid-template-columns:36px 1fr;gap:0 12px}
+  .passo-n{width:36px;height:36px;font-size:16px}
+  .passo::before{left:17px;top:36px}
+  .passo-body{padding:16px 16px}
+  .passo-t{font-size:20px;margin-top:2px}
+  table.prob td,table.prob th{padding:11px 12px}
+  table.prob td:first-child{width:40%}
 }
-@media print{.pedido{display:none!important}}
 
-/* ── Barra do topo, como a do site (dez/2026) ──────────────────────────────
-   Logo oficial à esquerda, levando à página inicial; à direita, a lista de
-   comunicados. De 1º/12 a 6/1 (classe "natal" posta no <html> pelo script do
-   <head>) aparecem a faixa "Boas festas!" e o varal de luzes, como no site;
-   fora dessas datas nada disso aparece. A logo não muda no Natal. */
-.com-top{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 28px;background:var(--cream);border-bottom:1px solid var(--line)}
-.com-top .com-header-logo{height:38px;margin:0}
-.com-top-link{font-size:13.5px;font-weight:600;color:var(--navy);text-decoration:none;border-bottom:1px solid var(--gold);padding-bottom:1px;white-space:nowrap}
-.com-top-link:hover{color:var(--gold-text)}
-.com-top + .com-header{padding-top:18px}
-.com-top + .com-header .com-header-rules{margin-top:0}
-.natal-faixa{display:none}
-.natal .natal-faixa{display:block;background:#173d2f;color:#f3e7c4;text-align:center;font-size:13.5px;font-weight:600;letter-spacing:.02em;padding:8px 16px;line-height:1.35}
-.natal-faixa b{font-family:'Playfair Display',Georgia,serif;font-weight:700;color:var(--gold-light);font-size:15px;margin-right:6px}
-.natal-faixa .estrela{color:var(--gold-light);margin:0 8px}
-.natal .com-top::after{content:"";position:absolute;left:0;right:0;bottom:-20px;height:20px;pointer-events:none;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='20'%3E%3Cpath d='M0 1 Q20 9 40 1 Q60 9 80 1 Q100 9 120 1 Q140 9 160 1' fill='none' stroke='%234a5a50' stroke-width='1.2'/%3E%3Cg fill='%236b7a70'%3E%3Crect x='18.5' y='4' width='3' height='3.5' rx='.5'/%3E%3Crect x='58.5' y='4' width='3' height='3.5' rx='.5'/%3E%3Crect x='98.5' y='4' width='3' height='3.5' rx='.5'/%3E%3Crect x='138.5' y='4' width='3' height='3.5' rx='.5'/%3E%3C/g%3E%3Cellipse cx='20' cy='12' rx='3.4' ry='4.6' fill='%23c0392b'/%3E%3Cellipse cx='60' cy='12' rx='3.4' ry='4.6' fill='%23e8c97a'/%3E%3Cellipse cx='100' cy='12' rx='3.4' ry='4.6' fill='%232e8b57'/%3E%3Cellipse cx='140' cy='12' rx='3.4' ry='4.6' fill='%23e8c97a'/%3E%3C/svg%3E") repeat-x;
-  animation:pisca 2.4s ease-in-out infinite}
-.natal .com-top + .com-header{padding-top:28px}
-@keyframes pisca{0%,100%{filter:brightness(1) saturate(1)}50%{filter:brightness(1.35) saturate(1.25) drop-shadow(0 0 3px rgba(232,201,122,.7))}}
-@media (prefers-reduced-motion:reduce){.natal .com-top::after{animation:none}}
-@media (max-width:600px){
-  .com-top{padding:12px 18px}
-  .com-top .com-header-logo{height:32px}
-  .com-top-link{font-size:12.5px}
-  .natal .natal-faixa{font-size:12.5px}
-  .natal-faixa .extra{display:none}
-}
 @media print{
-  .natal-faixa,.com-top-link,.com-top::after{display:none!important}
-  .com-top{padding:0 0 6px;border-bottom:none;background:none;justify-content:center}
-  .com-top .com-header-logo{height:28px!important}
-  .com-top + .com-header,.natal .com-top + .com-header{padding-top:0}
+  #pedido-sec{display:none!important}
+  .formas,.ter{grid-template-columns:1fr 1fr!important}
+  .ter li:last-child:nth-child(odd){grid-column:1/-1}
+  .formas{gap:8px}
+  .forma{background:none;padding:6px 10px;border-top-width:2px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .forma .eyebrow{font-size:7.5px}
+  .forma h3{font-size:12px;margin:1px 0 1px}
+  .forma-preco{font-size:13px}
+  .forma-preco small{font-size:9px}
+  .forma-pg{font-size:9px;margin:0 0 3px}
+  .forma ul{font-size:9.5px;gap:1px;margin:0}
+  .forma li::before{margin-top:5px;flex-basis:4px;height:4px}
+  .quem{font-size:9.5px;margin-top:4px}
+  .ter{gap:3px 10px}
+  .ter li{background:none;padding:3px 8px 3px 24px;font-size:10px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .ter li::before{left:6px;top:5px;width:13px;height:13px;background-size:10px}
+  .sozinho{padding:5px 10px;font-size:10.5px;margin-top:6px;border-width:1.5px;gap:8px}
+  .sozinho svg{flex-basis:14px;height:14px}
+  .passo{grid-template-columns:20px 1fr;gap:0 8px;padding-bottom:6px;break-inside:avoid}
+  .passo::before{display:none}
+  .passo-n{background:none!important;color:#000!important;border:1.5px solid var(--gold);width:20px;height:20px;font-size:11px}
+  .passo-body{border:none;border-left:1.5px solid var(--gold);border-radius:0;padding:0 0 0 8px}
+  .passo-t{font-size:11.5px;margin:1px 0 2px;color:#000}
+  .passo-body ol{font-size:10px;line-height:1.4;padding-left:15px}
+  .passo-body ol li+li{margin-top:0}
+  .passo-lead{font-size:9.5px;margin-bottom:2px}
+  .passo-dica{font-size:9.5px;line-height:1.35;margin-top:3px;padding-top:3px}
+  .passo-fim{font-size:10px;margin-top:3px}
+  .passo-senha{padding:4px 8px;font-size:9.5px;margin-top:4px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .passo-senha p+p{margin-top:2px}
+  .mail{background:none;padding:0;color:#000}
+  .mail::before{content:'“'}.mail::after{content:'”'}
+  .ui{background:none;color:#000;padding:0;font-size:9.5px}
+  .ui::before{content:'['}.ui::after{content:']'}
+  .senha{padding:4px 10px;margin-top:6px;break-inside:avoid}
+  .senha h3{font-size:10.5px;margin:0}
+  .senha ul{font-size:9.5px;padding-left:14px}
+  .junto{break-inside:avoid}
+  table.prob{font-size:9.5px;border:none}
+  table.prob th{background:none;color:#000;border-bottom:1.5px solid var(--gold);font-size:10px;padding:0 6px 2px 0}
+  table.prob td{padding:3px 6px 3px 0;line-height:1.35;border-top:1px solid #e6e2d8}
+  table.prob tr:nth-child(even) td{background:none}
+  .validade{padding:4px 10px;font-size:9.5px;margin-top:6px;gap:8px}
+  .validade b{font-size:12px}
 }
+
 </style>
 </head>
 <body>
-<div class="com-wrapper">
 
 <div class="natal-faixa" role="note"><b>Boas festas!</b> A Kluke deseja a você um Feliz Natal<span class="extra"> e um 2027 de bons negócios</span>.<span class="estrela" aria-hidden="true">✦</span></div>
-<div class="com-top">
-  <a href="https://link.kluke.com.br/" title="Página inicial da Kluke"><img class="com-header-logo" src="https://link.kluke.com.br/images/KlukeLogo-original.svg" alt="Kluke Serviços Contábeis"></a>
-  <a class="com-top-link" href="https://link.kluke.com.br/comunicados/">Todos os comunicados</a>
-</div>
-<div class="com-header">
-  <div class="com-header-rules">
-    <div class="com-firm-name">Kluke Serviços Contábeis e Econômicos</div>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="logo" href="https://link.kluke.com.br/" aria-label="Kluke Contabilidade — página inicial"><img src="https://link.kluke.com.br/images/KlukeLogo-original.svg" alt="Kluke Contabilidade"></a>
+    <nav class="nav" aria-label="Principal">
+      <a href="https://link.kluke.com.br/#sobre">Sobre</a>
+      <a class="atual" href="https://link.kluke.com.br/#servicos">Serviços</a>
+      <a href="https://link.kluke.com.br/comunicados/">Comunicados</a>
+      <a href="https://link.kluke.com.br/#links">Links úteis</a>
+      <a href="https://link.kluke.com.br/#contato">Contato</a>
+    </nav>
+    <a class="btn btn-navy" href="https://onvio.com.br/login/#/" target="_blank" rel="noopener">Área do cliente</a>
+    <button class="menu-btn" aria-label="Abrir menu" aria-expanded="false" onclick="var t=document.getElementById('top');var o=t.classList.toggle('open');this.setAttribute('aria-expanded',o)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
   </div>
-  <h1 class="com-title">Certificado Digital A1</h1>
-  <div class="com-subtitle">Como pedir e emitir, passo a passo</div>
-</div>
-<div class="com-gold-bar"></div>
+</header>
 
-<div class="doc-main">
-
-  <div class="com-intro"><span class="intro-h">Seu certificado digital, emitido pela Kluke.</span>O certificado A1 (<strong>e-CPF</strong> ou <strong>e-CNPJ</strong>) serve para emitir nota fiscal, entrar nos portais do governo e assinar documentos. Você <strong>pede aqui, paga por Pix</strong> e faz a identificação <strong>por vídeo</strong>, sem sair de casa. Se preferir, faz <strong>aqui no escritório</strong>.
-    <div class="intro-links"><a href="#formas">Quero pedir o meu</a><a href="#passos">Já pedi: ver os passos</a></div>
-  </div>
-
-  <h2 class="sec-h" id="formas">Duas formas de fazer</h2>
-  <div class="sec-sub">O certificado é o mesmo. Muda só onde você faz a identificação.</div>
-
-  <div class="formas">
-    <div class="forma">
-      <div class="forma-k">Por vídeo</div>
-      <div class="forma-t">Videoconferência</div>
-      <div class="forma-preco">R$ 150 <span>por Pix</span></div>
-      <ul>
-        <li>Pelo celular ou computador, sem sair de casa.</li>
-        <li><strong>Precisa ter CNH.</strong></li>
-        <li>Segunda a sexta, das 8h às 18h.</li>
-      </ul>
-      <button type="button" class="forma-btn" data-modo="video">Pedir por vídeo</button>
+<main>
+<div class="hero">
+  <div class="neve" aria-hidden="true"></div>
+  <div class="wrap">
+    <div>
+      <span class="eyebrow"><a href="https://link.kluke.com.br/#servicos">Serviços</a>&nbsp;·&nbsp;Certificado digital</span>
+      <h1>Certificado digital A1, <em>sem sair de casa</em></h1>
+      <p class="lead">O <strong>e-CPF</strong> ou <strong>e-CNPJ</strong> para emitir nota fiscal, entrar nos portais do governo e assinar documentos. Peça aqui, pague por Pix e faça a identificação por vídeo. Se preferir, venha ao escritório.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-gold" href="#formas">Pedir o meu certificado</a>
+        <a class="btn btn-line" href="#passos">Já pedi: ver os passos</a>
+      </div>
     </div>
-    <div class="forma">
-      <div class="forma-k">Presencial</div>
-      <div class="forma-t">Aqui no escritório</div>
-      <div class="forma-preco">R$ 170 <span>e-CPF</span> · R$ 240 <span>e-CNPJ</span></div>
-      <div class="forma-pg">Pago no escritório.</div>
+    <aside class="hero-card">
+      <div class="big">R$ 150<small>por vídeo</small></div>
+      <div class="sub">e-CPF ou e-CNPJ, pago por Pix</div>
+      <hr>
       <ul>
-        <li>Para quem <strong>não tem CNH</strong>.</li>
-        <li>Traga um documento com foto.</li>
-        <li>Com horário marcado. Av. Nereu Ramos, 64, Timbó.</li>
+        <li><span>No escritório: <b>R$ 170</b> o e-CPF e <b>R$ 240</b> o e-CNPJ</span></li>
+        <li>Vale 1 ano. A Kluke avisa quando for a hora de renovar.</li>
+        <li>A Kluke emite e ativa o certificado para você</li>
       </ul>
-      <button type="button" class="forma-btn" data-modo="presencial">Marcar no escritório</button>
-    </div>
+    </aside>
   </div>
-  <div class="quem">Quem faz é sempre <strong>o próprio titular</strong> ou, no e-CNPJ, <strong>o representante legal</strong> da empresa.</div>
+</div>
 
-  <div class="pedido" id="pedido">
-    <h2 class="sec-h">Peça o seu certificado</h2>
-    <div class="sec-sub">Preencha, pague o Pix e envie o pedido pelo WhatsApp. Depois é só seguir os <a href="#passos">quatro passos</a>.</div>
+<section id="formas" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Duas formas de fazer</span>
+      <h2>Por vídeo ou aqui no escritório</h2>
+      <p>O certificado é o mesmo. Muda só onde você faz a identificação.</p>
+    </div>
+    <div class="formas">
+      <div class="forma">
+        <span class="eyebrow">Por vídeo</span>
+        <h3>Videoconferência</h3>
+        <div class="forma-preco">R$ 150 <small>por Pix</small></div>
+        <div class="forma-pg">e-CPF ou e-CNPJ</div>
+        <ul>
+          <li><span>Pelo celular ou computador, sem sair de casa.</span></li>
+          <li><strong>Precisa ter CNH.</strong></li>
+          <li>Segunda a sexta, das 8h às 18h.</li>
+        </ul>
+        <button type="button" class="btn btn-navy forma-btn" data-modo="video">Pedir por vídeo</button>
+      </div>
+      <div class="forma">
+        <span class="eyebrow">Presencial</span>
+        <h3>Aqui no escritório</h3>
+        <div class="forma-preco">R$ 170 <small>e-CPF</small><span class="sep">·</span>R$ 240 <small>e-CNPJ</small></div>
+        <div class="forma-pg">Pago no escritório.</div>
+        <ul>
+          <li><span>Para quem <strong>não tem CNH</strong>.</span></li>
+          <li>Traga um documento com foto.</li>
+          <li>Com horário marcado. Av. Nereu Ramos, 64, Timbó.</li>
+        </ul>
+        <button type="button" class="btn btn-out forma-btn" data-modo="presencial">Marcar no escritório</button>
+      </div>
+    </div>
+    <p class="quem">Quem faz é sempre <strong>o próprio titular</strong> ou, no e-CNPJ, <strong>o representante legal</strong> da empresa.</p>
+  </div>
+</section>
+
+<section id="pedido-sec">
+  <div class="wrap estreito">
+    <div class="sec-head">
+      <span class="eyebrow">Pedido</span>
+      <h2>Peça o seu certificado</h2>
+      <p>Preencha e envie o pedido pelo WhatsApp. Na videoconferência, o Pix sai pronto aqui. Depois é só seguir os <a href="#passos">quatro passos</a>.</p>
+    </div>
+    <div class="pedido" id="pedido">
     <form class="pd-grid" id="pd-form" novalidate>
       <fieldset class="pd-tipo" id="pd-tipo">
         <legend>Para quem é o certificado?</legend>
@@ -443,7 +499,7 @@ table.prob td:first-child{width:38%;font-weight:600;color:var(--navy)}
       </div>
       <label class="pd-campo largo"><span id="pd-nome-t">Nome completo</span><input name="nome" autocomplete="name"></label>
       <label class="pd-campo">CPF<input name="cpf" inputmode="numeric" autocomplete="off" placeholder="000.000.000-00"><span class="pd-conf" id="pd-conf-cpf" aria-live="polite"></span></label>
-      <label class="pd-campo">E-mail<input name="email" type="email" autocomplete="email"></label>
+      <label class="pd-campo">E-mail<input name="email" type="email" autocomplete="email" autocapitalize="off" spellcheck="false"><span class="pd-conf" id="pd-conf-email" aria-live="polite"></span></label>
       <label class="pd-campo">Celular<input name="cel" type="tel" inputmode="tel" autocomplete="tel" placeholder="(47) 90000-0000"></label>
       <label class="pd-campo">Data de nascimento<input name="nasc" inputmode="numeric" autocomplete="bday" placeholder="dd/mm/aaaa"></label>
       <div class="pd-local">
@@ -457,7 +513,7 @@ table.prob td:first-child{width:38%;font-weight:600;color:var(--navy)}
       </div>
       <label class="pd-cnh" id="pd-cnh"><input type="checkbox" name="cnh"><span>Tenho <strong>CNH</strong>. <em>Sem CNH a videoconferência não funciona: escolha <strong>No escritório</strong>.</em></span></label>
       <div class="pd-msg" id="pd-msg" role="alert"></div>
-      <button class="pd-btn" type="submit" id="pd-btn">Gerar o Pix</button>
+      <button class="btn btn-navy pd-btn" type="submit" id="pd-btn">Gerar o Pix</button>
       <div class="pd-priv">Os dados não ficam guardados no site: vão só na mensagem que você mesmo envia pelo WhatsApp.</div>
     </form>
 
@@ -475,30 +531,42 @@ table.prob td:first-child{width:38%;font-weight:600;color:var(--navy)}
         <div class="pd-id" id="pd-id"></div>
       </div>
     </div>
+    </div>
   </div>
+</section>
 
-  <h2 class="sec-h">O que ter em mãos</h2>
-  <div class="sec-sub">Para a videoconferência.</div>
-
-  <ul class="ter">
-    <li><strong>CNH</strong></li>
-    <li><strong>Celular</strong> ou computador com câmera</li>
-    <li>Acesso ao seu <strong>e-mail e celular</strong> (chegam códigos de 6 números)</li>
-    <li><strong>Papel e caneta</strong> para anotar os códigos e a senha</li>
-    <li>Lugar <strong>silencioso e claro</strong>, sem boné nem óculos escuros</li>
-    <li>No e-CNPJ, o <strong>documento da empresa</strong> (MEI: CCMEI; Ltda: contrato social). Não tem? A Kluke envia.</li>
-  </ul>
-
-  <div class="alert alert-forte">
-    <span class="alert-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></span>
-    <div><strong>Faça sozinho.</strong> Ninguém pode ajudar nem ficar junto durante a chamada.</div>
+<section class="alt">
+  <div class="wrap estreito">
+    <div class="sec-head">
+      <span class="eyebrow">Antes da chamada</span>
+      <h2>O que ter em mãos</h2>
+      <p>Para a videoconferência.</p>
+    </div>
+    <ul class="ter">
+      <li><strong>CNH</strong></li>
+      <li><strong>Celular</strong> ou computador com câmera</li>
+      <li>Acesso ao seu <strong>e-mail e celular</strong> (chegam códigos de 6 números)</li>
+      <li><strong>Papel e caneta</strong> para anotar os códigos e a senha</li>
+      <li>Lugar <strong>silencioso e claro</strong>, sem boné nem óculos escuros</li>
+      <li>No e-CNPJ, o <strong>documento da empresa</strong> (MEI: CCMEI; Ltda: contrato social). Não tem? A Kluke envia.</li>
+    </ul>
+    <div class="sozinho">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+      <div><strong>Faça sozinho.</strong> Ninguém pode ajudar nem ficar junto durante a chamada.</div>
+    </div>
   </div>
+</section>
 
-  <h2 class="sec-h" id="passos">Os quatro passos</h2>
-  <div class="sec-sub">Depois do pedido, chegam e-mails. Siga um de cada vez.</div>
+<section id="passos">
+  <div class="wrap estreito">
+    <div class="sec-head">
+      <span class="eyebrow">Passo a passo</span>
+      <h2>Os quatro passos</h2>
+      <p>Depois do pedido, chegam e-mails. Siga um de cada vez.</p>
+      <button type="button" class="btn btn-out" onclick="window.print()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>Imprimir o passo a passo</button>
+    </div>
 
-  <div class="passos">
-
+    <div class="passos">
     <div class="passo">
       <div class="passo-n">1</div>
       <div class="passo-body">
@@ -557,21 +625,27 @@ table.prob td:first-child{width:38%;font-weight:600;color:var(--navy)}
       </div>
     </div>
 
+  
+    </div>
+
+    <div class="senha">
+      <h3>Guarde bem a senha</h3>
+      <ul>
+        <li>Ela <strong>não pode ser trocada nem recuperada</strong>.</li>
+        <li>Se esquecer, é preciso <strong>pagar um certificado novo</strong>.</li>
+      </ul>
+    </div>
   </div>
+</section>
 
-  <div class="senha">
-    <div class="senha-h">Guarde bem a senha</div>
-    <ul>
-      <li>Ela <strong>não pode ser trocada nem recuperada</strong>.</li>
-      <li>Se esquecer, é preciso <strong>pagar um certificado novo</strong>.</li>
-    </ul>
-  </div>
-
-  <div class="junto">
-  <h2 class="sec-h">Se algo der errado</h2>
-  <div class="sec-sub">Os casos mais comuns.</div>
-
-  <table class="prob">
+<section class="alt">
+  <div class="wrap estreito junto">
+    <div class="sec-head">
+      <span class="eyebrow">Ajuda</span>
+      <h2>Se algo der errado</h2>
+      <p>Os casos mais comuns.</p>
+    </div>
+    <table class="prob">
     <thead><tr><th>Problema</th><th>O que fazer</th></tr></thead>
     <tbody>
       <tr><td>Não chegou o e-mail</td><td>Olhe no spam. Se não estiver lá, avise a Kluke.</td></tr>
@@ -581,44 +655,40 @@ table.prob td:first-child{width:38%;font-weight:600;color:var(--navy)}
       <tr><td>A câmera não abre no computador</td><td>Faça pelo celular, abrindo o e-mail nele.</td></tr>
     </tbody>
   </table>
+    <div class="validade"><b>1 ano</b><span>É quanto vale o certificado. A Kluke avisa quando for a hora de renovar. Ficou com dúvida? <a href="https://wa.me/5547984321322" target="_blank" rel="noopener" style="color:var(--gold-text);font-weight:700">Chame a gente no WhatsApp.</a></span></div>
+    <p class="atualizado">Atualizado em 15/12/2026</p>
   </div>
+</section>
+</main>
 
-  <div class="com-obs">
-    <span class="com-obs-label">Validade</span>
-    O certificado vale <strong>1 ano</strong>. A Kluke avisa quando for a hora de renovar. Ficou com dúvida? Chame a gente no WhatsApp.
-  </div>
-
-</div>
-
-<div class="com-footer">
-  <a class="com-todos" href="https://link.kluke.com.br/comunicados/">Ver todos os comunicados</a>
-  <div class="com-footer-cols">
-    <div class="com-footer-col">
-      <div class="com-footer-h">Dúvidas? Fale conosco</div>
-      <a href="tel:4733820601">(47) 3382-0601</a>
-      <a href="tel:4733820767">(47) 3382-0767</a>
-      <a href="https://wa.me/5547984321322" target="_blank" rel="noopener">WhatsApp (47) 98432-1322</a>
-    </div>
-    <div class="com-footer-col">
-      <div class="com-footer-h">Endereço</div>
-      <a href="https://maps.app.goo.gl/BLgMuJf6wUEH9B5c6" target="_blank" rel="noopener"><span class="addr-p">Av. Nereu Ramos, 64</span><span class="addr-p">Timbó — Santa Catarina</span></a>
-    </div>
-    <div class="com-footer-col">
-      <div class="com-footer-h">Acompanhe</div>
-      <div class="com-footer-social">
-        <a href="https://www.instagram.com/klukecontabil/" target="_blank" rel="noopener" aria-label="Instagram da Kluke"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.5" y2="6.5"/></svg></a>
-        <a href="https://www.facebook.com/klukecontabilidade" target="_blank" rel="noopener" aria-label="Facebook da Kluke"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
-        <a href="https://www.kluke.com.br" target="_blank" rel="noopener" aria-label="Site da Kluke"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></a>
+<footer>
+  <div class="wrap">
+    <div class="ft">
+      <div>
+        <img src="https://link.kluke.com.br/images/KlukeLogoClaro.svg" alt="Kluke Contabilidade">
+        <div>Escritório de contabilidade em Timbó-SC desde 1983.</div>
+        <div class="social">
+          <a href="https://www.instagram.com/klukecontabil/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+          <a href="https://www.facebook.com/klukecontabilidade" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8.5V6.8c0-.8.5-1 1-1h2V2.5h-2.8C11.1 2.5 10.5 4.7 10.5 6v2.5H8V12h2.5v9.5H14V12h2.7l.4-3.5z"/></svg></a>
+        </div>
       </div>
+      <div><h4>Navegue</h4><ul><li><a href="https://link.kluke.com.br/">Página inicial</a></li><li><a href="https://link.kluke.com.br/#servicos">Serviços</a></li><li><a href="https://link.kluke.com.br/comunicados/">Comunicados</a></li><li><a href="https://link.kluke.com.br/#links">Links úteis</a></li><li><a href="https://link.kluke.com.br/#contato">Contato</a></li></ul></div>
+      <div><h4>Fale com a gente</h4><ul><li><a href="tel:+554733820601">(47) 3382-0601</a></li><li><a href="tel:+554733820767">(47) 3382-0767</a></li><li><a href="https://wa.me/5547984321322" target="_blank" rel="noopener">WhatsApp (47) 98432-1322</a></li></ul></div>
+      <div><h4>Endereço</h4><ul><li><a href="https://maps.app.goo.gl/BLgMuJf6wUEH9B5c6" target="_blank" rel="noopener">Av. Nereu Ramos, 64 — sala 06</a></li><li>Timbó — Santa Catarina</li><li>Seg. a sex., 8h–12h · 13h30–17h30</li></ul></div>
+    </div>
+    <div class="ft-print">Kluke Contabilidade · (47) 3382-0601 · WhatsApp (47) 98432-1322 · Av. Nereu Ramos, 64 — sala 06, Timbó-SC</div>
+    <div class="ft-fine">
+      <span>© 2026 Kluke Serviços Contábeis e Econômicos Ltda · CNPJ 76.860.386/0001-73 · CRC-SC 1081</span>
+      <a href="https://link.kluke.com.br/comunicados/">Todos os comunicados</a>
     </div>
   </div>
-  <div class="com-footer-fine">
-    © 2026 Kluke Serviços Contábeis e Econômicos Ltda &nbsp;·&nbsp; CNPJ 76.860.386/0001-73 &nbsp;·&nbsp; CRC-SC 1081<br>
-    Atualizado em 15/12/2026
-  </div>
-</div>
-</div>
-<button class="btn-print" onclick="window.print()"><svg style="width:16px;height:16px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>Imprimir</button>
+</footer>
+
+<nav class="barra-cel" aria-label="Contato rápido">
+  <a class="ligar" href="tel:+554733820601"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Ligar</a>
+  <a class="zap" href="https://wa.me/5547984321322" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>WhatsApp</a>
+</nav>
+<a class="wa-float" href="https://wa.me/5547984321322" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></a>
 <script>
 /* Pedido do certificado com Pix (BR Code estático, padrão do Banco Central).
    Com chave 'PIX-PENDENTE' a página não mostra QR: monta só o pedido, e o
@@ -697,6 +767,43 @@ table.prob td:first-child{width:38%;font-weight:600;color:var(--navy)}
   confere(f.cpf, $('pd-conf-cpf'), so, 11, cpfOk, 'CPF');
   confere(f.cnpj, $('pd-conf-cnpj'), alnum, 14, cnpjOk, 'CNPJ');
 
+  // E-mail: formato válido e erros comuns de digitação no domínio (o código chega por e-mail).
+  function emailOk(v){
+    return /^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/.test(v) && !/\.\.|^\.|\.@|@-|-\./.test(v);
+  }
+  var DOM_ERRADO = {
+    'gmail.con':'gmail.com','gmail.co':'gmail.com','gmail.cm':'gmail.com','gmail.om':'gmail.com','gmail.com.br':'gmail.com',
+    'gmal.com':'gmail.com','gmial.com':'gmail.com','gamil.com':'gmail.com','gnail.com':'gmail.com','gmail.comm':'gmail.com','gmaill.com':'gmail.com','gmai.com':'gmail.com',
+    'hotmail.con':'hotmail.com','hotmail.co':'hotmail.com','hotmal.com':'hotmail.com','hotmial.com':'hotmail.com','hotmai.com':'hotmail.com','hotamil.com':'hotmail.com','hotmail.com.b':'hotmail.com.br',
+    'outlook.con':'outlook.com','outlok.com':'outlook.com','outloo.com':'outlook.com','outlook.co':'outlook.com',
+    'yahoo.con':'yahoo.com','yaho.com.br':'yahoo.com.br','yahoo.com.b':'yahoo.com.br','yahho.com.br':'yahoo.com.br',
+    'icloud.con':'icloud.com','iclod.com':'icloud.com','icoud.com':'icloud.com',
+    'live.con':'live.com','uol.con.br':'uol.com.br','bol.con.br':'bol.com.br','terra.con.br':'terra.com.br'
+  };
+  (function(){
+    var out = $('pd-conf-email'), el = f.email;
+    function limpa(){ out.textContent = ''; out.className = 'pd-conf'; el.classList.remove('erro'); }
+    el.addEventListener('input', limpa);
+    el.addEventListener('blur', function(){
+      var v = el.value.trim().replace(/\s+/g, '');
+      if (v !== el.value) el.value = v;
+      if (!v) return limpa();
+      var dom = v.split('@')[1] || '', certo = DOM_ERRADO[dom.toLowerCase()];
+      if (certo){
+        var novo = v.split('@')[0] + '@' + certo;
+        out.className = 'pd-conf ruim'; el.classList.add('erro');
+        out.innerHTML = 'Você quis dizer <b></b>? <button type="button" class="pd-usar">Corrigir</button>';
+        out.querySelector('b').textContent = novo;
+        out.querySelector('button').onclick = function(){ el.value = novo; invalida(); limpa(); out.textContent = 'E-mail correto ✓'; out.className = 'pd-conf bom'; };
+        return;
+      }
+      var bom = emailOk(v);
+      out.textContent = bom ? 'E-mail correto ✓' : 'E-mail incorreto: confira (exemplo: nome@gmail.com)';
+      out.className = 'pd-conf ' + (bom ? 'bom' : 'ruim');
+      el.classList.toggle('erro', !bom);
+    });
+  })();
+
   function dataOk(v){
     var m = /^(\d\d)\/(\d\d)\/(\d{4})$/.exec(v); if (!m) return false;
     var d = new Date(+m[3], m[2] - 1, +m[1]);
@@ -717,6 +824,15 @@ table.prob td:first-child{width:38%;font-weight:600;color:var(--navy)}
   }
   Array.prototype.forEach.call(f.querySelectorAll('input[type=radio]'), function(r){ r.addEventListener('change', atualiza); });
   atualiza();
+  // Mudou algum dado depois de gerar? Esconde o Pix e a mensagem antigos, para não
+  // seguir um pedido com dado velho.
+  function invalida(){
+    if ($('pd-res').hidden) return;
+    $('pd-res').hidden = true;
+    $('pd-msg').textContent = 'Você alterou os dados: clique em ' + $('pd-btn').textContent + ' de novo.';
+  }
+  f.addEventListener('input', invalida);
+  f.addEventListener('change', invalida);
 
   // Botões dos cartões "Duas formas de fazer": marcam o atendimento e levam ao formulário.
   Array.prototype.forEach.call(document.querySelectorAll('.forma-btn'), function(b){
@@ -754,7 +870,9 @@ table.prob td:first-child{width:38%;font-weight:600;color:var(--navy)}
     if (window.qrcode) return pronto();
     var s = document.createElement('script');
     s.src = (location.protocol === 'file:' ? '' : '/') + 'comum/qrcode.js?v=1';
-    s.onload = pronto; document.head.appendChild(s);
+    s.onload = pronto;
+    s.onerror = function(){ $('pd-qr').hidden = true; };   // sem QR, o Copia e Cola continua valendo
+    document.head.appendChild(s);
   }
 
   f.addEventListener('submit', function(e){
@@ -771,7 +889,7 @@ table.prob td:first-child{width:38%;font-weight:600;color:var(--navy)}
     exige(f.nome, f.nome.value.trim().split(/\s+/).length > 1, 'nome completo');
     exige(f.cpf, cpfOk(so(f.cpf.value)), 'CPF');
     exige(f.nasc, dataOk(f.nasc.value), 'data de nascimento');
-    exige(f.email, /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.value.trim()), 'e-mail');
+    exige(f.email, emailOk(f.email.value.trim()) && !DOM_ERRADO[(f.email.value.trim().split('@')[1] || '').toLowerCase()], 'e-mail');
     exige(f.cel, so(f.cel.value).length >= 10, 'celular');
     exige(f.mun, f.mun.value.trim().length > 1, 'município');
     if (modo() === 'video') exige($('pd-cnh'), f.cnh.checked, 'a CNH (sem ela, escolha No escritório)');
@@ -830,12 +948,14 @@ table.prob td:first-child{width:38%;font-weight:600;color:var(--navy)}
     var b = this, c = $('pd-copia');
     c.select();
     (navigator.clipboard ? navigator.clipboard.writeText(c.value) : Promise.reject())
-      .catch(function(){ document.execCommand('copy'); })
-      .then(function(){ b.textContent = 'Copiado'; setTimeout(function(){ b.textContent = 'Copiar'; }, 2000); });
+      .catch(function(){ if (!document.execCommand('copy')) throw 0; })
+      .then(function(){ b.textContent = 'Copiado'; }, function(){ b.textContent = 'Copie o código acima'; })
+      .then(function(){ setTimeout(function(){ b.textContent = 'Copiar'; }, 2500); });
   });
 })();
 </script>
 <script>
+document.querySelectorAll('.nav a').forEach(function(a){a.addEventListener('click',function(){document.getElementById('top').classList.remove('open')})});
 /* E-mail montado só no navegador: no HTML não há nenhum endereço completo,
    para os robôs que coletam e-mails para spam não acharem. */
 Array.prototype.forEach.call(document.querySelectorAll('a.em'), function(a){

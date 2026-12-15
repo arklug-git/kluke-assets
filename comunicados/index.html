@@ -37,6 +37,7 @@ body{background:#e8e4de;font-family:'Source Sans 3',sans-serif;min-height:100vh}
 
 .doc-main{padding:26px 30px 44px}
 .com-intro{background:#fff;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;padding:14px 20px;margin-bottom:22px;font-size:14px;color:var(--muted);line-height:1.65}
+.com-intro a{color:var(--gold-text);font-weight:600}
 .com-intro strong{color:var(--navy)}
 
 /* ─── Busca e filtros ───
@@ -214,7 +215,7 @@ body{background:#e8e4de;font-family:'Source Sans 3',sans-serif;min-height:100vh}
 
 <div class="doc-main">
 
-  <div class="com-intro">Aqui estão os <strong>comunicados, guias e ferramentas</strong> que publicamos para os nossos clientes, do mais recente ao mais antigo. Procure pelo assunto ou escolha um tema.</div>
+  <div class="com-intro">Aqui estão os <strong>comunicados, guias e ferramentas</strong> que publicamos para os nossos clientes, do mais recente ao mais antigo. Procure pelo assunto ou escolha um tema. Procurando o <a href="https://link.kluke.com.br/certificado/">certificado digital</a>, a <a href="https://link.kluke.com.br/registro/">abertura de empresa</a> ou a <a href="https://link.kluke.com.br/ir/">lista do Imposto de Renda</a>? Estão nos serviços da Kluke.</div>
 
   <div id="app" hidden>
     <div class="busca">
@@ -359,12 +360,6 @@ body{background:#e8e4de;font-family:'Source Sans 3',sans-serif;min-height:100vh}
       file: 'comunicado-cronograma-dfe-ibs-cbs-v2.html', slug: 'ibs-cbs/',
       data: '2026-12-11', evento: 'atualizado' },
 
-    { titulo: 'Registro de empresas', tipo: 'Checklist',
-      resumo: 'O que reunir e o que decidir para abrir a sua empresa: documentos pessoais, dados do imóvel e as definições do contrato social.',
-      temas: ['Abrir empresa'],
-      chaves: 'abertura abrir empresa cnpj contrato social junta comercial constituicao registro',
-      file: 'registro-v3.html', slug: 'registro/',
-      data: '2026-08-04', evento: 'emitido' },
 
     { titulo: 'Nova regra para notas de crédito e débito na NF-e', tipo: 'Comunicado',
       resumo: 'Grupos tributários permitidos no XML das notas de crédito (finalidade 5) e de débito (finalidade 6).',
@@ -378,20 +373,6 @@ body{background:#e8e4de;font-family:'Source Sans 3',sans-serif;min-height:100vh}
       temas: ['Notas fiscais'],
       chaves: 'nfe nf-e nota fiscal credito debito xml finalidade tabela guia',
       file: 'guia-nfe-credito-debito.html', slug: null,
-      data: null },
-
-    { titulo: 'Certificado digital A1', tipo: 'Passo a passo',
-      resumo: 'Emita o seu certificado digital A1 (e-CPF ou e-CNPJ) com a Kluke, sem sair de casa: o que preparar, os quatro passos e o que fazer se algo der errado.',
-      temas: ['Certificado digital'],
-      chaves: 'certificado digital a1 ecpf e-cpf ecnpj e-cnpj videoconferencia video soluti dominio emissao senha biometria renovacao',
-      file: 'certificado-digital-a1.html', slug: 'certificado/',
-      data: '2026-12-14', evento: 'atualizado' },
-
-    { titulo: 'Documentos para o Imposto de Renda', tipo: 'Checklist',
-      resumo: 'Os documentos necessários para a declaração de Imposto de Renda Pessoa Física, ano-base 2026 (exercício 2027).',
-      temas: ['Imposto de Renda'],
-      chaves: 'ir irpf declaracao imposto de renda pessoa fisica documentos restituicao',
-      file: 'ir2026.html', slug: 'ir/',
       data: null }
   ];
 

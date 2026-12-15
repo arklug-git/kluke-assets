@@ -122,17 +122,6 @@ window.KLUKE_CATALOGO = [
   "evento": "atualizado"
  },
  {
-  "titulo": "Registro de empresas",
-  "tipo": "Checklist",
-  "resumo": "O que reunir e o que decidir para abrir a sua empresa: documentos pessoais, dados do imóvel e as definições do contrato social.",
-  "temas": [
-   "Abrir empresa"
-  ],
-  "slug": "registro/",
-  "data": "2026-08-04",
-  "evento": "emitido"
- },
- {
   "titulo": "Nova regra para notas de crédito e débito na NF-e",
   "tipo": "Comunicado",
   "resumo": "Grupos tributários permitidos no XML das notas de crédito (finalidade 5) e de débito (finalidade 6).",
@@ -140,27 +129,6 @@ window.KLUKE_CATALOGO = [
    "Notas fiscais"
   ],
   "slug": "guia-nfe/",
-  "data": null
- },
- {
-  "titulo": "Certificado digital A1",
-  "tipo": "Passo a passo",
-  "resumo": "Emita o seu certificado digital A1 (e-CPF ou e-CNPJ) com a Kluke, sem sair de casa: o que preparar, os quatro passos e o que fazer se algo der errado.",
-  "temas": [
-   "Certificado digital"
-  ],
-  "slug": "certificado/",
-  "data": "2026-12-14",
-  "evento": "atualizado"
- },
- {
-  "titulo": "Documentos para o Imposto de Renda",
-  "tipo": "Checklist",
-  "resumo": "Os documentos necessários para a declaração de Imposto de Renda Pessoa Física, ano-base 2026 (exercício 2027).",
-  "temas": [
-   "Imposto de Renda"
-  ],
-  "slug": "ir/",
   "data": null
  }
 ];
