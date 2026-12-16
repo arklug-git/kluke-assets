@@ -1,4 +1,4 @@
-// Gerado pelo publica.js a partir do CATALOGO do index.html. Não editar.
+// Gerado pelo SiteKluke/monta.js a partir do CATALOGO do GeraComunicado/index.html. Não editar.
 window.KLUKE_CATALOGO = [
  {
   "titulo": "Holding patrimonial em 2027: ainda vale a pena?",

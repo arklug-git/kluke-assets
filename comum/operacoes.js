@@ -304,17 +304,17 @@ window.KLUKE_OPERACOES = (function () {
   var REGIMES = {
     sn:  { n: 'Simples Nacional ou MEI',
            nota: 'No ICMS vai o <b>CSOSN</b>. O IBS e a CBS são pagos dentro da guia do Simples (DAS) e <b>não são preenchidos na nota em 2026</b>. ' +
-                 'Na NF-e e na NFC-e do Simples eles passam a ser obrigatórios em <b>01/03/2027</b> (Ato Conjunto RFB/CGIBS nº 7/2026); o MEI continua sem preencher. <a href="https://link.kluke.com.br/simples-ibs-cbs-nota/" target="_blank" rel="noopener">Veja como preencher em 2027</a>.' },
+                 'Na NF-e e na NFC-e do Simples eles passam a ser obrigatórios em <b>01/03/2027</b> (Ato Conjunto RFB/CGIBS nº 7/2026); o MEI continua sem preencher. <a href="https://www.kluke.com.br/simples-ibs-cbs-nota/" target="_blank" rel="noopener">Veja como preencher em 2027</a>.' },
     hib: { n: 'Simples com IBS e CBS por fora',
            nota: 'Vale para quem optou por pagar o IBS e a CBS fora do Simples: <b>o imposto por fora começa em 01/01/2027</b> (opção até 30/10/2026). ' +
                  'Na NF-e e na NFC-e o destaque só é obrigatório em <b>01/03/2027</b>, mas recomendamos destacar desde janeiro: o imposto já é devido, e o cliente empresa precisa dele na nota para o crédito. ' +
-                 'Na nota vão o <b>CSOSN</b> no ICMS e o <b>IBS e a CBS destacados</b>, com CST e cClassTrib desta consulta. Até 31/12/2026 a nota segue como a do Simples. <a href="https://link.kluke.com.br/simples-ibs-cbs-nota/" target="_blank" rel="noopener">Veja como preencher em 2027</a>.' },
+                 'Na nota vão o <b>CSOSN</b> no ICMS e o <b>IBS e a CBS destacados</b>, com CST e cClassTrib desta consulta. Até 31/12/2026 a nota segue como a do Simples. <a href="https://www.kluke.com.br/simples-ibs-cbs-nota/" target="_blank" rel="noopener">Veja como preencher em 2027</a>.' },
     rn:  { n: 'Lucro Presumido ou Lucro Real',
            nota: 'Na nota vão o <b>IBS e a CBS</b> com CST e cClassTrib desta consulta, obrigatórios desde 03/08/2026. ' +
                  'O <b>ICMS, o PIS/COFINS e o IPI</b> dependem do produto, do estado e da tributação da sua empresa: <b>configuramos caso a caso</b>.' }
   };
   var IBS_SIMPLES = '<b>Não preencha o IBS e a CBS em 2026.</b> No Simples eles são pagos dentro da guia (DAS). ' +
-                    'Na NF-e e na NFC-e o preenchimento passa a ser obrigatório em 01/03/2027, menos para o MEI: <a href="https://link.kluke.com.br/simples-ibs-cbs-nota/" target="_blank" rel="noopener">veja como</a>.';
+                    'Na NF-e e na NFC-e o preenchimento passa a ser obrigatório em 01/03/2027, menos para o MEI: <a href="https://www.kluke.com.br/simples-ibs-cbs-nota/" target="_blank" rel="noopener">veja como</a>.';
 
   /* ─── Nome de balcão de cada classificação que aparece em NCM ───
      O nome oficial ("Vendas de produtos destinados à alimentação humana
