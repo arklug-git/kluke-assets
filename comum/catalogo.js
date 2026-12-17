@@ -1,6 +1,17 @@
 // Gerado pelo SiteKluke/monta.js a partir do CATALOGO do GeraComunicado/index.html. Não editar.
 window.KLUKE_CATALOGO = [
  {
+  "titulo": "Escala 5x2: 42 horas e duas folgas por semana",
+  "tipo": "Comunicado",
+  "resumo": "O fim da escala 6x1 já vale: desde 16/12/2026, no máximo 42 horas por semana e duas folgas remuneradas, sem reduzir salário; 40 horas em dezembro de 2027. As datas, como montar a escala e o que fazer agora.",
+  "temas": [
+   "Trabalhista"
+  ],
+  "slug": "escala-5x2/",
+  "data": "2026-12-17",
+  "evento": "emitido"
+ },
+ {
   "titulo": "Venda para entrega futura com pagamento antecipado",
   "tipo": "Comunicado",
   "resumo": "A partir de 2027, cada pagamento recebido antes da entrega pede uma nota de débito própria (5922), e no Simples ela entra no DAS do mês da emissão. As duas notas, exemplos e o que fazer agora.",
