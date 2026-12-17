@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<script>(function(){var d=new Date(),m=d.getMonth(),n=d.getDate();if((m===11&&n>=1)||(m===0&&n<=6))document.documentElement.classList.add('natal');})();</script>
+<script>(function(){var d=new Date(),m=d.getMonth(),n=d.getDate(),h=document.documentElement;if((m===11&&n>=1)||(m===0&&n<=6))h.classList.add('natal');if(d<new Date(2027,0,4)){h.classList.add('ferias');if(d>=new Date(2026,11,22))h.classList.add('ferias-agora');}})();</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Escala 5x2: 42 horas e duas folgas por semana — Kluke Serviços Contábeis</title>
@@ -279,6 +279,7 @@ code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.92em;
 .com-top + .com-header{padding-top:18px}
 .com-top + .com-header .com-header-rules{margin-top:0}
 .natal-faixa{display:none}
+.nf-ferias{display:none}.ferias .nf-saud{display:none}.ferias .nf-ferias{display:inline}
 .natal .natal-faixa{display:block;background:#173d2f;color:#f3e7c4;text-align:center;font-size:13.5px;font-weight:600;letter-spacing:.02em;padding:8px 16px;line-height:1.35}
 .natal-faixa b{font-family:'Playfair Display',Georgia,serif;font-weight:700;color:var(--gold-light);font-size:15px;margin-right:6px}
 .natal-faixa .estrela{color:var(--gold-light);margin:0 8px}
@@ -330,7 +331,7 @@ code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.92em;
 <body>
 <div class="com-wrapper">
 
-<div class="natal-faixa" role="note"><b>Boas festas!</b> A Kluke deseja a você um Feliz Natal<span class="extra"> e um 2027 de bons negócios</span>.<span class="estrela" aria-hidden="true">✦</span></div>
+<div class="natal-faixa" role="note"><b>Boas festas!</b> <span class="nf-saud">A Kluke deseja a você um Feliz Natal<span class="extra"> e um 2027 de bons negócios</span>.</span><span class="nf-ferias">Férias coletivas de 22/12 a 3/1. Voltamos na segunda, 4/1.</span><span class="estrela" aria-hidden="true">✦</span></div>
 <div class="com-top">
   <a href="https://www.kluke.com.br/" title="Página inicial da Kluke"><img class="com-header-logo" src="https://www.kluke.com.br/images/KlukeLogo-original.svg" alt="Kluke Serviços Contábeis"></a>
   <a class="com-top-link" href="https://www.kluke.com.br/comunicados/">Todos os comunicados</a>

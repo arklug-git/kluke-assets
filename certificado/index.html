@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<script>(function(){var d=new Date(),m=d.getMonth(),n=d.getDate();if((m===11&&n>=1)||(m===0&&n<=6))document.documentElement.classList.add('natal');})();</script>
+<script>(function(){var d=new Date(),m=d.getMonth(),n=d.getDate(),h=document.documentElement;if((m===11&&n>=1)||(m===0&&n<=6))h.classList.add('natal');if(d<new Date(2027,0,4)){h.classList.add('ferias');if(d>=new Date(2026,11,22))h.classList.add('ferias-agora');}})();</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Certificado digital A1 — Kluke Contabilidade, Timbó-SC</title>
@@ -150,6 +150,7 @@ footer{background:var(--navy);color:#c5cede;padding:56px 0 26px;font-size:15.5px
 
 /* ─── Natal: só de 1º/12 a 6/1, como na página inicial ─── */
 .natal-faixa{display:none}
+.nf-ferias{display:none}.ferias .nf-saud{display:none}.ferias .nf-ferias{display:inline}
 .natal .natal-faixa{display:block;background:#173d2f;color:#f3e7c4;text-align:center;font-size:14px;font-weight:600;letter-spacing:.02em;padding:8px 16px;line-height:1.35}
 .natal-faixa b{font-family:'Playfair Display',Georgia,serif;font-weight:700;color:var(--gold-light);font-size:15.5px;margin-right:6px}
 .natal-faixa .estrela{color:var(--gold-light);margin:0 8px}
@@ -257,6 +258,7 @@ footer{background:var(--navy);color:#c5cede;padding:56px 0 26px;font-size:15.5px
 .pd-conf.bom{color:#1f7a4d}
 .pd-conf.ruim{color:#b3261e}
 .pd-usar{font:inherit;font-size:13px;font-weight:700;color:var(--navy);background:var(--gold-light);border:0;border-radius:4px;padding:1px 9px;margin-left:4px;cursor:pointer}
+.so-ferias{display:none}.ferias-agora .so-ferias{display:block}.ferias-agora .so-normal{display:none}
 .pd-msg{grid-column:1/-1;font-size:15px;font-weight:600;color:#b3261e}
 .pd-msg:empty{display:none}
 .pd-btn{grid-column:1/-1;justify-self:start;font-size:17px;padding:14px 30px}
@@ -396,7 +398,7 @@ footer{background:var(--navy);color:#c5cede;padding:56px 0 26px;font-size:15.5px
 </head>
 <body>
 
-<div class="natal-faixa" role="note"><b>Boas festas!</b> A Kluke deseja a você um Feliz Natal<span class="extra"> e um 2027 de bons negócios</span>.<span class="estrela" aria-hidden="true">✦</span></div>
+<div class="natal-faixa" role="note"><b>Boas festas!</b> <span class="nf-saud">A Kluke deseja a você um Feliz Natal<span class="extra"> e um 2027 de bons negócios</span>.</span><span class="nf-ferias">Férias coletivas de 22/12 a 3/1. Voltamos na segunda, 4/1.</span><span class="estrela" aria-hidden="true">✦</span></div>
 <header class="top" id="top">
   <div class="wrap">
     <a class="logo" href="https://www.kluke.com.br/" aria-label="Kluke Contabilidade — página inicial"><img src="https://www.kluke.com.br/images/KlukeLogo-original.svg" alt="Kluke Contabilidade"></a>
@@ -456,7 +458,8 @@ footer{background:var(--navy);color:#c5cede;padding:56px 0 26px;font-size:15.5px
     <div class="sec-head">
       <span class="eyebrow">Pedido</span>
       <h2>Peça o seu certificado</h2>
-      <p>Preencha e envie pelo WhatsApp. Na videoconferência, o Pix sai pronto aqui.</p>
+      <p class="so-normal">Preencha e envie pelo WhatsApp. Na videoconferência, o Pix sai pronto aqui.</p>
+      <p class="so-ferias">Preencha e envie pelo WhatsApp. <strong>Estamos em férias coletivas até 3/1.</strong> Na segunda, 4/1, respondemos os pedidos por ordem de chegada, com os dados para o pagamento.</p>
     </div>
     <div class="pedido-grid">
       <div class="pedido" id="pedido">
@@ -706,7 +709,10 @@ footer{background:var(--navy);color:#c5cede;padding:56px 0 26px;font-size:15.5px
 
   var f = document.getElementById('pd-form'), $ = function(id){ return document.getElementById(id); };
   var so = function(v){ return (v || '').replace(/\D/g, ''); };
-  var pronto = PIX.chave && PIX.chave !== 'PIX-PENDENTE';
+  // Férias coletivas (22/12/2026 a 3/1/2027, classe posta pelo script do <head>):
+  // sem Pix, para ninguém pagar e ficar esperando. Volta sozinho em 4/1.
+  var FERIAS = document.documentElement.classList.contains('ferias-agora');
+  var pronto = PIX.chave && PIX.chave !== 'PIX-PENDENTE' && !FERIAS;
 
   function mascara(el, fmt){
     el.addEventListener('input', function(){
@@ -960,6 +966,8 @@ footer{background:var(--navy);color:#c5cede;padding:56px 0 26px;font-size:15.5px
     $('pd-res').style.gridTemplateColumns = comPix ? '' : '1fr';
     $('pd-li-zap').innerHTML = comPix
       ? 'Envie o pedido e, na mesma conversa, o <strong>comprovante do Pix</strong>:'
+      : FERIAS ? 'Envie o pedido pelo WhatsApp. <strong>Estamos em férias coletivas até 3/1.</strong> Na segunda, 4/1, respondemos ' +
+                 (video ? 'com os dados para o pagamento de R$ 150.' : 'para combinar o horário. O pagamento de R$ ' + valor + ' é feito aqui no escritório.')
       : video ? 'Envie o pedido pelo WhatsApp. Respondemos com os dados para o pagamento de R$ 150.'
               : 'Envie o pedido pelo WhatsApp para combinarmos o horário. O pagamento de R$ ' + valor + ' é feito aqui no escritório.';
     $('pd-res-t').textContent = comPix ? 'Pague R$ 150 pelo Pix' : 'Pedido pronto';

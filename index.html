@@ -11,7 +11,7 @@
 <meta property="og:title" content="Kluke Contabilidade — Timbó-SC">
 <meta property="og:description" content="Contabilidade em Timbó e região desde 1983.">
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
-<script>(function(){var d=new Date(),m=d.getMonth(),n=d.getDate();if((m===11&&n>=1)||(m===0&&n<=6))document.documentElement.classList.add('natal');})();</script>
+<script>(function(){var d=new Date(),m=d.getMonth(),n=d.getDate(),h=document.documentElement;if((m===11&&n>=1)||(m===0&&n<=6))h.classList.add('natal');if(d<new Date(2027,0,4)){h.classList.add('ferias');if(d>=new Date(2026,11,22))h.classList.add('ferias-agora');}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
@@ -201,6 +201,7 @@ footer{background:var(--navy);color:#c5cede;padding:56px 0 26px;font-size:15.5px
    oficial (KlukeLogo-original.svg: no site o KlukeLogo.svg é a
    versão de Natal dos comunicados). */
 .natal-faixa{display:none}
+.nf-ferias{display:none}.ferias .nf-saud{display:none}.ferias .nf-ferias{display:inline}
 .natal .natal-faixa{display:block;background:#173d2f;color:#f3e7c4;text-align:center;font-size:14px;font-weight:600;letter-spacing:.02em;padding:8px 16px;line-height:1.35}
 .natal-faixa b{font-family:'Playfair Display',Georgia,serif;font-weight:700;color:var(--gold-light);font-size:15.5px;margin-right:6px}
 .natal-faixa .estrela{color:var(--gold-light);margin:0 8px}
@@ -221,7 +222,7 @@ footer{background:var(--navy);color:#c5cede;padding:56px 0 26px;font-size:15.5px
 </head>
 <body>
 
-<div class="natal-faixa" role="note"><b>Boas festas!</b> A Kluke deseja a você um Feliz Natal<span class="extra"> e um 2027 de bons negócios</span>.<span class="estrela" aria-hidden="true">✦</span></div>
+<div class="natal-faixa" role="note"><b>Boas festas!</b> <span class="nf-saud">A Kluke deseja a você um Feliz Natal<span class="extra"> e um 2027 de bons negócios</span>.</span><span class="nf-ferias">Férias coletivas de 22/12 a 3/1. Voltamos na segunda, 4/1.</span><span class="estrela" aria-hidden="true">✦</span></div>
 <header class="top" id="top">
   <div class="wrap">
     <a class="logo" href="#inicio" aria-label="Kluke Contabilidade — início"><img src="images/KlukeLogo-original.svg" alt="Kluke Contabilidade"></a>
