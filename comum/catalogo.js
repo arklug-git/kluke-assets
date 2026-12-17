@@ -1,6 +1,19 @@
 // Gerado pelo SiteKluke/monta.js a partir do CATALOGO do GeraComunicado/index.html. Não editar.
 window.KLUKE_CATALOGO = [
  {
+  "titulo": "Venda para entrega futura com pagamento antecipado",
+  "tipo": "Comunicado",
+  "resumo": "A partir de 2027, cada pagamento recebido antes da entrega pede uma nota de débito própria (5922), e no Simples ela entra no DAS do mês da emissão. As duas notas, exemplos e o que fazer agora.",
+  "temas": [
+   "Reforma Tributária",
+   "Simples Nacional",
+   "Notas fiscais"
+  ],
+  "slug": "entrega-futura/",
+  "data": "2026-12-17",
+  "evento": "emitido"
+ },
+ {
   "titulo": "Holding patrimonial em 2027: ainda vale a pena?",
   "tipo": "Comunicado",
   "resumo": "O que mudou para a administradora de bens: ITCMD das quotas a valor de mercado, IR nos dividendos acima de R$ 50 mil, ITBI na integralização e IBS/CBS no aluguel. Quando ainda vale e o que trazer para a conversa.",
