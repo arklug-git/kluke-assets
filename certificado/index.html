@@ -263,9 +263,23 @@ footer{background:var(--navy);color:#c5cede;padding:56px 0 26px;font-size:15.5px
 .pd-msg:empty{display:none}
 .pd-btn{grid-column:1/-1;justify-self:start;font-size:17px;padding:14px 30px}
 .pd-priv{grid-column:1/-1;font-size:13.5px;color:var(--muted);line-height:1.5}
-.pd-res{margin-top:26px;padding-top:22px;border-top:1px dashed var(--line);display:grid;grid-template-columns:auto 1fr;gap:8px 24px;align-items:start}
+.pd-etapas{list-style:none;display:flex;gap:6px;margin:0 0 24px;padding:0;counter-reset:et}
+.pd-etapas li{flex:1;display:flex;align-items:center;gap:8px;font-size:14.5px;font-weight:600;color:var(--muted);padding-bottom:9px;border-bottom:3px solid var(--line)}
+.pd-etapas li::before{content:attr(data-n);flex-shrink:0;width:24px;height:24px;border-radius:50%;border:1.5px solid currentColor;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.pd-etapas li[hidden]{display:none}
+.pedido[data-etapa="1"] .pd-etapas li[data-n="1"],.pedido[data-etapa="2"] .pd-etapas li[data-n="2"],.pedido[data-etapa="3"] .pd-etapas li[data-n="3"]{color:var(--navy);border-color:var(--gold)}
+.pedido[data-etapa="2"] .pd-etapas li[data-n="1"],.pedido[data-etapa="3"] .pd-etapas li[data-n="1"],.pedido[data-etapa="3"] .pd-etapas li[data-n="2"]{color:var(--gold-text);border-color:var(--gold)}
+.pedido[data-etapa="2"] .pd-etapas li[data-n="1"]::before,.pedido[data-etapa="3"] .pd-etapas li[data-n="1"]::before,.pedido[data-etapa="3"] .pd-etapas li[data-n="2"]::before{content:'✓';background:var(--gold);border-color:var(--gold);color:#fff}
+.pd-env-txt{font-size:16px;line-height:1.6;margin:6px 0 12px}
+.pd-pag{display:grid;grid-template-columns:auto 1fr;gap:8px 24px;align-items:start}
+.pd-pag[hidden],.pd-env[hidden]{display:none}
+.pd-ok{font-size:14.5px;font-weight:700;color:#1f7a4d;margin-bottom:4px}
+.pd-pag ol{margin-top:10px}
+.pd-reenvia{font-size:14px;color:var(--muted);margin-top:4px}
+.pd-reenvia a{color:var(--gold-text);font-weight:700}
+.pd-res{margin-top:26px;padding-top:22px;border-top:1px dashed var(--line)}
 .pd-res[hidden]{display:none}
-.pd-qr{grid-row:span 3;width:200px;height:200px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px}
+.pd-qr{width:200px;height:200px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px}
 .pd-qr svg{display:block;width:100%;height:100%}
 .pd-res-t{font-family:'Playfair Display',Georgia,serif;font-size:23px;color:var(--navy);line-height:1.3}
 .pd-res ol{padding-left:22px;margin:0;font-size:16px;line-height:1.6}
@@ -345,8 +359,10 @@ footer{background:var(--navy);color:#c5cede;padding:56px 0 26px;font-size:15.5px
   .pedido{padding:22px 16px}
   .pd-grid,.pd-tipo{grid-template-columns:1fr}
   .pd-local{grid-template-columns:90px 1fr;gap:12px}
-  .pd-res{grid-template-columns:1fr}
-  .pd-qr{grid-row:auto;justify-self:center}
+  .pd-pag{grid-template-columns:1fr}
+  .pd-qr{justify-self:center}
+  .pd-etapas li{font-size:12.5px;gap:6px}
+  .pd-etapas li::before{width:20px;height:20px;font-size:11.5px}
   .painel{padding:18px 16px;grid-template-columns:36px minmax(0,1fr);gap:12px 14px}
   .painel-n{width:36px;height:36px;font-size:17px}
   .painel h3{font-size:20px;margin-top:4px}
@@ -458,11 +474,14 @@ footer{background:var(--navy);color:#c5cede;padding:56px 0 26px;font-size:15.5px
     <div class="sec-head">
       <span class="eyebrow">Pedido</span>
       <h2>Peça o seu certificado</h2>
-      <p class="so-normal">Preencha e envie pelo WhatsApp. Na videoconferência, o Pix sai pronto aqui.</p>
+      <p class="so-normal">Preencha, envie o pedido pelo WhatsApp e, na videoconferência, pague o Pix aqui mesmo.</p>
       <p class="so-ferias">Preencha e envie pelo WhatsApp. <strong>Estamos em férias coletivas até 3/1.</strong> Na segunda, 4/1, respondemos os pedidos por ordem de chegada, com os dados para o pagamento.</p>
     </div>
     <div class="pedido-grid">
-      <div class="pedido" id="pedido">
+      <div class="pedido" id="pedido" data-etapa="1">
+      <ol class="pd-etapas" aria-label="Etapas do pedido">
+        <li data-n="1">Seus dados</li><li data-n="2">Pedido</li><li data-n="3" id="pd-et-pix">Pagamento</li>
+      </ol>
       <form class="pd-grid" id="pd-form" novalidate>
       <fieldset class="pd-tipo" id="pd-tipo">
         <legend>Para quem é o certificado?</legend>
@@ -498,22 +517,30 @@ footer{background:var(--navy);color:#c5cede;padding:56px 0 26px;font-size:15.5px
       </div>
       <label class="pd-cnh" id="pd-cnh"><input type="checkbox" name="cnh"><span>Tenho <strong>CNH</strong>. <em>Sem CNH a videoconferência não funciona: escolha <strong>No escritório</strong>.</em></span></label>
       <div class="pd-msg" id="pd-msg" role="alert"></div>
-      <button class="btn btn-navy pd-btn" type="submit" id="pd-btn">Gerar o Pix</button>
+      <button class="btn btn-navy pd-btn" type="submit" id="pd-btn">Montar o pedido</button>
       <div class="pd-priv">Os dados não ficam guardados no site: vão só na mensagem que você mesmo envia pelo WhatsApp.</div>
     </form>
 
       <div class="pd-res" id="pd-res" hidden>
-      <div class="pd-qr" id="pd-qr"></div>
-      <div class="pd-res-t" id="pd-res-t">Pague R$ 150 pelo Pix</div>
-      <ol id="pd-passos">
-        <li id="pd-li-pix">Abra o app do banco, escolha <strong>Pix → Ler QR Code</strong> e aponte para o código. No celular, use o <strong>Pix Copia e Cola</strong>:
-          <div class="pd-cod"><input id="pd-copia" readonly aria-label="Código Pix Copia e Cola"><button type="button" id="pd-copiar">Copiar</button></div>
-        </li>
-        <li id="pd-li-zap">Envie o pedido e, na mesma conversa, o <strong>comprovante do Pix</strong>:</li>
-      </ol>
-      <div>
+      <div class="pd-env" id="pd-env">
+        <div class="pd-res-t" id="pd-res-t">Envie o pedido pelo WhatsApp</div>
+        <p class="pd-env-txt" id="pd-env-txt"></p>
         <a class="pd-zap" id="pd-zap" href="https://wa.me/5547984321322" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.2-.2-.2-.5-.4z"/></svg>Enviar pedido pelo WhatsApp</a>
         <div class="pd-id" id="pd-id"></div>
+      </div>
+      <div class="pd-pag" id="pd-pag" hidden>
+        <div class="pd-qr" id="pd-qr"></div>
+        <div>
+          <div class="pd-ok">✓ Pedido enviado pelo WhatsApp</div>
+          <div class="pd-res-t">Agora pague R$ 150 pelo Pix</div>
+          <ol>
+            <li>Abra o app do banco, escolha <strong>Pix → Ler QR Code</strong> e aponte para o código. No celular, use o <strong>Pix Copia e Cola</strong>:
+              <div class="pd-cod"><input id="pd-copia" readonly aria-label="Código Pix Copia e Cola"><button type="button" id="pd-copiar">Copiar</button></div>
+            </li>
+            <li>Mande o <strong>comprovante</strong> na mesma conversa do WhatsApp.</li>
+          </ol>
+          <p class="pd-reenvia">O WhatsApp não abriu? <a id="pd-zap2" href="https://wa.me/5547984321322" target="_blank" rel="noopener">Enviar o pedido de novo</a>.</p>
+        </div>
       </div>
     </div>
       </div>
@@ -847,6 +874,7 @@ footer{background:var(--navy);color:#c5cede;padding:56px 0 26px;font-size:15.5px
 
   function tipo(){ return f.tipo.value; }
   function modo(){ return f.modo.value; }
+  function etapa(n){ $('pedido').setAttribute('data-etapa', n); }
   function atualiza(){
     var pj = tipo() === 'e-CNPJ';
     $('pd-cnpj').hidden = !pj;
@@ -854,8 +882,10 @@ footer{background:var(--navy);color:#c5cede;padding:56px 0 26px;font-size:15.5px
     $('pd-cnh').hidden = modo() !== 'video';
     var t = tipo();
     $('pd-preco-pres').innerHTML = PRESENCIAL[t] ? 'R$&nbsp;' + PRESENCIAL[t] : 'R$&nbsp;170 (e-CPF) ou R$&nbsp;240 (e-CNPJ)';
-    $('pd-btn').textContent = modo() === 'video' && pronto ? 'Gerar o Pix' : 'Montar o pedido';
+    $('pd-btn').textContent = 'Montar o pedido';
+    $('pd-et-pix').hidden = !(modo() === 'video' && pronto);
     $('pd-res').hidden = true;
+    etapa(1);
   }
   Array.prototype.forEach.call(f.querySelectorAll('input[type=radio]'), function(r){ r.addEventListener('change', atualiza); });
   atualiza();
@@ -864,6 +894,7 @@ footer{background:var(--navy);color:#c5cede;padding:56px 0 26px;font-size:15.5px
   function invalida(){
     if ($('pd-res').hidden) return;
     $('pd-res').hidden = true;
+    etapa(1);
     $('pd-msg').textContent = 'Você alterou os dados: clique em ' + $('pd-btn').textContent + ' de novo.';
   }
   f.addEventListener('input', invalida);
@@ -956,29 +987,41 @@ footer{background:var(--navy);color:#c5cede;padding:56px 0 26px;font-size:15.5px
       'Município: ' + f.mun.value.trim(),
       'Atendimento: ' + (video ? 'videoconferência' : 'no escritório') + ' (R$ ' + valor + ')'
     );
-    if (comPix) linhas.push('', 'Paguei o Pix e envio o comprovante a seguir.');
+    if (comPix) linhas.push('', 'Vou pagar o Pix de R$ 150 e envio o comprovante a seguir.');
     else if (video) linhas.push('', 'Aguardo os dados para o pagamento.');
     else linhas.push('', 'Gostaria de combinar o horário.');
-    $('pd-zap').href = 'https://wa.me/' + ZAP + '?text=' + encodeURIComponent(linhas.join('\n'));
+    $('pd-zap').href = $('pd-zap2').href = 'https://wa.me/' + ZAP + '?text=' + encodeURIComponent(linhas.join('\n'));
     $('pd-id').innerHTML = 'Identificação do pedido: <b>' + id + '</b>';
 
-    $('pd-qr').hidden = $('pd-li-pix').hidden = !comPix;
-    $('pd-res').style.gridTemplateColumns = comPix ? '' : '1fr';
-    $('pd-li-zap').innerHTML = comPix
-      ? 'Envie o pedido e, na mesma conversa, o <strong>comprovante do Pix</strong>:'
-      : FERIAS ? 'Envie o pedido pelo WhatsApp. <strong>Estamos em férias coletivas até 3/1.</strong> Na segunda, 4/1, respondemos ' +
+    $('pd-env').hidden = false;
+    $('pd-pag').hidden = true;
+    $('pd-env-txt').innerHTML = comPix
+      ? 'O pedido vai pronto na mensagem: é só tocar em enviar. <strong>Depois de enviar, o Pix aparece aqui.</strong>'
+      : FERIAS ? '<strong>Estamos em férias coletivas até 3/1.</strong> Na segunda, 4/1, respondemos ' +
                  (video ? 'com os dados para o pagamento de R$ 150.' : 'para combinar o horário. O pagamento de R$ ' + valor + ' é feito aqui no escritório.')
-      : video ? 'Envie o pedido pelo WhatsApp. Respondemos com os dados para o pagamento de R$ 150.'
-              : 'Envie o pedido pelo WhatsApp para combinarmos o horário. O pagamento de R$ ' + valor + ' é feito aqui no escritório.';
-    $('pd-res-t').textContent = comPix ? 'Pague R$ 150 pelo Pix' : 'Pedido pronto';
+      : video ? 'Respondemos com os dados para o pagamento de R$ 150.'
+              : 'Respondemos para combinar o horário. O pagamento de R$ ' + valor + ' é feito aqui no escritório.';
     $('pd-res').hidden = false;
-
-    if (comPix){
-      var codigo = brcode(valor, id, 'Certificado A1 ' + tipo());
-      $('pd-copia').value = codigo;
-      carregaQR(function(){ qr(codigo); });
-    }
+    etapa(2);
+    pixPendente = comPix ? { valor: valor, id: id, tipo: tipo() } : null;
     $('pd-res').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+
+  // Passo 3: o Pix só aparece depois que a pessoa abre o WhatsApp com o pedido,
+  // para o pedido chegar sempre antes do pagamento (o site não guarda os dados).
+  var pixPendente = null;
+  $('pd-zap').addEventListener('click', function(){
+    if (!pixPendente) return;
+    var p = pixPendente, codigo = brcode(p.valor, p.id, 'Certificado A1 ' + p.tipo);
+    $('pd-copia').value = codigo;
+    $('pd-qr').hidden = false;
+    carregaQR(function(){ qr(codigo); });
+    setTimeout(function(){
+      $('pd-env').hidden = true;
+      $('pd-pag').hidden = false;
+      etapa(3);
+      $('pd-res').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 300);
   });
 
   $('pd-copiar').addEventListener('click', function(){
