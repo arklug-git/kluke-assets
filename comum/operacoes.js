@@ -290,24 +290,24 @@ window.KLUKE_OPERACOES = (function () {
   /* ─── Regime da empresa ───
      Decide o que vai na nota além do IBS/CBS:
        sn   Simples Nacional ou MEI — CSOSN; IBS/CBS dentro da guia, fora da nota
-            em 2026. A obrigação começa em 2027 — NF-e e NFC-e em 01/03/2027, NFS-e
-            da maioria dos serviços em 01/01/2027 (Ato Conjunto RFB/CGIBS nº 4, art.
-            1º, § 1º, na redação do nº 7/2026) —, pelo leiaute da NT
+            em 2026. A obrigação começa em 2027 — todos os
+            documentos em 01/03/2027 (Ato Conjunto RFB/CGIBS nº 4, art.
+            1º, § 1º, na redação do nº 27/2026) —, pelo leiaute da NT
             2026.005 (guia em /simples-ibs-cbs-nota/). O MEI (CRT 4) não preenche.
        hib  Simples com IBS/CBS por fora (opção até 30/10/2026, efeito em
-            01/01/2027) — CSOSN e IBS/CBS destacados, pela tabela. O imposto é
-            devido desde janeiro, mas o § 1º acima não separa quem paga por fora:
-            a NF-e/NFC-e só é obrigatória em 01/03/2027. Destacar desde janeiro é
-            orientação da Kluke, não da norma.
+            01/01/2027) — CSOSN e IBS/CBS destacados, pela tabela. O § 1º
+            acima, na redação do nº 27/2026, só adia para quem NÃO paga por fora:
+            o destaque vale desde 01/01/2027. A cobrança começa em 01/03/2027
+            (STF, 21/12/2026); até 28/02 o destaque é teste.
        rn   Lucro Presumido ou Real — CST de ICMS, PIS/COFINS e IPI caso a caso,
             e IBS/CBS pela tabela. */
   var REGIMES = {
     sn:  { n: 'Simples Nacional ou MEI',
            nota: 'No ICMS vai o <b>CSOSN</b>. O IBS e a CBS são pagos dentro da guia do Simples (DAS) e <b>não são preenchidos na nota em 2026</b>. ' +
-                 'Na NF-e e na NFC-e do Simples eles passam a ser obrigatórios em <b>01/03/2027</b> (Ato Conjunto RFB/CGIBS nº 7/2026); o MEI continua sem preencher. <a href="https://www.kluke.com.br/simples-ibs-cbs-nota/" target="_blank" rel="noopener">Veja como preencher em 2027</a>.' },
+                 'Na NF-e e na NFC-e do Simples eles passam a ser obrigatórios em <b>01/03/2027</b> (Ato Conjunto RFB/CGIBS nº 27/2026); o MEI continua sem preencher. <a href="https://www.kluke.com.br/simples-ibs-cbs-nota/" target="_blank" rel="noopener">Veja como preencher em 2027</a>.' },
     hib: { n: 'Simples com IBS e CBS por fora',
-           nota: 'Vale para quem optou por pagar o IBS e a CBS fora do Simples: <b>o imposto por fora começa em 01/01/2027</b> (opção até 30/10/2026). ' +
-                 'Na NF-e e na NFC-e o destaque só é obrigatório em <b>01/03/2027</b>, mas recomendamos destacar desde janeiro: o imposto já é devido, e o cliente empresa precisa dele na nota para o crédito. ' +
+           nota: 'Vale para quem optou por pagar o IBS e a CBS fora do Simples: <b>o destaque começa em 01/01/2027</b> (opção até 30/10/2026) e <b>a cobrança, em 01/03/2027</b>. ' +
+                 'O adiamento da nota do Simples para março não alcança quem paga por fora. Em janeiro e fevereiro o destaque é um teste, com CBS de 10,4% e IBS de 0,1%, sem recolhimento. ' +
                  'Na nota vão o <b>CSOSN</b> no ICMS e o <b>IBS e a CBS destacados</b>, com CST e cClassTrib desta consulta. Até 31/12/2026 a nota segue como a do Simples. <a href="https://www.kluke.com.br/simples-ibs-cbs-nota/" target="_blank" rel="noopener">Veja como preencher em 2027</a>.' },
     rn:  { n: 'Lucro Presumido ou Lucro Real',
            nota: 'Na nota vão o <b>IBS e a CBS</b> com CST e cClassTrib desta consulta, obrigatórios desde 03/08/2026. ' +

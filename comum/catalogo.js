@@ -136,7 +136,7 @@ window.KLUKE_CATALOGO = [
  {
   "titulo": "Reforma Tributária: cronograma dos documentos fiscais eletrônicos",
   "tipo": "Comunicado",
-  "resumo": "Quando cada documento fiscal eletrônico passa a trazer IBS e CBS, conforme o Ato Conjunto nº 4/2026 com os adiamentos do Ato nº 7/2026, e o que muda para o Simples Nacional.",
+  "resumo": "Quando cada documento fiscal eletrônico passa a trazer IBS e CBS, conforme o Ato Conjunto nº 4/2026 com os adiamentos dos Atos nº 7 e nº 27/2026, e o que muda para o Simples Nacional.",
   "temas": [
    "Reforma Tributária",
    "Notas fiscais"

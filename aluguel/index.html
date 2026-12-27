@@ -446,9 +446,13 @@ ul.actions li::before{content:'';position:absolute;left:2px;top:7px;width:7px;he
           <td class="tl-when">Durante 2026</td>
           <td class="tl-what">Alíquotas de teste (0,9% e 0,1%), <strong>sem recolhimento</strong> para quem cumprir as obrigações</td>
         </tr>
-        <tr class="is-key">
+        <tr>
           <td class="tl-when">01/01/2027</td>
-          <td class="tl-what">Começa a cobrança de verdade: acabam PIS e Cofins, entra a CBS. <strong>Empresas e pessoa física alcançada</strong> passam a emitir a nota fiscal (NFS-e) na locação, e a pessoa física precisa do <strong>CNPJ</strong>. Para as empresas, a nota estava prevista para 01/12/2026 e foi adiada</td>
+          <td class="tl-what">A pessoa física alcançada precisa do <strong>CNPJ</strong> (esta data não foi adiada até agora)</td>
+        </tr>
+        <tr class="is-key">
+          <td class="tl-when">01/03/2027</td>
+          <td class="tl-what">Começa a cobrança de verdade: acabam PIS e Cofins, entra a CBS. <strong>Empresas e pessoa física alcançada</strong> passam a emitir a nota fiscal (NFS-e) na locação. As duas datas eram antes e foram adiadas em dezembro de 2026; até 28/02/2027, PIS e Cofins continuam como hoje</td>
         </tr>
         <tr>
           <td class="tl-when">2027 e 2028</td>
@@ -469,7 +473,7 @@ ul.actions li::before{content:'';position:absolute;left:2px;top:7px;width:7px;he
       <li>Separar os contratos assinados até 16/01/2025 e conferir se compensa optar pelos 3,65%.</li>
       <li>Verificar no contrato a quem cabe o ônus dos novos tributos. Contratos antigos costumam ser silenciosos, e o silêncio gera discussão com o inquilino.</li>
       <li>Pessoa física alcançada precisa de <strong>inscrição no CNPJ até 01/01/2027</strong>. É só um número para apurar o imposto: <strong>você não vira empresa</strong> por causa disso.</li>
-      <li>Preparar a emissão de nota fiscal até <strong>01/01/2027</strong>, para empresas e para a pessoa física alcançada.</li>
+      <li>Preparar a emissão de nota fiscal até <strong>01/03/2027</strong>, para empresas e para a pessoa física alcançada.</li>
       <li><strong>Descobrir o CIB de cada imóvel.</strong> É o número que identifica o imóvel para a Receita Federal, uma espécie de CPF da casa ou da sala.</li>
     </ul>
     <p class="note">O CIB se consulta no <strong>e-CAC da Receita Federal</strong> ou na plataforma <strong>Sinter</strong>, com a sua conta gov.br. Os dados vêm da prefeitura: se o imóvel não aparecer, ou aparecer errado, é lá que se resolve — por isso vale começar já.</p>
@@ -477,7 +481,7 @@ ul.actions li::before{content:'';position:absolute;left:2px;top:7px;width:7px;he
 
   <div class="com-obs">
     <span class="com-obs-label">Sobre este comunicado</span>
-    Caráter informativo, com base na Lei Complementar 214/2025 (artigos 251, 253, 260, 261 e 487), na LC 227/2026, nos Decretos 12.955 e 13.075/2026, na Resolução CGIBS nº 6/2026 e no Ato Conjunto RFB/CGIBS nº 4/2026, alterado pelo nº 7/2026, vigentes em novembro de 2026. Os percentuais são estimativas. A regulamentação da Reforma Tributária segue em curso e prazos têm sido alterados: em caso de dúvida sobre o seu caso, procure-nos antes de tomar qualquer providência.
+    Caráter informativo, com base na Lei Complementar 214/2025 (artigos 251, 253, 260, 261 e 487), na LC 227/2026, nos Decretos 12.955 e 13.075/2026, na Resolução CGIBS nº 6/2026 e no Ato Conjunto RFB/CGIBS nº 4/2026, alterado pelos nº 7 e nº 27/2026, vigentes em dezembro de 2026. Os percentuais são estimativas. A regulamentação da Reforma Tributária segue em curso e prazos têm sido alterados: em caso de dúvida sobre o seu caso, procure-nos antes de tomar qualquer providência.
   </div>
 
 </div>
@@ -506,7 +510,7 @@ ul.actions li::before{content:'';position:absolute;left:2px;top:7px;width:7px;he
   </div>
   <div class="com-footer-fine">
     © 2026 Kluke Serviços Contábeis e Econômicos Ltda &nbsp;·&nbsp; CNPJ 76.860.386/0001-73 &nbsp;·&nbsp; CRC-SC 1081<br>
-    <span class="fine-datas">Emitido em 14/08/2026 &nbsp;·&nbsp; Atualizado em 10/12/2026</span>
+    <span class="fine-datas">Emitido em 14/08/2026 &nbsp;·&nbsp; Atualizado em 27/12/2026</span>
   </div>
 </div>
 <div class="modal" id="calc-modal" role="dialog" aria-modal="true" aria-labelledby="calc-title" hidden>
@@ -616,7 +620,7 @@ ul.actions li::before{content:'';position:absolute;left:2px;top:7px;width:7px;he
   //
   // O teste olha a receita de 2026, não a de 2025: o art. 251 decide quem é
   // contribuinte pelo ano-calendário anterior, e o que o cliente precisa saber
-  // é se terá nota e CNPJ em 01/01/2027. Em 2026 não há recolhimento, então
+  // é se terá CNPJ em 01/01/2027 e nota em 01/03/2027. Em 2026 não há recolhimento, então
   // enquadrar pela receita de 2025 não muda nada na prática — e perguntar "o
   // ano passado" em 2026 dava a resposta errada para 2027 nos dois sentidos.
   //
@@ -714,7 +718,7 @@ ul.actions li::before{content:'';position:absolute;left:2px;top:7px;width:7px;he
 
     if(pj){
       show('r-in', 'Você é alcançado',
-        '<strong>Empresas e holdings patrimoniais entram sempre</strong>, sem limite de valor e sem número mínimo de imóveis. A nota fiscal passa a ser obrigatória em <strong>01/01/2027</strong>.',
+        '<strong>Empresas e holdings patrimoniais entram sempre</strong>, sem limite de valor e sem número mínimo de imóveis. A nota fiscal passa a ser obrigatória em <strong>01/03/2027</strong>.',
         'Os limites de valor e de quantidade de imóveis valem apenas para pessoa física.');
       return;
     }
@@ -729,13 +733,13 @@ ul.actions li::before{content:'';position:absolute;left:2px;top:7px;width:7px;he
 
     if(muitos && receita > LIM * FOLGA){
       show('r-in', 'Você é alcançado em 2027',
-        'Você atende aos dois critérios ao mesmo tempo. Passa a pagar os novos impostos sobre o aluguel, precisa emitir <strong>nota fiscal</strong> e ter <strong>inscrição no CNPJ</strong>, ambas a partir de <strong>01/01/2027</strong> — o CNPJ aqui é só um número para apurar o imposto, você não vira empresa. Procure-nos para organizar isso antes do prazo.',
+        'Você atende aos dois critérios ao mesmo tempo. Passa a pagar os novos impostos sobre o aluguel, precisa ter <strong>inscrição no CNPJ</strong> a partir de <strong>01/01/2027</strong> e emitir <strong>nota fiscal</strong> a partir de <strong>01/03/2027</strong> — o CNPJ aqui é só um número para apurar o imposto, você não vira empresa. Procure-nos para organizar isso antes do prazo.',
         conta);
       return;
     }
     if(muitos && receita > LIM){
       show('r-doubt', 'Você está no limite',
-        'O que você vai receber em 2026 passa um pouco do limite corrigido até agosto. Como o limite <strong>continua subindo com a inflação até dezembro</strong>, o resultado só se define no fechamento do ano. Fale conosco para acompanhar e, se for o caso, preparar a nota e o CNPJ para <strong>01/01/2027</strong>.',
+        'O que você vai receber em 2026 passa um pouco do limite corrigido até agosto. Como o limite <strong>continua subindo com a inflação até dezembro</strong>, o resultado só se define no fechamento do ano. Fale conosco para acompanhar e, se for o caso, preparar o CNPJ para <strong>01/01/2027</strong> e a nota para <strong>01/03/2027</strong>.',
         conta);
       return;
     }
